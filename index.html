@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">SIMDRIVE · Simulador de conducción en realidad mixta | Robix Technologies</title>
   <meta name="description" data-i18n-attr="content:meta.description"
-        content="SIMDRIVE, de Robix Technologies: simulador de conducción en realidad mixta que combina una cabina de vehículo real con gafas Meta Quest. Para autoescuelas, centros de rehabilitación y empresas. Alicante, España.">
-  <meta name="theme-color" content="#07070b">
+        content="SIMDRIVE: simulador de conducción en realidad mixta con cabina de coche real y gafas Meta Quest. Para autoescuelas, centros de rehabilitación y empresas. Todo incluido por suscripción.">
+  <meta name="theme-color" content="#0a0a12">
   <meta property="og:title" content="SIMDRIVE · Robix Technologies">
-  <meta property="og:description" content="Simulador de conducción en realidad mixta con cabina real. Alicante, España.">
+  <meta property="og:description" content="Conduce un coche real por una ciudad virtual. Simulador de conducción en realidad mixta, todo incluido por suscripción.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/logo/robix-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- Sprite de iconos -->
+  <!-- Iconos e ilustraciones reutilizables -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
@@ -45,7 +45,1032 @@
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></symbol>
+      <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A7 7 0 1 0 17.5 17.5M4 10.5h9M4 13.5h9"/></symbol>
     </defs>
+  </svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="art-mr" viewBox="0 0 640 420"><defs>
+  <linearGradient id="mr-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1b1c45"/><stop offset=".45" stop-color="#4a4b9b"/>
+    <stop offset=".8" stop-color="#b39be0"/><stop offset="1" stop-color="#f4c2a6"/>
+  </linearGradient>
+  <radialGradient id="mr-sun"><stop offset="0" stop-color="#ffe2c4" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2c4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mr-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4868"/><stop offset="1" stop-color="#2a2a40"/></linearGradient>
+  <linearGradient id="mr-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16161c"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+  <linearGradient id="mr-dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22222b"/><stop offset=".35" stop-color="#15151b"/><stop offset="1" stop-color="#0a0a0e"/></linearGradient>
+  <linearGradient id="mr-mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b5d9e"/><stop offset="1" stop-color="#2a2b52"/></linearGradient>
+  <linearGradient id="mr-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d68"/><stop offset="1" stop-color="#4b4fa0"/></linearGradient>
+</defs>
+<rect width="640" height="200" fill="url(#mr-sky)"/>
+<circle cx="360" cy="196" r="150" fill="url(#mr-sun)"/>
+<path d="M0.0,198.0L0.0,163.8L24.0,163.8L24.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M22.0,198.0L22.0,119.0L48.0,119.0L48.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M46.0,198.0L46.0,170.8L61.0,170.8L61.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M59.0,198.0L59.0,168.0L90.0,168.0L90.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M88.0,198.0L88.0,124.6L113.0,124.6L113.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M111.0,198.0L111.0,131.6L126.0,131.6L126.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M124.0,198.0L124.0,173.6L144.0,173.6L144.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M142.0,198.0L142.0,138.6L158.0,138.6L158.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M156.0,198.0L156.0,170.8L183.0,170.8L183.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M181.0,198.0L181.0,169.4L202.0,169.4L202.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M200.0,198.0L200.0,163.2L231.0,163.2L231.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M229.0,198.0L229.0,156.0L244.0,156.0L244.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M242.0,198.0L242.0,173.6L259.0,173.6L259.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M257.0,198.0L257.0,152.8L291.0,152.8L291.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M289.0,198.0L289.0,182.4L321.0,182.4L321.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M319.0,198.0L319.0,155.2L351.0,155.2L351.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M349.0,198.0L349.0,182.4L375.0,182.4L375.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M373.0,198.0L373.0,183.2L394.0,183.2L394.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M392.0,198.0L392.0,178.4L423.0,178.4L423.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M421.0,198.0L421.0,164.0L444.0,164.0L444.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M442.0,198.0L442.0,128.8L460.0,128.8L460.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M458.0,198.0L458.0,126.0L475.0,126.0L475.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M473.0,198.0L473.0,127.4L496.0,127.4L496.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M494.0,198.0L494.0,168.0L513.0,168.0L513.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M511.0,198.0L511.0,126.0L543.0,126.0L543.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M541.0,198.0L541.0,159.6L575.0,159.6L575.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M573.0,198.0L573.0,168.0L598.0,168.0L598.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M596.0,198.0L596.0,170.8L627.0,170.8L627.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M625.0,198.0L625.0,172.2L657.0,172.2L657.0,198.0Z" fill="#3b3a7a" opacity=".55"/>
+<path d="M0.0,196.0L640.0,196.0L640.0,420.0L0.0,420.0Z" fill="#24243c"/>
+<path d="M-971.9,407.2L309.7,197.7L325.8,197.7L1043.1,407.2Z" fill="#3a3a58"/>
+<path d="M-533.1,407.2L313.2,197.7L322.3,197.7L604.4,407.2Z" fill="url(#mr-road)"/>
+<path d="M-533.1,407.2L313.2,197.7L312.9,197.7L-562.4,407.2Z" fill="#6d6c8e"/>
+<path d="M604.4,407.2L322.3,197.7L322.5,197.7L633.6,407.2Z" fill="#6d6c8e"/>
+<path d="M82.1,365.0L150.1,316.7L164.9,316.7L102.9,365.0Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M194.8,284.9L216.6,269.5L225.6,269.5L205.7,284.9Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M235.0,256.4L245.7,248.8L252.2,248.8L242.5,256.4Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M255.7,241.7L262.0,237.2L267.0,237.2L261.3,241.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M268.3,232.7L272.4,229.8L276.6,229.8L272.8,232.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M276.7,226.7L279.7,224.6L283.2,224.6L280.5,226.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M282.8,222.4L285.0,220.9L288.1,220.9L286.1,222.4Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M287.4,219.2L289.1,217.9L291.8,217.9L290.3,219.2Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M291.0,216.6L292.3,215.7L294.8,215.7L293.5,216.6Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M293.9,214.6L295.0,213.8L297.1,213.8L296.1,214.6Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M296.2,212.9L297.1,212.2L299.1,212.2L298.3,212.9Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M298.2,211.5L298.9,211.0L300.8,211.0L300.1,211.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M299.8,210.3L300.5,209.9L302.2,209.9L301.6,210.3Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M301.3,209.3L301.8,208.9L303.4,208.9L302.9,209.3Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M302.5,208.4L303.0,208.1L304.5,208.1L304.0,208.4Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M303.6,207.7L304.0,207.3L305.4,207.3L305.0,207.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M304.6,207.0L304.9,206.7L306.3,206.7L305.9,207.0Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M305.4,206.4L305.8,206.1L307.0,206.1L306.7,206.4Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M306.2,205.8L306.5,205.6L307.7,205.6L307.4,205.8Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M306.9,205.3L307.1,205.1L308.3,205.1L308.0,205.3Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M307.5,204.9L307.7,204.7L308.8,204.7L308.6,204.9Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M308.0,204.5L308.3,204.3L309.3,204.3L309.1,204.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M308.6,204.1L308.8,204.0L309.8,204.0L309.6,204.1Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M309.0,203.8L309.2,203.6L310.2,203.6L310.0,203.8Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M309.5,203.5L309.7,203.3L310.6,203.3L310.4,203.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M309.9,203.2L310.0,203.1L310.9,203.1L310.8,203.2Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M310.2,202.9L310.4,202.8L311.2,202.8L311.1,202.9Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M310.6,202.7L310.7,202.6L311.6,202.6L311.4,202.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M310.9,202.5L311.1,202.4L311.8,202.4L311.7,202.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M311.2,202.2L311.3,202.1L312.1,202.1L312.0,202.2Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M311.5,202.0L311.6,202.0L312.4,202.0L312.2,202.0Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M311.8,201.8L311.9,201.8L312.6,201.8L312.5,201.8Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M312.0,201.7L312.1,201.6L312.8,201.6L312.7,201.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M312.3,201.5L312.4,201.4L313.0,201.4L312.9,201.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M312.5,201.3L312.6,201.3L313.2,201.3L313.1,201.3Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M312.7,201.2L312.8,201.1L313.4,201.1L313.3,201.2Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M312.9,201.1L313.0,201.0L313.6,201.0L313.5,201.1Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.1,200.9L313.1,200.9L313.7,200.9L313.7,200.9Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.2,200.8L313.3,200.7L313.9,200.7L313.8,200.8Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.4,200.7L313.5,200.6L314.1,200.6L314.0,200.7Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.6,200.6L313.6,200.5L314.2,200.5L314.1,200.6Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.7,200.5L313.8,200.4L314.3,200.4L314.3,200.5Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M313.9,200.4L313.9,200.3L314.5,200.3L314.4,200.4Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M314.0,200.3L314.1,200.2L314.6,200.2L314.5,200.3Z" fill="#e9e7f5" opacity=".85"/>
+<path d="M37.4,269.5L79.3,258.6L105.7,258.6L68.5,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M93.9,269.5L127.4,258.6L153.9,258.6L125.0,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M150.4,269.5L175.6,258.6L202.0,258.6L181.5,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M207.0,269.5L223.7,258.6L250.2,258.6L238.0,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M263.5,269.5L271.9,258.6L298.3,258.6L294.6,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M320.0,269.5L320.0,258.6L346.5,258.6L351.1,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M376.5,269.5L368.1,258.6L394.6,258.6L407.6,269.5Z" fill="#f1eff9" opacity=".9"/>
+<path d="M274.3,203.5L274.3,100.0L290.5,134.0L290.5,200.8Z" fill="#2f3070"/>
+<path d="M274.5,195.7L274.5,191.7L274.8,191.7L274.8,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M276.6,195.7L276.6,191.9L276.8,191.9L276.8,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.2,195.7L277.2,192.0L277.4,192.0L277.4,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M277.8,195.7L277.8,192.0L278.1,192.0L278.1,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M278.4,195.7L278.4,192.1L278.6,192.1L278.6,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.6,195.7L279.6,192.2L279.8,192.2L279.8,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.1,195.7L280.1,192.2L280.3,192.3L280.3,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M281.2,195.8L281.2,192.3L281.4,192.4L281.4,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.2,195.8L282.2,192.4L282.4,192.5L282.4,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M283.1,195.8L283.1,192.5L283.3,192.5L283.3,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M285.3,195.8L285.3,192.7L285.5,192.7L285.5,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M287.6,195.8L287.6,192.9L287.8,193.0L287.8,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.7,195.8L288.7,193.0L288.8,193.1L288.8,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M289.3,195.8L289.3,193.1L289.5,193.1L289.5,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M290.3,195.8L290.3,193.2L290.4,193.2L290.4,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M275.2,186.7L275.2,182.8L275.5,182.8L275.5,186.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.9,186.8L275.9,183.0L276.2,183.0L276.2,186.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M276.6,187.0L276.6,183.2L276.8,183.2L276.8,187.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M278.4,187.4L278.4,183.7L278.6,183.8L278.6,187.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.7,187.8L280.7,184.4L280.9,184.4L280.9,187.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.7,188.3L282.7,185.0L282.9,185.0L282.9,188.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M283.6,188.4L283.6,185.2L283.8,185.3L283.8,188.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.5,188.6L284.5,185.5L284.7,185.6L284.7,188.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.3,188.8L285.3,185.7L285.5,185.8L285.5,188.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.7,188.9L285.7,185.9L285.9,185.9L285.9,188.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.1,189.0L286.1,186.0L286.3,186.0L286.3,189.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.9,189.1L286.9,186.2L287.0,186.3L287.0,189.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M287.3,189.2L287.3,186.3L287.4,186.4L287.4,189.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M287.6,189.3L287.6,186.4L287.8,186.5L287.8,189.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.3,189.4L288.3,186.6L288.5,186.7L288.5,189.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.0,189.6L289.0,186.8L289.1,186.9L289.1,189.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.3,189.6L289.3,186.9L289.5,187.0L289.5,189.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M290.0,189.8L290.0,187.1L290.1,187.2L290.1,189.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M290.3,189.8L290.3,187.2L290.4,187.2L290.4,189.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M274.5,177.4L274.5,173.4L274.8,173.5L274.8,177.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M275.2,177.7L275.2,173.8L275.5,173.9L275.5,177.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M275.9,178.0L275.9,174.1L276.2,174.2L276.2,178.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M276.6,178.2L276.6,174.4L276.8,174.5L276.8,178.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M277.8,178.8L277.8,175.0L278.1,175.2L278.1,178.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M278.4,179.0L278.4,175.3L278.6,175.5L278.6,179.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.6,179.5L279.6,175.9L279.8,176.0L279.8,179.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.1,179.7L280.1,176.2L280.3,176.3L280.3,179.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M281.2,180.1L281.2,176.7L281.4,176.8L281.4,180.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.2,180.5L282.2,177.2L282.4,177.3L282.4,180.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.7,180.7L282.7,177.4L282.9,177.5L282.9,180.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.1,180.9L283.1,177.7L283.3,177.8L283.3,181.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.0,181.3L284.0,178.1L284.2,178.2L284.2,181.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.3,181.8L285.3,178.8L285.5,178.9L285.5,181.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M285.7,182.0L285.7,179.0L285.9,179.1L285.9,182.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.1,182.2L286.1,179.2L286.3,179.2L286.3,182.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.5,182.3L286.5,179.4L286.7,179.4L286.7,182.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.6,182.8L287.6,179.9L287.8,180.0L287.8,182.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.0,182.9L288.0,180.1L288.1,180.2L288.1,183.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.3,183.1L288.3,180.3L288.5,180.3L288.5,183.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.7,183.2L288.7,180.4L288.8,180.5L288.8,183.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.3,183.5L289.3,180.8L289.5,180.8L289.5,183.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M290.0,183.7L290.0,181.1L290.1,181.1L290.1,183.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M274.5,168.3L274.5,164.3L274.8,164.5L274.8,168.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.2,168.7L275.2,164.7L275.5,164.9L275.5,168.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M275.9,169.1L275.9,165.2L276.2,165.4L276.2,169.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M276.6,169.5L276.6,165.7L276.8,165.9L276.8,169.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.0,171.0L279.0,167.4L279.2,167.5L279.2,171.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.6,171.3L279.6,167.8L279.8,167.9L279.8,171.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.1,171.7L280.1,168.2L280.3,168.3L280.3,171.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M280.7,172.0L280.7,168.5L280.9,168.7L280.9,172.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M281.7,172.6L281.7,169.3L281.9,169.4L281.9,172.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.7,173.2L282.7,169.9L282.9,170.1L282.9,173.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.3,174.8L285.3,171.8L285.5,171.9L285.5,174.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.1,175.3L286.1,172.4L286.3,172.5L286.3,175.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.9,175.8L286.9,172.9L287.0,173.0L287.0,175.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.3,176.0L287.3,173.1L287.4,173.2L287.4,176.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.6,176.2L287.6,173.4L287.8,173.5L287.8,176.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.3,176.7L288.3,173.9L288.5,174.0L288.5,176.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.7,176.9L288.7,174.1L288.8,174.2L288.8,177.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.0,177.1L289.0,174.4L289.1,174.4L289.1,177.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M289.3,177.3L289.3,174.6L289.5,174.7L289.5,177.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M290.3,177.9L290.3,175.2L290.4,175.3L290.4,177.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M276.6,160.8L276.6,156.9L276.8,157.2L276.8,161.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.2,161.3L277.2,157.5L277.4,157.7L277.4,161.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.8,161.8L277.8,158.1L278.1,158.3L278.1,162.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M278.4,162.3L278.4,158.6L278.6,158.8L278.6,162.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.0,162.7L279.0,159.1L279.2,159.3L279.2,162.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.1,163.6L280.1,160.1L280.3,160.3L280.3,163.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.7,164.1L280.7,160.6L280.9,160.8L280.9,164.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M281.2,164.5L281.2,161.1L281.4,161.3L281.4,164.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M281.7,164.9L281.7,161.5L281.9,161.7L281.9,165.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.2,165.3L282.2,162.0L282.4,162.2L282.4,165.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.7,165.7L282.7,162.4L282.9,162.6L282.9,165.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.1,166.1L283.1,162.8L283.3,163.0L283.3,166.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.0,166.8L284.0,163.7L284.2,163.8L284.2,167.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.9,167.5L284.9,164.4L285.1,164.6L285.1,167.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.5,168.8L286.5,165.9L286.7,166.0L286.7,169.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.9,169.1L286.9,166.2L287.0,166.4L287.0,169.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.3,169.4L287.3,166.6L287.4,166.7L287.4,169.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.6,169.7L287.6,166.9L287.8,167.0L287.8,169.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.3,170.3L288.3,167.5L288.5,167.6L288.5,170.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M289.0,170.8L289.0,168.1L289.1,168.2L289.1,171.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M289.3,171.1L289.3,168.4L289.5,168.5L289.5,171.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M290.3,171.9L290.3,169.3L290.4,169.4L290.4,172.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.2,150.7L275.2,146.7L275.5,147.0L275.5,150.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M276.6,152.0L276.6,148.2L276.8,148.5L276.8,152.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.8,153.3L277.8,149.6L278.1,149.8L278.1,153.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.0,154.5L279.0,150.9L279.2,151.1L279.2,154.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.6,155.1L279.6,151.5L279.8,151.7L279.8,155.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M280.1,155.6L280.1,152.1L280.3,152.3L280.3,155.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.7,156.2L280.7,152.7L280.9,152.9L280.9,156.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.2,157.7L282.2,154.4L282.4,154.6L282.4,157.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.6,159.1L283.6,155.9L283.8,156.1L283.8,159.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.0,159.6L284.0,156.4L284.2,156.6L284.2,159.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.5,160.0L284.5,156.9L284.7,157.1L284.7,160.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.3,160.9L285.3,157.8L285.5,158.0L285.5,161.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M285.7,161.3L285.7,158.3L285.9,158.5L285.9,161.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.1,161.7L286.1,158.7L286.3,158.9L286.3,161.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.5,162.1L286.5,159.1L286.7,159.3L286.7,162.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.9,162.5L286.9,159.6L287.0,159.7L287.0,162.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.3,162.9L287.3,160.0L287.4,160.1L287.4,163.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.6,163.2L287.6,160.4L287.8,160.5L287.8,163.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.3,163.9L288.3,161.1L288.5,161.3L288.5,164.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.7,164.3L288.7,161.5L288.8,161.7L288.8,164.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.0,164.6L289.0,161.9L289.1,162.0L289.1,164.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.3,164.9L289.3,162.2L289.5,162.4L289.5,165.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M290.3,165.9L290.3,163.3L290.4,163.4L290.4,166.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M274.5,140.8L274.5,136.8L274.8,137.2L274.8,141.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M275.2,141.7L275.2,137.7L275.5,138.1L275.5,142.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.9,142.5L275.9,138.6L276.2,138.9L276.2,142.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.2,144.0L277.2,140.3L277.4,140.6L277.4,144.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M278.4,145.5L278.4,141.9L278.6,142.2L278.6,145.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.7,148.2L280.7,144.8L280.9,145.0L280.9,148.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M281.7,149.5L281.7,146.1L281.9,146.4L281.9,149.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.2,150.1L282.2,146.8L282.4,147.0L282.4,150.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.7,150.7L282.7,147.4L282.9,147.6L282.9,150.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.1,151.3L283.1,148.0L283.3,148.2L283.3,151.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.6,151.8L283.6,148.6L283.8,148.8L283.8,152.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.9,153.4L284.9,150.3L285.1,150.5L285.1,153.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.5,155.4L286.5,152.4L286.7,152.6L286.7,155.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M287.3,156.3L287.3,153.4L287.4,153.6L287.4,156.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.6,156.7L287.6,153.9L287.8,154.0L287.8,156.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.0,157.1L288.0,154.3L288.1,154.5L288.1,157.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.7,158.0L288.7,155.2L288.8,155.4L288.8,158.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.6,159.2L289.6,156.5L289.8,156.6L289.8,159.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.9,133.6L275.9,129.7L276.2,130.1L276.2,134.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M277.8,136.3L277.8,132.6L278.1,133.0L278.1,136.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.0,138.0L279.0,134.4L279.2,134.7L279.2,138.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M280.1,139.6L280.1,136.0L280.3,136.4L280.3,139.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M281.2,141.1L281.2,137.6L281.4,138.0L281.4,141.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.2,142.5L282.2,139.2L282.4,139.4L282.4,142.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.7,143.2L282.7,139.9L282.9,140.2L282.9,143.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M283.1,143.8L283.1,140.6L283.3,140.9L283.3,144.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.5,145.7L284.5,142.6L284.7,142.9L284.7,146.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.9,146.3L284.9,143.2L285.1,143.5L285.1,146.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M285.3,146.9L285.3,143.9L285.5,144.1L285.5,147.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.5,148.6L286.5,145.7L286.7,145.9L286.7,148.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.3,149.7L287.3,146.8L287.4,147.0L287.4,149.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.0,150.7L288.0,147.9L288.1,148.1L288.1,150.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M288.7,151.7L288.7,148.9L288.8,149.1L288.8,151.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.0,152.1L289.0,149.4L289.1,149.6L289.1,152.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M289.6,153.0L289.6,150.4L289.8,150.6L289.8,153.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M274.5,122.5L274.5,118.5L274.8,119.0L274.8,123.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M276.6,125.8L276.6,122.0L276.8,122.4L276.8,126.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.0,129.7L279.0,126.1L279.2,126.5L279.2,130.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.6,130.6L279.6,127.1L279.8,127.5L279.8,131.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.1,131.5L280.1,128.0L280.3,128.4L280.3,131.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M281.2,133.2L281.2,129.8L281.4,130.2L281.4,133.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M283.6,137.2L283.6,133.9L283.8,134.3L283.8,137.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.0,137.9L284.0,134.7L284.2,135.0L284.2,138.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.5,138.6L284.5,135.5L284.7,135.8L284.7,138.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.9,142.5L286.9,139.6L287.0,139.8L287.0,142.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M287.3,143.1L287.3,140.2L287.4,140.5L287.4,143.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.3,144.8L288.3,142.0L288.5,142.3L288.5,145.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M288.7,145.4L288.7,142.6L288.8,142.8L288.8,145.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M289.0,145.9L289.0,143.2L289.1,143.4L289.1,146.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M290.0,147.4L290.0,144.8L290.1,145.0L290.1,147.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M290.3,147.9L290.3,145.3L290.4,145.5L290.4,148.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.2,114.6L275.2,110.7L275.5,111.2L275.5,115.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M275.9,115.9L275.9,112.0L276.2,112.5L276.2,116.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.2,118.2L277.2,114.4L277.4,114.9L277.4,118.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M277.8,119.3L277.8,115.6L278.1,116.1L278.1,119.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M279.0,121.5L279.0,117.9L279.2,118.3L279.2,121.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M279.6,122.5L279.6,118.9L279.8,119.4L279.8,122.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M280.1,123.5L280.1,120.0L280.3,120.4L280.3,123.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M280.7,124.5L280.7,121.0L280.9,121.4L280.9,124.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M281.7,126.4L281.7,123.0L281.9,123.4L281.9,126.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M282.2,127.3L282.2,123.9L282.4,124.3L282.4,127.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M282.7,128.1L282.7,124.9L282.9,125.2L282.9,128.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M283.6,129.8L283.6,126.6L283.8,127.0L283.8,130.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.0,130.6L284.0,127.5L284.2,127.8L284.2,131.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M284.5,131.4L284.5,128.3L284.7,128.6L284.7,131.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M284.9,132.2L284.9,129.1L285.1,129.4L285.1,132.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.1,134.4L286.1,131.4L286.3,131.7L286.3,134.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M286.5,135.1L286.5,132.2L286.7,132.5L286.7,135.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M286.9,135.8L286.9,132.9L287.0,133.2L287.0,136.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M287.6,137.2L287.6,134.3L287.8,134.6L287.8,137.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M290.0,141.4L290.0,138.7L290.1,139.0L290.1,141.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M348.7,204.4L348.7,107.5L337.8,141.2L337.8,201.2Z" fill="#33347a"/>
+<path d="M348.6,195.7L348.6,191.2L348.4,191.2L348.4,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M347.2,195.7L347.2,191.4L347.0,191.5L347.0,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M346.7,195.7L346.7,191.5L346.6,191.5L346.6,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M346.3,195.7L346.3,191.6L346.1,191.6L346.1,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.1,195.7L345.1,191.8L344.9,191.8L344.9,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.3,195.7L344.3,191.9L344.2,191.9L344.2,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.3,195.7L343.3,192.1L343.2,192.1L343.2,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M342.3,195.7L342.3,192.2L342.2,192.3L342.2,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.8,195.8L341.8,192.3L341.6,192.4L341.6,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,195.8L341.5,192.4L341.4,192.4L341.4,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.2,195.8L341.2,192.4L341.1,192.4L341.1,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.7,195.8L340.7,192.5L340.5,192.5L340.5,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.7,195.8L339.7,192.7L339.6,192.7L339.6,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.4,195.8L339.4,192.7L339.3,192.7L339.3,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.5,195.8L338.5,192.9L338.5,192.9L338.5,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.3,195.8L338.3,192.9L338.3,192.9L338.3,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.1,195.8L338.1,192.9L338.1,193.0L338.1,195.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M337.9,195.8L337.9,193.0L337.9,193.0L337.9,195.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M348.6,185.4L348.6,180.9L348.4,181.0L348.4,185.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.1,185.6L348.1,181.2L347.9,181.3L347.9,185.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M347.6,185.8L347.6,181.4L347.4,181.5L347.4,185.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M347.2,185.9L347.2,181.7L347.0,181.7L347.0,186.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M346.7,186.1L346.7,181.9L346.6,182.0L346.6,186.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.9,186.4L345.9,182.3L345.7,182.4L345.7,186.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.7,186.8L344.7,183.0L344.6,183.0L344.6,186.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,187.0L344.3,183.1L344.2,183.2L344.2,187.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.6,187.2L343.6,183.5L343.5,183.6L343.5,187.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M343.3,187.4L343.3,183.7L343.2,183.8L343.2,187.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.7,187.6L342.7,184.0L342.5,184.1L342.5,187.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.9,188.2L340.9,185.0L340.8,185.0L340.8,188.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.1,188.5L340.1,185.4L340.0,185.4L340.0,188.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.9,188.6L339.9,185.5L339.8,185.5L339.8,188.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.4,188.8L339.4,185.7L339.3,185.8L339.3,188.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.8,189.0L338.8,186.1L338.7,186.1L338.7,189.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M337.9,189.3L337.9,186.5L337.9,186.6L337.9,189.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M348.1,175.5L348.1,171.1L347.9,171.2L347.9,175.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M346.3,176.8L346.3,172.7L346.1,172.8L346.1,176.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.1,177.7L345.1,173.7L344.9,173.9L344.9,177.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.7,178.0L344.7,174.1L344.6,174.2L344.6,178.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,178.2L344.3,174.4L344.2,174.5L344.2,178.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.0,178.5L344.0,174.7L343.8,174.8L343.8,178.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M343.6,178.7L343.6,175.0L343.5,175.1L343.5,178.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.3,179.0L343.3,175.3L343.2,175.4L343.2,179.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M343.0,179.2L343.0,175.6L342.8,175.7L342.8,179.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.3,179.7L342.3,176.2L342.2,176.3L342.2,179.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.8,180.1L341.8,176.7L341.6,176.8L341.6,180.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,180.3L341.5,176.9L341.4,177.0L341.4,180.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.2,180.5L341.2,177.2L341.1,177.3L341.1,180.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.7,180.9L340.7,177.7L340.5,177.8L340.5,181.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.4,181.1L340.4,177.9L340.3,178.0L340.3,181.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.9,181.5L339.9,178.3L339.8,178.4L339.8,181.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.7,181.6L339.7,178.5L339.6,178.6L339.6,181.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.2,182.0L339.2,179.0L339.1,179.0L339.1,182.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M348.6,164.8L348.6,160.3L348.4,160.6L348.4,165.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.1,165.4L348.1,160.9L347.9,161.2L347.9,165.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M346.7,166.9L346.7,162.7L346.6,162.9L346.6,167.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M346.3,167.3L346.3,163.2L346.1,163.4L346.1,167.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,169.5L344.3,165.6L344.2,165.8L344.2,169.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M342.3,171.6L342.3,168.1L342.2,168.3L342.2,171.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.0,172.0L342.0,168.5L341.9,168.7L341.9,172.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.8,172.3L341.8,168.9L341.6,169.0L341.6,172.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,172.6L341.5,169.2L341.4,169.4L341.4,172.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.2,172.9L341.2,169.6L341.1,169.7L341.1,173.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.7,173.5L340.7,170.2L340.5,170.4L340.5,173.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.4,173.8L340.4,170.6L340.3,170.7L340.3,173.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.9,174.3L339.9,171.2L339.8,171.3L339.8,174.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.7,174.6L339.7,171.5L339.6,171.6L339.6,174.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.0,175.3L339.0,172.3L338.9,172.4L338.9,175.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.3,176.0L338.3,173.1L338.3,173.2L338.3,176.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.6,154.6L348.6,150.1L348.4,150.4L348.4,154.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M348.1,155.3L348.1,150.8L347.9,151.2L347.9,155.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M347.2,156.6L347.2,152.3L347.0,152.6L347.0,156.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M345.9,158.5L345.9,154.4L345.7,154.7L345.7,158.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M345.5,159.1L345.5,155.1L345.3,155.3L345.3,159.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.7,160.2L344.7,156.3L344.6,156.5L344.6,160.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,160.7L344.3,156.9L344.2,157.1L344.2,160.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.0,161.2L344.0,157.5L343.8,157.7L343.8,161.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.6,161.7L343.6,158.0L343.5,158.2L343.5,161.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.3,162.2L343.3,158.6L343.2,158.8L343.2,162.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.7,163.2L342.7,159.6L342.5,159.8L342.5,163.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.0,164.0L342.0,160.6L341.9,160.8L341.9,164.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.8,164.5L341.8,161.1L341.6,161.2L341.6,164.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,164.9L341.5,161.5L341.4,161.7L341.4,165.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.2,165.3L341.2,162.0L341.1,162.1L341.1,165.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.9,165.7L340.9,162.4L340.8,162.6L340.8,165.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.4,166.4L340.4,163.2L340.3,163.4L340.3,166.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.1,166.8L340.1,163.6L340.0,163.8L340.0,166.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.7,167.5L339.7,164.4L339.6,164.6L339.6,167.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.4,167.8L339.4,164.8L339.3,164.9L339.3,168.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.0,168.5L339.0,165.5L338.9,165.7L338.9,168.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.3,169.4L338.3,166.5L338.3,166.7L338.3,169.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.1,169.7L338.1,166.9L338.1,167.0L338.1,169.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M337.9,170.0L337.9,167.2L337.9,167.3L337.9,170.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.6,144.3L348.6,139.8L348.4,140.2L348.4,144.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M347.2,146.8L347.2,142.6L347.0,142.9L347.0,147.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M346.3,148.4L346.3,144.3L346.1,144.6L346.1,148.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.5,149.9L345.5,145.9L345.3,146.2L345.3,150.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.1,150.6L345.1,146.7L344.9,147.0L344.9,150.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,152.0L344.3,148.1L344.2,148.4L344.2,152.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.0,152.6L344.0,148.8L343.8,149.1L343.8,152.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.6,153.2L343.6,149.5L343.5,149.8L343.5,153.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.0,154.4L343.0,150.8L342.8,151.1L342.8,154.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.5,157.2L341.5,153.8L341.4,154.0L341.4,157.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.7,158.6L340.7,155.4L340.5,155.6L340.5,158.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.1,159.6L340.1,156.4L340.0,156.6L340.0,159.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.7,160.4L339.7,157.3L339.6,157.5L339.6,160.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.0,161.7L339.0,158.7L338.9,158.9L338.9,161.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.1,163.2L338.1,160.3L338.1,160.5L338.1,163.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.1,135.1L348.1,130.6L347.9,131.1L347.9,135.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M345.5,140.8L345.5,136.7L345.3,137.1L345.3,141.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M345.1,141.6L345.1,137.7L344.9,138.0L344.9,141.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.7,142.4L344.7,138.5L344.6,138.9L344.6,142.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M344.3,143.2L344.3,139.4L344.2,139.7L344.2,143.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.0,144.0L344.0,140.2L343.8,140.5L343.8,144.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.6,144.7L343.6,141.0L343.5,141.3L343.5,145.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.3,145.5L343.3,141.8L343.2,142.1L343.2,145.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.0,146.2L343.0,142.6L342.8,142.9L342.8,146.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.3,147.5L342.3,144.0L342.2,144.3L342.2,147.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M342.0,148.2L342.0,144.7L341.9,145.0L341.9,148.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.8,148.8L341.8,145.4L341.6,145.7L341.6,149.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,149.4L341.5,146.1L341.4,146.3L341.4,149.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M341.2,150.1L341.2,146.7L341.1,147.0L341.1,150.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.7,151.2L340.7,148.0L340.5,148.2L340.5,151.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.4,151.8L340.4,148.6L340.3,148.8L340.3,152.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M340.1,152.3L340.1,149.1L340.0,149.4L340.0,152.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.7,153.4L339.7,150.3L339.6,150.5L339.6,153.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.8,155.3L338.8,152.4L338.7,152.6L338.7,155.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.5,155.8L338.5,152.9L338.5,153.1L338.5,156.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.3,156.2L338.3,153.3L338.3,153.5L338.3,156.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.6,123.7L348.6,119.2L348.4,119.7L348.4,124.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M348.1,125.0L348.1,120.5L347.9,121.0L347.9,125.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M347.6,126.2L347.6,121.8L347.4,122.3L347.4,126.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M346.7,128.4L346.7,124.2L346.6,124.7L346.6,128.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M345.5,131.6L345.5,127.6L345.3,128.0L345.3,132.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.7,133.5L344.7,129.6L344.6,130.0L344.6,133.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M344.3,134.5L344.3,130.6L344.2,131.0L344.2,134.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.6,136.2L343.6,132.5L343.5,132.9L343.5,136.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M343.0,137.9L343.0,134.3L342.8,134.7L342.8,138.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M342.7,138.7L342.7,135.2L342.5,135.5L342.5,139.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M341.5,141.7L341.5,138.4L341.4,138.7L341.4,142.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M340.1,145.1L340.1,141.9L340.0,142.2L340.0,145.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M339.9,145.7L339.9,142.6L339.8,142.8L339.8,145.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M339.0,148.0L339.0,145.0L338.9,145.3L338.9,148.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M338.8,148.6L338.8,145.6L338.7,145.9L338.7,148.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M338.1,150.2L338.1,147.3L338.1,147.5L338.1,150.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M253.9,206.8L253.9,90.3L274.1,122.6L274.1,203.5Z" fill="#34367a"/>
+<path d="M258.6,195.6L258.6,190.2L259.1,190.3L259.1,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M261.1,195.6L261.1,190.4L261.6,190.5L261.6,195.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M262.3,195.6L262.3,190.6L262.7,190.6L262.7,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M263.4,195.6L263.4,190.7L263.9,190.7L263.9,195.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M264.5,195.7L264.5,190.8L264.9,190.8L264.9,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M265.6,195.7L265.6,190.9L266.0,190.9L266.0,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M267.6,195.7L267.6,191.1L268.0,191.1L268.0,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M268.5,195.7L268.5,191.1L268.9,191.2L268.9,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M270.3,195.7L270.3,191.3L270.7,191.3L270.7,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M272.8,195.7L272.8,191.5L273.1,191.6L273.1,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M273.5,195.7L273.5,191.6L273.8,191.6L273.8,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M254.3,182.4L254.3,176.6L254.9,176.8L254.9,182.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M255.8,182.7L255.8,177.0L256.4,177.2L256.4,182.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M257.2,183.0L257.2,177.4L257.7,177.6L257.7,183.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M262.3,184.0L262.3,178.9L262.7,179.1L262.7,184.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M267.6,185.1L267.6,180.5L268.0,180.6L268.0,185.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M269.4,185.5L269.4,181.1L269.8,181.2L269.8,185.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M270.3,185.7L270.3,181.3L270.7,181.4L270.7,185.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M271.2,185.9L271.2,181.6L271.5,181.7L271.5,185.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.8,186.2L272.8,182.0L273.1,182.1L273.1,186.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M273.5,186.4L273.5,182.3L273.8,182.4L273.8,186.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M254.3,169.1L254.3,163.4L254.9,163.7L254.9,169.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M255.8,169.8L255.8,164.1L256.4,164.4L256.4,170.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M257.2,170.3L257.2,164.8L257.7,165.1L257.7,170.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M258.6,170.9L258.6,165.5L259.1,165.7L259.1,171.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M259.8,171.4L259.8,166.1L260.3,166.4L260.3,171.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M262.3,172.4L262.3,167.3L262.7,167.6L262.7,172.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M263.4,172.9L263.4,167.9L263.9,168.1L263.9,173.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M267.6,174.6L267.6,170.0L268.0,170.1L268.0,174.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M269.4,175.3L269.4,170.9L269.8,171.1L269.8,175.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M271.2,176.0L271.2,171.7L271.5,171.9L271.5,176.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.0,176.4L272.0,172.1L272.3,172.3L272.3,176.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M255.8,156.8L255.8,151.2L256.4,151.6L256.4,157.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M257.2,157.7L257.2,152.2L257.7,152.5L257.7,158.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M259.8,159.3L259.8,154.0L260.3,154.4L260.3,159.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M261.1,160.1L261.1,154.9L261.6,155.2L261.6,160.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M262.3,160.8L262.3,155.7L262.7,156.0L262.7,161.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M263.4,161.5L263.4,156.5L263.9,156.8L263.9,161.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M264.5,162.2L264.5,157.3L264.9,157.6L264.9,162.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M265.6,162.8L265.6,158.0L266.0,158.3L266.0,163.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M266.6,163.4L266.6,158.7L267.0,159.0L267.0,163.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M269.4,165.1L269.4,160.7L269.8,160.9L269.8,165.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M270.3,165.7L270.3,161.3L270.7,161.6L270.7,165.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M271.2,166.2L271.2,161.9L271.5,162.1L271.5,166.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.0,166.7L272.0,162.5L272.3,162.7L272.3,166.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M254.3,142.7L254.3,136.9L254.9,137.5L254.9,143.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M258.6,146.1L258.6,140.7L259.1,141.2L259.1,146.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M259.8,147.2L259.8,141.9L260.3,142.4L260.3,147.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M262.3,149.2L262.3,144.1L262.7,144.5L262.7,149.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M263.4,150.1L263.4,145.1L263.9,145.5L263.9,150.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M266.6,152.7L266.6,148.0L267.0,148.3L267.0,153.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M267.6,153.5L267.6,148.9L268.0,149.2L268.0,153.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M268.5,154.2L268.5,149.7L268.9,150.0L268.9,154.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M269.4,155.0L269.4,150.5L269.8,150.8L269.8,155.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M273.5,158.3L273.5,154.2L273.8,154.5L273.8,158.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M254.3,129.5L254.3,123.7L254.9,124.4L254.9,130.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M257.2,132.4L257.2,126.9L257.7,127.5L257.7,133.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M258.6,133.8L258.6,128.4L259.1,128.9L259.1,134.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M261.1,136.3L261.1,131.2L261.6,131.7L261.6,136.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M266.6,141.9L266.6,137.2L267.0,137.7L267.0,142.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M268.5,143.9L268.5,139.3L268.9,139.7L268.9,144.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M269.4,144.8L269.4,140.3L269.8,140.7L269.8,145.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M271.2,146.5L271.2,142.2L271.5,142.6L271.5,146.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.0,147.4L272.0,143.1L272.3,143.5L272.3,147.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M273.5,149.0L273.5,144.9L273.8,145.2L273.8,149.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M255.8,118.1L255.8,112.4L256.4,113.1L256.4,118.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M257.2,119.8L257.2,114.2L257.7,115.0L257.7,120.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M259.8,123.0L259.8,117.7L260.3,118.3L260.3,123.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M261.1,124.5L261.1,119.3L261.6,119.9L261.6,125.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M262.3,125.9L262.3,120.9L262.7,121.5L262.7,126.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M264.5,128.7L264.5,123.8L264.9,124.3L264.9,129.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M266.6,131.2L266.6,126.5L267.0,127.0L267.0,131.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M269.4,134.6L269.4,130.2L269.8,130.6L269.8,135.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M270.3,135.7L270.3,131.3L270.7,131.8L270.7,136.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M271.2,136.7L271.2,132.4L271.5,132.8L271.5,137.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.0,137.7L272.0,133.5L272.3,133.9L272.3,138.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M272.8,138.7L272.8,134.5L273.1,134.9L273.1,139.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M361.7,208.2L361.7,-16.7L348.9,48.4L348.9,204.4Z" fill="#2b2c66"/>
+<path d="M361.4,195.5L361.4,189.0L360.9,189.1L360.9,195.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,195.5L360.3,189.2L359.9,189.3L359.9,195.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,195.6L359.3,189.4L359.0,189.4L359.0,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,195.6L358.4,189.5L358.0,189.6L358.0,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M357.5,195.6L357.5,189.7L357.2,189.7L357.2,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,195.6L356.6,189.8L356.3,189.9L356.3,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.0,195.6L355.0,190.1L354.7,190.1L354.7,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M353.6,195.6L353.6,190.3L353.3,190.4L353.3,195.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.0,195.7L351.0,190.8L350.8,190.8L350.8,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,195.7L350.4,190.9L350.2,190.9L350.2,195.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.8,195.7L349.8,191.0L349.6,191.0L349.6,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M349.3,195.7L349.3,191.1L349.1,191.1L349.1,195.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M360.3,181.0L360.3,174.7L359.9,174.9L359.9,181.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,181.4L359.3,175.2L359.0,175.4L359.0,181.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,181.8L358.4,175.7L358.0,175.9L358.0,181.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M356.6,182.4L356.6,176.6L356.3,176.8L356.3,182.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M354.3,183.3L354.3,177.9L354.0,178.0L354.0,183.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M353.6,183.5L353.6,178.3L353.3,178.4L353.3,183.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.9,183.8L352.9,178.6L352.6,178.8L352.6,183.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M357.5,168.6L357.5,162.7L357.2,163.0L357.2,168.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M356.6,169.2L356.6,163.5L356.3,163.8L356.3,169.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M355.0,170.4L355.0,164.9L354.7,165.2L354.7,170.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.9,172.0L352.9,166.8L352.6,167.0L352.6,172.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.2,172.5L352.2,167.4L352.0,167.6L352.0,172.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.6,172.9L351.6,168.0L351.4,168.2L351.4,173.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,173.8L350.4,169.0L350.2,169.2L350.2,174.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M361.4,150.9L361.4,144.4L360.9,144.9L360.9,151.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,152.0L360.3,145.7L359.9,146.2L359.9,152.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,154.1L358.4,148.1L358.0,148.6L358.0,154.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M357.5,155.1L357.5,149.2L357.2,149.7L357.2,155.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.9,160.1L352.9,155.0L352.6,155.3L352.6,160.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.2,160.9L352.2,155.8L352.0,156.1L352.0,161.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.6,161.6L351.6,156.6L351.4,156.9L351.4,161.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,162.9L350.4,158.1L350.2,158.4L350.2,163.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,164.1L349.3,159.5L349.1,159.7L349.1,164.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M360.3,137.5L360.3,131.2L359.9,131.8L359.9,138.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,139.0L359.3,132.8L359.0,133.4L359.0,139.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,140.3L358.4,134.3L358.0,134.9L358.0,140.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M357.5,141.6L357.5,135.7L357.2,136.3L357.2,142.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.8,144.1L355.8,138.4L355.5,138.9L355.5,144.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.0,145.2L355.0,139.7L354.7,140.2L354.7,145.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M354.3,146.3L354.3,140.9L354.0,141.4L354.0,146.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.9,148.3L352.9,143.1L352.6,143.6L352.6,148.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.2,149.3L352.2,144.2L352.0,144.6L352.0,149.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,150.2L351.6,145.2L351.4,145.6L351.4,150.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.0,151.1L351.0,146.2L350.8,146.6L350.8,151.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,151.9L350.4,147.1L350.2,147.5L350.2,152.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,124.8L359.3,118.6L359.0,119.4L359.0,125.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,129.7L356.6,123.9L356.3,124.6L356.3,130.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M355.0,132.6L355.0,127.1L354.7,127.7L354.7,133.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.9,136.5L352.9,131.3L352.6,131.8L352.6,137.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.2,137.7L352.2,132.6L352.0,133.1L352.0,138.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,138.8L351.6,133.9L351.4,134.3L351.4,139.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.0,139.9L351.0,135.1L350.8,135.5L350.8,140.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M350.4,141.0L350.4,136.2L350.2,136.7L350.2,141.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M349.8,142.0L349.8,137.3L349.6,137.8L349.6,142.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M361.4,106.3L361.4,99.8L360.9,100.8L360.9,107.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,110.7L359.3,104.5L359.0,105.4L359.0,111.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,112.7L358.4,106.7L358.0,107.5L358.0,113.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M357.5,114.7L357.5,108.8L357.2,109.6L357.2,115.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M355.8,118.3L355.8,112.7L355.5,113.4L355.5,119.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.0,120.0L355.0,114.5L354.7,115.2L354.7,120.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M354.3,121.6L354.3,116.2L354.0,116.9L354.0,122.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.2,126.1L352.2,121.0L352.0,121.6L352.0,126.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,127.5L351.6,122.5L351.4,123.1L351.4,128.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.0,128.8L351.0,123.9L350.8,124.5L350.8,129.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,130.1L350.4,125.3L350.2,125.8L350.2,130.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M349.3,132.5L349.3,127.9L349.1,128.4L349.1,132.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M361.4,91.4L361.4,84.9L360.9,86.0L360.9,92.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,94.0L360.3,87.7L359.9,88.8L359.9,95.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,96.5L359.3,90.3L359.0,91.4L359.0,97.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,98.9L358.4,92.9L358.0,93.9L358.0,99.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M357.5,101.2L357.5,95.3L357.2,96.2L357.2,102.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M355.0,107.4L355.0,101.9L354.7,102.7L354.7,108.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M354.3,109.3L354.3,103.9L354.0,104.7L354.0,110.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,116.1L351.6,111.1L351.4,111.8L351.4,116.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,119.1L350.4,114.4L350.2,115.0L350.2,119.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M349.8,120.6L349.8,115.9L349.6,116.5L349.6,121.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,121.9L349.3,117.3L349.1,117.9L349.1,122.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M361.4,76.5L361.4,70.0L360.9,71.3L360.9,77.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M359.3,82.4L359.3,76.2L359.0,77.4L359.0,83.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M357.5,87.7L357.5,81.8L357.2,82.9L357.2,88.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,90.2L356.6,84.4L356.3,85.4L356.3,91.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.0,94.8L355.0,89.3L354.7,90.2L354.7,95.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M354.3,97.0L354.3,91.6L354.0,92.4L354.0,97.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M353.6,99.0L353.6,93.7L353.3,94.6L353.3,99.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.0,106.5L351.0,101.6L350.8,102.4L350.8,107.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M350.4,108.2L350.4,103.4L350.2,104.1L350.2,108.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,111.4L349.3,106.8L349.1,107.4L349.1,112.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M361.4,61.7L361.4,55.2L360.9,56.6L360.9,63.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,77.0L356.6,71.2L356.3,72.4L356.3,78.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.8,79.6L355.8,74.0L355.5,75.1L355.5,80.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.0,82.2L355.0,76.7L354.7,77.7L354.7,83.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M353.6,86.9L353.6,81.7L353.3,82.6L353.3,87.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M352.2,91.3L352.2,86.3L352.0,87.1L352.0,92.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.8,99.1L349.8,94.4L349.6,95.2L349.6,99.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,100.9L349.3,96.3L349.1,97.0L349.1,101.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M361.4,46.8L361.4,40.3L360.9,41.9L360.9,48.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,50.5L360.3,44.2L359.9,45.7L359.9,52.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M359.3,54.1L359.3,47.9L359.0,49.3L359.0,55.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M357.5,60.7L357.5,54.8L357.2,56.1L357.2,62.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M356.6,63.8L356.6,58.0L356.3,59.3L356.3,65.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.8,66.8L355.8,61.1L355.5,62.3L355.5,67.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.2,79.7L352.2,74.7L352.0,75.6L352.0,80.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,82.0L351.6,77.1L351.4,78.0L351.4,82.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,86.3L350.4,81.6L350.2,82.4L350.2,87.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M349.8,88.4L349.8,83.7L349.6,84.5L349.6,89.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,90.3L349.3,85.7L349.1,86.5L349.1,91.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M360.3,36.0L360.3,29.7L359.9,31.3L359.9,37.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M359.3,40.0L359.3,33.8L359.0,35.3L359.0,41.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,43.7L358.4,37.6L358.0,39.1L358.0,45.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,50.6L356.6,44.9L356.3,46.2L356.3,52.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.8,53.9L355.8,48.2L355.5,49.6L355.5,55.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M354.3,60.0L354.3,54.6L354.0,55.8L354.0,61.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M353.6,62.8L353.6,57.5L353.3,58.7L353.3,63.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.2,68.1L352.2,63.1L352.0,64.1L352.0,69.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M351.6,70.7L351.6,65.7L351.4,66.7L351.4,71.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.8,77.7L349.8,73.0L349.6,73.9L349.6,78.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,21.5L360.3,15.2L359.9,17.0L359.9,23.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M358.4,29.9L358.4,23.8L358.0,25.5L358.0,31.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M356.6,37.5L356.6,31.7L356.3,33.2L356.3,38.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M355.8,41.0L355.8,35.4L355.5,36.8L355.5,42.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,59.3L351.6,54.3L351.4,55.4L351.4,60.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.0,61.9L351.0,57.1L350.8,58.1L350.8,63.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M350.4,64.5L350.4,59.7L350.2,60.7L350.2,65.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.3,69.3L349.3,64.7L349.1,65.6L349.1,70.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M360.3,7.0L360.3,0.7L359.9,2.6L359.9,8.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M357.5,20.3L357.5,14.4L357.2,16.1L357.2,21.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M356.6,24.3L356.6,18.5L356.3,20.1L356.3,25.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M354.3,35.3L354.3,29.9L354.0,31.3L354.0,36.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M353.6,38.6L353.6,33.4L353.3,34.7L353.3,40.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M352.9,41.9L352.9,36.7L352.6,38.0L352.6,43.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.6,47.9L351.6,43.0L351.4,44.2L351.4,49.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M351.0,50.8L351.0,45.9L350.8,47.1L350.8,51.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M349.8,56.2L349.8,51.5L349.6,52.6L349.6,57.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M227.1,211.2L227.1,-45.9L253.3,22.4L253.3,206.9Z" fill="#2c2d68"/>
+<path d="M233.6,195.5L233.6,187.9L234.7,187.9L234.7,195.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M236.2,195.5L236.2,188.1L237.1,188.2L237.1,195.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M245.0,195.5L245.0,188.9L245.8,189.0L245.8,195.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M247.0,195.5L247.0,189.1L247.7,189.2L247.7,195.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M248.8,195.6L248.8,189.3L249.5,189.3L249.5,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M252.2,195.6L252.2,189.6L252.8,189.7L252.8,195.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M228.0,176.9L228.0,168.8L229.2,169.2L229.2,177.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M240.8,179.6L240.8,172.6L241.7,172.9L241.7,179.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M243.0,180.0L243.0,173.2L243.8,173.5L243.8,180.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M247.0,180.8L247.0,174.4L247.7,174.6L247.7,181.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M248.8,181.2L248.8,175.0L249.5,175.2L249.5,181.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M252.2,181.9L252.2,176.0L252.8,176.2L252.8,182.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M228.0,158.4L228.0,150.3L229.2,150.9L229.2,158.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M238.6,162.7L238.6,155.5L239.5,156.0L239.5,163.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M243.0,164.5L243.0,157.7L243.8,158.2L243.8,164.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M245.0,165.4L245.0,158.8L245.8,159.1L245.8,165.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M248.8,166.9L248.8,160.6L249.5,161.0L249.5,167.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M252.2,168.3L252.2,162.3L252.8,162.6L252.8,168.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M228.0,139.9L228.0,131.8L229.2,132.6L229.2,140.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M233.6,143.3L233.6,135.7L234.7,136.4L234.7,143.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M236.2,144.9L236.2,137.5L237.1,138.2L237.1,145.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M240.8,147.7L240.8,140.7L241.7,141.4L241.7,148.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M245.0,150.3L245.0,143.7L245.8,144.2L245.8,150.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M247.0,151.4L247.0,145.0L247.7,145.5L247.7,151.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M248.8,152.6L248.8,146.3L249.5,146.8L249.5,153.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M252.2,154.6L252.2,148.7L252.8,149.1L252.8,155.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M230.9,123.7L230.9,115.9L232.0,116.9L232.0,124.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M233.6,125.9L233.6,118.3L234.7,119.2L234.7,126.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M245.0,135.2L245.0,128.6L245.8,129.3L245.8,135.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M248.8,138.2L248.8,132.0L249.5,132.6L249.5,138.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M250.5,139.6L250.5,133.5L251.2,134.1L251.2,140.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M252.2,141.0L252.2,135.0L252.8,135.6L252.8,141.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M228.0,102.8L228.0,94.7L229.2,96.0L229.2,104.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M236.2,111.1L236.2,103.7L237.1,104.8L237.1,112.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M243.0,118.0L243.0,111.3L243.8,112.2L243.8,118.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M247.0,122.0L247.0,115.6L247.7,116.4L247.7,122.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M250.5,125.7L250.5,119.6L251.2,120.3L251.2,126.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M228.0,84.3L228.0,76.2L229.2,77.8L229.2,85.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M230.9,87.8L230.9,80.0L232.0,81.4L232.0,89.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M236.2,94.2L236.2,86.9L237.1,88.1L237.1,95.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M240.8,99.9L240.8,93.0L241.7,94.1L241.7,101.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M247.0,107.3L247.0,100.9L247.7,101.9L247.7,108.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M250.5,111.7L250.5,105.6L251.2,106.5L251.2,112.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M252.2,113.7L252.2,107.7L252.8,108.6L252.8,114.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M228.0,65.8L228.0,57.7L229.2,59.5L229.2,67.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M230.9,69.9L230.9,62.1L232.0,63.7L232.0,71.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M233.6,73.8L233.6,66.1L234.7,67.7L234.7,75.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M238.6,80.8L238.6,73.6L239.5,75.0L239.5,82.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M240.8,84.0L240.8,77.0L241.7,78.3L241.7,85.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M243.0,87.0L243.0,80.3L243.8,81.5L243.8,88.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M245.0,89.9L245.0,83.3L245.8,84.5L245.8,91.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M248.8,95.2L248.8,89.0L249.5,90.0L249.5,96.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M250.5,97.7L250.5,91.6L251.2,92.6L251.2,98.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M228.0,47.3L228.0,39.2L229.2,41.2L229.2,49.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M230.9,52.0L230.9,44.1L232.0,46.0L232.0,53.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M238.6,64.4L238.6,57.2L239.5,58.8L239.5,65.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M240.8,68.1L240.8,61.1L241.7,62.6L241.7,69.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M243.0,71.5L243.0,64.8L243.8,66.2L243.8,72.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M248.8,80.9L248.8,74.6L249.5,75.9L249.5,82.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M250.5,83.7L250.5,77.6L251.2,78.8L251.2,84.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M228.0,28.8L228.0,20.7L229.2,22.9L229.2,30.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M236.2,43.6L236.2,36.2L237.1,38.1L237.1,45.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M238.6,48.0L238.6,40.8L239.5,42.6L239.5,49.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M243.0,56.0L243.0,49.3L243.8,50.8L243.8,57.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M245.0,59.7L245.0,53.1L245.8,54.6L245.8,61.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M248.8,66.6L248.8,60.3L249.5,61.7L249.5,67.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M250.5,69.8L250.5,63.6L251.2,64.9L251.2,71.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M228.0,10.3L228.0,2.2L229.2,4.7L229.2,12.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M230.9,16.1L230.9,8.3L232.0,10.6L232.0,18.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M252.2,59.1L252.2,53.2L252.8,54.5L252.8,60.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M230.9,-1.8L230.9,-9.7L232.0,-7.1L232.0,0.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M233.6,4.2L233.6,-3.4L234.7,-1.0L234.7,6.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M238.6,15.2L238.6,8.1L239.5,10.2L239.5,17.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M240.8,20.3L240.8,13.3L241.7,15.3L241.7,22.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M243.0,25.0L243.0,18.3L243.8,20.2L243.8,26.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M247.0,33.9L247.0,27.4L247.7,29.1L247.7,35.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M248.8,37.9L248.8,31.7L249.5,33.3L249.5,39.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M252.2,45.5L252.2,39.5L252.8,41.0L252.8,46.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M377.1,212.7L377.1,45.8L362.1,85.4L362.1,208.3Z" fill="#35377b"/>
+<path d="M365.3,195.5L365.3,188.4L364.8,188.5L364.8,195.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M362.9,195.5L362.9,188.8L362.4,188.9L362.4,195.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M372.8,176.4L372.8,168.1L372.1,168.5L372.1,176.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M371.1,177.1L371.1,169.0L370.5,169.4L370.5,177.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M369.5,177.6L369.5,169.9L368.9,170.2L368.9,177.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M368.0,178.2L368.0,170.6L367.5,170.9L367.5,178.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M366.6,178.7L366.6,171.4L366.1,171.7L366.1,178.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M362.9,180.1L362.9,173.4L362.4,173.6L362.4,180.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M376.5,154.7L376.5,145.8L375.7,146.5L375.7,155.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M374.6,156.1L374.6,147.5L373.9,148.2L373.9,156.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M372.8,157.4L372.8,149.1L372.1,149.8L372.1,157.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M371.1,158.7L371.1,150.6L370.5,151.2L370.5,159.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M369.5,159.8L369.5,152.1L368.9,152.6L368.9,160.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M368.0,160.9L368.0,153.4L367.5,153.9L367.5,161.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M365.3,162.9L365.3,155.8L364.8,156.2L364.8,163.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M376.5,134.4L376.5,125.5L375.7,126.5L375.7,135.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M374.6,136.5L374.6,127.9L373.9,128.8L373.9,137.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M371.1,140.3L371.1,132.3L370.5,133.1L370.5,141.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M369.5,142.0L369.5,134.2L368.9,135.0L368.9,142.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M366.6,145.2L366.6,137.9L366.1,138.5L366.1,145.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M365.3,146.6L365.3,139.5L364.8,140.1L364.8,147.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M364.0,148.0L364.0,141.1L363.6,141.7L363.6,148.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M362.9,149.3L362.9,142.5L362.4,143.1L362.4,149.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M376.5,114.1L376.5,105.2L375.7,106.4L375.7,115.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M371.1,121.9L371.1,113.9L370.5,114.9L370.5,122.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M369.5,124.2L369.5,116.4L368.9,117.4L368.9,125.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M368.0,126.4L368.0,118.8L367.5,119.8L367.5,127.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M365.3,130.3L365.3,123.2L364.8,124.0L364.8,131.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M374.6,97.2L374.6,88.7L373.9,90.1L373.9,98.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M369.5,106.4L369.5,98.6L368.9,99.8L368.9,107.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M368.0,109.1L368.0,101.6L367.5,102.7L367.5,110.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M365.3,114.1L365.3,106.9L364.8,107.9L364.8,115.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M364.0,116.3L364.0,109.4L363.6,110.3L363.6,117.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M362.9,118.5L362.9,111.7L362.4,112.6L362.4,119.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M376.5,73.4L376.5,64.5L375.7,66.4L375.7,75.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M374.6,77.6L374.6,69.0L373.9,70.7L373.9,79.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M372.8,81.5L372.8,73.2L372.1,74.8L372.1,83.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M371.1,85.2L371.1,77.2L370.5,78.7L370.5,86.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M365.3,97.8L365.3,90.6L364.8,91.8L364.8,98.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M364.0,100.5L364.0,93.6L363.6,94.7L363.6,101.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M188.8,217.5L188.8,19.4L226.0,69.5L226.0,211.4Z" fill="#33357a"/>
+<path d="M207.2,195.3L207.2,185.4L209.1,185.5L209.1,195.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M216.1,195.3L216.1,186.2L217.7,186.3L217.7,195.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M220.0,195.4L220.0,186.6L221.5,186.7L221.5,195.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M220.0,175.2L220.0,166.4L221.5,166.9L221.5,175.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M223.7,176.0L223.7,167.5L225.0,167.9L225.0,176.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M202.2,147.8L202.2,137.5L204.3,138.5L204.3,148.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M220.0,155.1L220.0,146.3L221.5,147.1L221.5,155.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M223.7,156.6L223.7,148.1L225.0,148.8L225.0,157.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M202.2,124.1L202.2,113.8L204.3,115.2L204.3,125.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M207.2,127.2L207.2,117.3L209.1,118.6L209.1,128.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M220.0,135.0L220.0,126.2L221.5,127.2L221.5,135.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M190.7,91.1L190.7,79.7L193.2,81.9L193.2,93.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M207.2,81.8L207.2,71.9L209.1,74.0L209.1,83.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M401.2,219.7L401.2,-163.4L377.9,-60.1L377.9,212.9Z" fill="#30326f"/>
+<path d="M400.0,195.1L400.0,182.5L398.4,182.8L398.4,195.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M392.8,195.2L392.8,183.7L391.5,184.0L391.5,195.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,195.2L389.6,184.3L388.4,184.5L388.4,195.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M384.1,195.3L384.1,185.2L383.1,185.4L383.1,195.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M379.3,195.3L379.3,186.0L378.5,186.1L378.5,195.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M389.6,170.2L389.6,159.2L388.4,159.9L388.4,170.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M386.7,171.3L386.7,160.8L385.6,161.3L385.6,171.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M381.6,173.2L381.6,163.5L380.7,164.0L380.7,173.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M400.0,137.6L400.0,125.0L398.4,126.4L398.4,138.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M396.2,140.4L396.2,128.4L394.8,129.6L394.8,141.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M392.8,142.9L392.8,131.4L391.5,132.6L391.5,143.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M389.6,145.2L389.6,134.2L388.4,135.3L388.4,146.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M384.1,149.2L384.1,139.1L383.1,140.0L383.1,149.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M379.3,152.7L379.3,143.3L378.5,144.1L378.5,153.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M396.2,113.0L396.2,101.0L394.8,102.7L394.8,114.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,120.1L389.6,109.2L388.4,110.7L388.4,121.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M386.7,123.3L386.7,112.8L385.6,114.1L385.6,124.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M381.6,128.8L381.6,119.2L380.7,120.3L380.7,129.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M400.0,80.1L400.0,67.5L398.4,70.0L398.4,82.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M400.0,51.3L400.0,38.7L398.4,41.8L398.4,54.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M396.2,58.2L396.2,46.2L394.8,49.0L394.8,60.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,70.1L389.6,59.1L388.4,61.5L388.4,72.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M381.6,84.5L381.6,74.8L380.7,76.7L380.7,86.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M396.2,30.8L396.2,18.8L394.8,22.1L394.8,33.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M392.8,38.2L392.8,26.8L391.5,29.8L391.5,41.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M384.1,57.1L384.1,47.0L383.1,49.3L383.1,59.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M381.6,62.4L381.6,52.7L380.7,54.9L380.7,64.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M389.6,20.0L389.6,9.1L388.4,12.3L388.4,23.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M379.3,46.0L379.3,36.6L378.5,39.0L378.5,48.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M400.0,-35.0L400.0,-47.5L398.4,-42.8L398.4,-30.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M392.8,-14.1L392.8,-25.5L391.5,-21.6L391.5,-10.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,-5.0L389.6,-15.9L388.4,-12.3L388.4,-1.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M386.7,3.3L386.7,-7.2L385.6,-3.9L385.6,6.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M381.6,18.1L381.6,8.4L380.7,11.2L380.7,20.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M379.3,24.6L379.3,15.3L378.5,17.9L378.5,27.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M400.0,-63.7L400.0,-76.3L398.4,-71.0L398.4,-58.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M392.8,-40.2L392.8,-51.7L391.5,-47.3L391.5,-36.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,-30.0L389.6,-41.0L388.4,-36.9L388.4,-26.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M386.7,-20.7L386.7,-31.2L385.6,-27.4L385.6,-17.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M379.3,3.3L379.3,-6.0L378.5,-3.1L378.5,6.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M400.0,-92.5L400.0,-105.1L398.4,-99.2L398.4,-86.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M392.8,-66.4L392.8,-77.8L391.5,-73.0L391.5,-61.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M389.6,-55.1L389.6,-66.0L388.4,-61.5L388.4,-50.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M386.7,-44.6L386.7,-55.1L385.6,-51.0L385.6,-40.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M384.1,-35.1L384.1,-45.1L383.1,-41.4L383.1,-31.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M381.6,-26.2L381.6,-35.9L380.7,-32.4L380.7,-22.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M379.3,-18.0L379.3,-27.4L378.5,-24.1L378.5,-14.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M400.0,-121.2L400.0,-133.8L398.4,-127.4L398.4,-115.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M396.2,-106.2L396.2,-118.2L394.8,-112.4L394.8,-100.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M379.3,-39.4L379.3,-48.7L378.5,-45.1L378.5,-36.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M127.7,227.4L127.7,-232.1L186.6,-100.9L186.6,217.8Z" fill="#2a2b63"/>
+<path d="M131.9,194.8L131.9,178.3L137.1,178.7L137.1,194.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M155.6,195.0L155.6,180.5L159.6,180.9L159.6,195.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M131.9,157.0L131.9,140.4L137.1,141.9L137.1,158.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M144.5,159.6L144.5,144.1L149.1,145.5L149.1,160.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M155.6,161.9L155.6,147.4L159.6,148.6L159.6,162.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M165.3,163.9L165.3,150.3L168.9,151.3L168.9,164.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M174.0,165.7L174.0,152.8L177.2,153.8L177.2,166.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M181.7,167.3L181.7,155.1L184.6,156.0L184.6,167.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M155.6,128.8L155.6,114.3L159.6,116.3L159.6,130.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M165.3,132.8L165.3,119.1L168.9,120.9L168.9,134.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M174.0,136.3L174.0,123.4L177.2,125.0L177.2,137.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M131.9,81.2L131.9,64.7L137.1,68.3L137.1,84.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M165.3,101.6L165.3,88.0L168.9,90.5L168.9,103.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M181.7,111.6L181.7,99.5L184.6,101.5L184.6,113.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M144.5,53.6L144.5,38.2L149.1,42.3L149.1,57.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M155.6,62.6L155.6,48.1L159.6,51.8L159.6,65.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M165.3,70.5L165.3,56.9L168.9,60.1L168.9,73.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M174.0,77.5L174.0,64.7L177.2,67.5L177.2,80.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M131.9,5.5L131.9,-11.1L137.1,-5.3L137.1,10.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M144.5,18.3L144.5,2.9L149.1,7.9L149.1,23.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M155.6,29.5L155.6,15.0L159.6,19.5L159.6,33.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M144.5,-17.0L144.5,-32.5L149.1,-26.5L149.1,-11.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M155.6,-3.6L155.6,-18.1L159.6,-12.8L159.6,1.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M174.0,18.7L174.0,5.9L177.2,10.0L177.2,22.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M181.7,28.1L181.7,15.9L184.6,19.7L184.6,31.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M144.5,-52.3L144.5,-67.8L149.1,-60.9L149.1,-45.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M155.6,-36.7L155.6,-51.2L159.6,-45.1L159.6,-31.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M165.3,-22.9L165.3,-36.5L168.9,-31.1L168.9,-17.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M174.0,-10.7L174.0,-23.5L177.2,-18.7L177.2,-6.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M155.6,-69.8L155.6,-84.3L159.6,-77.4L159.6,-63.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M181.7,-27.5L181.7,-39.7L184.6,-34.8L184.6,-22.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M144.5,-123.0L144.5,-138.4L149.1,-129.6L149.1,-114.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M181.7,-55.4L181.7,-67.6L184.6,-62.1L184.6,-50.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M432.9,229.0L432.9,0.7L402.6,53.0L402.6,220.1Z" fill="#2b2c64"/>
+<path d="M416.6,194.9L416.6,179.7L414.3,180.1L414.3,194.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M410.9,195.0L410.9,180.7L408.8,181.0L408.8,195.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M423.1,157.8L423.1,141.6L420.4,143.0L420.4,158.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M410.9,162.3L410.9,148.0L408.8,149.1L408.8,163.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M405.9,164.2L405.9,150.7L404.0,151.6L404.0,164.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M416.6,125.4L416.6,110.2L414.3,112.3L414.3,127.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M405.9,133.3L405.9,119.8L404.0,121.4L404.0,134.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M416.6,90.7L416.6,75.5L414.3,78.4L414.3,93.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M410.9,96.9L410.9,82.6L408.8,85.2L408.8,99.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M13.8,246.1L13.8,-139.1L123.1,-19.4L123.1,228.2Z" fill="#30326e"/>
+<path d="M23.7,194.1L23.7,168.0L35.9,169.2L35.9,194.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M52.4,194.3L52.4,170.8L62.4,171.7L62.4,194.4Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M76.1,194.5L76.1,173.0L84.4,173.8L84.4,194.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M112.8,194.7L112.8,176.5L118.8,177.0L118.8,194.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M52.4,140.5L52.4,116.9L62.4,119.9L62.4,142.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M76.1,145.4L76.1,123.9L84.4,126.4L84.4,147.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M23.7,74.9L23.7,48.8L35.9,54.8L35.9,79.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M52.4,86.6L52.4,63.1L62.4,68.0L62.4,90.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M76.1,96.3L76.1,74.8L84.4,79.0L84.4,99.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M95.9,104.4L95.9,84.7L103.0,88.2L103.0,107.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M112.8,111.3L112.8,93.0L118.8,96.0L118.8,113.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M52.4,32.8L52.4,9.2L62.4,16.2L62.4,38.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M76.1,47.2L76.1,25.7L84.4,31.6L84.4,52.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M95.9,59.3L95.9,39.6L103.0,44.5L103.0,63.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M112.8,69.6L112.8,51.3L118.8,55.6L118.8,73.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M23.7,-44.4L23.7,-70.5L35.9,-59.5L35.9,-34.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M52.4,-21.1L52.4,-44.6L62.4,-35.7L62.4,-13.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M76.1,-1.9L76.1,-23.4L84.4,-15.9L84.4,4.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M95.9,14.2L95.9,-5.5L103.0,0.8L103.0,19.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M521.2,254.8L521.2,-559.1L435.7,-238.2L435.7,229.8Z" fill="#323473"/>
+<path d="M514.0,193.8L514.0,163.3L505.2,164.8L505.2,193.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M493.4,194.1L493.4,166.8L486.4,168.0L486.4,194.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M476.8,194.2L476.8,169.6L471.0,170.6L471.0,194.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M463.1,194.4L463.1,171.9L458.2,172.7L458.2,194.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M514.0,124.1L514.0,93.5L505.2,98.2L505.2,127.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M493.4,131.7L493.4,104.4L486.4,108.1L486.4,134.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,143.0L463.1,120.5L458.2,123.0L458.2,144.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M441.7,150.9L441.7,131.7L438.2,133.6L438.2,152.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M514.0,54.3L514.0,23.8L505.2,31.6L505.2,60.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M493.4,69.3L493.4,42.0L486.4,48.3L486.4,74.5Z" fill="#ffd59a" opacity=".9"/>
+<path d="M476.8,81.5L476.8,56.8L471.0,62.0L471.0,85.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,91.5L463.1,69.0L458.2,73.3L458.2,95.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M514.0,-15.5L514.0,-46.0L505.2,-35.0L505.2,-5.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,40.1L463.1,17.6L458.2,23.6L458.2,45.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M451.5,52.6L451.5,31.9L447.4,37.1L447.4,57.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M514.0,-85.3L514.0,-115.8L505.2,-101.6L505.2,-72.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M514.0,-155.0L514.0,-185.6L505.2,-168.2L505.2,-139.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M463.1,-62.8L463.1,-85.3L458.2,-75.8L458.2,-54.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M493.4,-180.1L493.4,-207.4L486.4,-191.0L486.4,-164.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M476.8,-144.0L476.8,-168.7L471.0,-155.2L471.0,-131.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,-114.2L463.1,-136.7L458.2,-125.5L458.2,-103.7Z" fill="#ffd59a" opacity=".9"/>
+<path d="M441.7,-68.0L441.7,-87.1L438.2,-78.9L438.2,-60.3Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M514.0,-294.6L514.0,-325.1L505.2,-301.5L505.2,-272.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M493.4,-242.5L493.4,-269.8L486.4,-250.8L486.4,-224.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M476.8,-200.4L476.8,-225.1L471.0,-209.5L471.0,-185.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M463.1,-165.7L463.1,-188.2L458.2,-175.2L458.2,-153.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M441.7,-111.8L441.7,-130.9L438.2,-121.4L438.2,-102.9Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M514.0,-364.3L514.0,-394.9L505.2,-368.1L505.2,-338.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M476.8,-256.8L476.8,-281.4L471.0,-263.8L471.0,-240.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,-217.1L463.1,-239.6L458.2,-224.9L458.2,-203.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M493.4,-367.2L493.4,-394.5L486.4,-370.4L486.4,-344.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M463.1,-268.5L463.1,-291.0L458.2,-274.6L458.2,-252.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-431.6,318.9L-431.6,-1099.3L2.0,-352.0L2.0,248.0Z" fill="#27285e"/>
+<path d="M-374.8,191.6L-374.8,130.5L-311.1,136.5L-311.1,192.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-234.9,192.5L-234.9,143.7L-193.5,147.6L-193.5,192.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-141.9,193.1L-141.9,152.4L-112.9,155.2L-112.9,193.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-25.9,193.8L-25.9,163.4L-9.4,164.9L-9.4,193.9Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-374.8,51.8L-374.8,-9.4L-311.1,9.4L-311.1,65.0Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-234.9,80.8L-234.9,32.0L-193.5,44.2L-193.5,89.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-141.9,100.1L-141.9,59.5L-112.9,68.0L-112.9,106.2Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-75.6,113.9L-75.6,79.1L-54.1,85.4L-54.1,118.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-25.9,124.2L-25.9,93.7L-9.4,98.6L-9.4,127.6Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-141.9,7.2L-141.9,-33.5L-112.9,-19.1L-112.9,19.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-374.8,-227.9L-374.8,-289.0L-311.1,-244.6L-311.1,-189.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-374.8,-367.7L-374.8,-428.9L-311.1,-371.6L-311.1,-316.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-75.6,-125.0L-75.6,-159.8L-54.1,-140.5L-54.1,-107.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-374.8,-507.5L-374.8,-568.7L-311.1,-498.7L-311.1,-443.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-141.9,-271.7L-141.9,-312.4L-112.9,-280.4L-112.9,-242.3Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-75.6,-204.6L-75.6,-239.4L-54.1,-215.8L-54.1,-182.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-141.9,-364.7L-141.9,-405.3L-112.9,-367.6L-112.9,-329.4Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-25.9,-223.9L-25.9,-254.4L-9.4,-232.8L-9.4,-203.8Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M-374.8,-787.2L-374.8,-848.4L-311.1,-752.7L-311.1,-697.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-141.9,-457.6L-141.9,-498.3L-112.9,-454.7L-112.9,-416.6Z" fill="#ffd59a" opacity=".9"/>
+<path d="M-25.9,-293.5L-25.9,-324.0L-9.4,-299.1L-9.4,-270.1Z" fill="#ffd59a" opacity=".9"/>
+<path d="M740.7,318.9L740.7,-815.6L530.4,-309.8L530.4,257.5Z" fill="#2a2b63"/>
+<path d="M702.5,191.7L702.5,131.5L661.1,138.5L661.1,192.2Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M613.5,192.7L613.5,146.5L588.5,150.7L588.5,193.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M558.1,193.3L558.1,155.9L541.4,158.7L541.4,193.5Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M613.5,-18.4L613.5,-64.5L588.5,-42.4L588.5,-0.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M702.5,-220.9L702.5,-281.0L661.1,-229.5L661.1,-175.8Z" fill="#ffd59a" opacity=".9"/>
+<path d="M613.5,-123.9L613.5,-170.1L588.5,-138.9L588.5,-96.7Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M558.1,-149.2L558.1,-186.6L541.4,-159.8L541.4,-125.0Z" fill="#ffd59a" opacity=".9"/>
+<path d="M702.5,-495.9L702.5,-556.1L661.1,-474.8L661.1,-421.1Z" fill="#5a5a9a" opacity=".5"/>
+<path d="M558.1,-234.8L558.1,-272.3L541.4,-239.4L541.4,-204.6Z" fill="#ffd59a" opacity=".9"/>
+<rect x="82.5" y="123.2" width="6.9" height="117.9" fill="#2a2440"/>
+<circle cx="86.0" cy="123.2" r="38.1" fill="#3f6f63"/>
+<circle cx="76.5" cy="113.7" r="21.0" fill="#4f8a78" opacity=".8"/>
+<rect x="171.6" y="150.5" width="4.3" height="73.7" fill="#2a2440"/>
+<circle cx="173.8" cy="150.5" r="23.8" fill="#3f6f63"/>
+<circle cx="167.8" cy="144.5" r="13.1" fill="#4f8a78" opacity=".8"/>
+<rect x="221.1" y="165.7" width="2.9" height="49.1" fill="#2a2440"/>
+<circle cx="222.5" cy="165.7" r="15.9" fill="#3f6f63"/>
+<circle cx="218.5" cy="161.7" r="8.7" fill="#4f8a78" opacity=".8"/>
+<rect x="422.4" y="127.8" width="6.5" height="110.5" fill="#2a2440"/>
+<circle cx="425.6" cy="127.8" r="35.8" fill="#3f6f63"/>
+<circle cx="416.7" cy="118.8" r="19.7" fill="#4f8a78" opacity=".8"/>
+<rect x="383.0" y="154.0" width="4.0" height="68.0" fill="#2a2440"/>
+<circle cx="385.0" cy="154.0" r="22.0" fill="#3f6f63"/>
+<circle cx="379.5" cy="148.5" r="12.1" fill="#4f8a78" opacity=".8"/>
+<rect x="360.9" y="168.7" width="2.6" height="44.2" fill="#2a2440"/>
+<circle cx="362.2" cy="168.7" r="14.3" fill="#3f6f63"/>
+<circle cx="358.7" cy="165.1" r="7.9" fill="#4f8a78" opacity=".8"/>
+<rect x="446.0" y="28.4" width="8.1" height="242.7" fill="#1c1c26"/>
+<rect x="437.3" y="16.9" width="25.4" height="69.3" rx="4.6" fill="#16161f"/>
+<circle cx="450.0" cy="31.3" r="6.9" fill="#3a1d22"/>
+<circle cx="450.0" cy="51.6" r="6.9" fill="#3a3320"/>
+<circle cx="450.0" cy="71.8" r="6.9" fill="#5cf2b0"/>
+<circle cx="450.0" cy="71.8" r="17.3" fill="#5cf2b0" opacity=".25"/>
+<rect x="287.1" y="196.6" width="65.9" height="38.4" rx="7.0" fill="#c3576d"/>
+<rect x="296.3" y="194.3" width="47.4" height="16.8" rx="4.7" fill="#7d3346"/>
+<rect x="298.9" y="197.1" width="42.2" height="12.2" fill="#1f1d2a"/>
+<rect x="291.0" y="216.7" width="9.2" height="5.6" rx="2" fill="#ff5470"/>
+<rect x="339.8" y="216.7" width="9.2" height="5.6" rx="2" fill="#ff5470"/>
+<rect x="289.7" y="235.0" width="60.6" height="6.1" fill="#141420" opacity=".55"/>
+<g fill="#f1ecff"><circle cx="171.8" cy="178.8" r="6.2"/><path d="M163.0,189.2q8.8,-3.1 17.7,0l1.0,26.0h-19.8z"/><path d="M164.0,190.3l-8.3,19.8l3.1,1.6l7.3,-15.6z"/><path d="M179.6,190.3l9.4,17.7l-3.1,2.1l-7.8,-13.5z"/><path d="M163.0,215.2l-8.3,48.4h7.3l8.3,-39.0z"/><path d="M172.3,215.2l10.4,48.4h7.3l-9.4,-48.4z"/></g>
+<path class="mr-target" d="M148.4,174.7v-8.3h8.3M195.2,174.7v-8.3h-8.3M148.4,260.5v8.3h8.3M195.2,260.5v8.3h-8.3" transform="translate(0 0)" fill="none" stroke="#a9adf0" stroke-width="2" stroke-linecap="round"/>
+<path d="M0,0H640V420H0Z M70,34 Q320,18 570,34 L640,292 L640,300 Q320,256 0,300 L0,292 Z" fill="url(#mr-frame)" fill-rule="evenodd"/>
+<path d="M70,34 Q320,18 570,34" fill="none" stroke="#2c2c38" stroke-width="3"/>
+<path d="M70,34 L0,292 M570,34 L640,292" stroke="#24242e" stroke-width="3"/>
+<path d="M110,40 L180,40 L60,290 L0,290 Z" fill="#ffffff" opacity=".035"/>
+<rect x="317" y="22" width="6" height="16" fill="#15151c"/>
+<rect x="270" y="34" width="100" height="26" rx="9" fill="#17171f" stroke="#2c2c38" stroke-width="2"/>
+<rect x="277" y="40" width="86" height="14" rx="5" fill="url(#mr-mirror)"/>
+<path d="M0,300 Q320,256 640,300 V420 H0 Z" fill="url(#mr-dash)"/>
+<path d="M0,300 Q320,256 640,300" fill="none" stroke="#34343f" stroke-width="2"/>
+<rect x="352" y="300" width="96" height="54" rx="7" fill="#101018" stroke="#2d2d3a" stroke-width="2"/>
+<rect x="358" y="306" width="84" height="42" rx="4" fill="url(#mr-screen)"/>
+<path d="M366,336 l14,-10 l12,6 l16,-14 l20,10" fill="none" stroke="#c9ccff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+<rect x="468" y="318" width="46" height="18" rx="6" fill="#121219" stroke="#2a2a35" stroke-width="2"/>
+<rect x="530" y="318" width="46" height="18" rx="6" fill="#121219" stroke="#2a2a35" stroke-width="2"/>
+<path d="M110,300 Q180,272 250,300 L250,322 Q180,300 110,322 Z" fill="#111118"/>
+<path d="M128,306 Q180,288 232,306" fill="none" stroke="#8186d1" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<circle cx="180" cy="430" r="118" fill="none" stroke="#1d1d25" stroke-width="24"/>
+<circle cx="180" cy="430" r="118" fill="none" stroke="#4a4a5a" stroke-width="4" stroke-linecap="round" stroke-dasharray="200 542" transform="rotate(-160 180 430)"/>
+<path d="M70,420 Q180,388 290,420 L270,440 Q180,412 90,440 Z" fill="#17171d"/>
+<circle cx="180" cy="430" r="34" fill="#18181f" stroke="#2a2a33" stroke-width="2"/>
+</symbol>
   </svg>
 
   <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
@@ -58,11 +1083,11 @@
         <span class="brand-text"><strong>ROBIX</strong><small>TECHNOLOGIES</small></span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Principal">
-        <a href="#solucion" data-i18n="nav.solution">Solución</a>
-        <a href="#comparativa" data-i18n="nav.compare">Comparativa</a>
-        <a href="#aplicaciones" data-i18n="nav.uses">Aplicaciones</a>
-        <a href="#modelo" data-i18n="nav.model">Modelo</a>
-        <a href="#hoja-de-ruta" data-i18n="nav.roadmap">Hoja de ruta</a>
+        <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#diferencia" data-i18n="nav.diff">Ventajas</a>
+        <a href="#para-quien" data-i18n="nav.who">Para quién</a>
+        <a href="#suscripcion" data-i18n="nav.plan">Suscripción</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
         <a href="#contacto" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.cta">Solicitar información</a>
       </nav>
       <div class="nav-tools">
@@ -80,25 +1105,274 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"><div class="grid-floor"></div><div class="glow"></div></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Realidad mixta · Formación vial · Alicante</span></p>
-          <h1 data-i18n="hero.title">Conduce un coche real<br>en una ciudad <span class="grad">virtual</span>.</h1>
-          <p class="lead" data-i18n="hero.lead"><strong>SIMDRIVE</strong> combina una cabina física de vehículo real con gafas de realidad mixta Meta Quest. El alumno se sienta, toca y ve un coche de verdad mientras conduce por calles simuladas con tráfico y peatones.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">SIMDRIVE · Simulador de conducción en realidad mixta</p>
+          <h1 data-i18n="hero.title">Conduce un coche real por una ciudad <span class="grad">virtual</span></h1>
+          <p class="lead" data-i18n="hero.lead">Una cabina de coche auténtica y unas gafas de realidad mixta. Tus alumnos se sientan al volante, ven sus manos y el salpicadero, y conducen por calles con tráfico y peatones sin salir de tu centro.</p>
           <div class="hero-ctas">
-            <a href="#contacto" class="btn btn-primary" data-i18n="hero.cta1">Quiero ser centro piloto</a>
-            <a href="#comparativa" class="btn btn-ghost" data-i18n="hero.cta2">Ver la diferencia</a>
+            <a href="#contacto" class="btn btn-primary btn-lg"><span data-i18n="hero.cta1">Solicitar información</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a href="#como-funciona" class="btn btn-ghost btn-lg"><svg class="ico"><use href="#i-play"/></svg><span data-i18n="hero.cta2">Cómo funciona</span></a>
           </div>
-          <ul class="hero-tags">
-            <li><svg class="ico"><use href="#i-car"/></svg><span data-i18n="hero.tag1">Cabina real</span></li>
-            <li><svg class="ico"><use href="#i-headset"/></svg><span data-i18n="hero.tag2">Meta Quest · MR</span></li>
-            <li><svg class="ico"><use href="#i-city"/></svg><span data-i18n="hero.tag3">Tu ciudad, simulada</span></li>
+          <ul class="hero-points">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.p1">Sin inversión inicial</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.p2">Instalación y mantenimiento incluidos</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.p3">Riesgo cero al volante</span></li>
           </ul>
         </div>
-        <div class="hero-visual">
-          <button class="logo-stage" type="button" aria-label="Robix Technologies" data-i18n-attr="title:hero.replay" title="Pulsa para repetir">
-            <span class="ring r1"></span><span class="ring r2"></span>
+        <figure class="hero-visual">
+          <div class="scene-frame">
+            <svg class="scene" viewBox="0 0 640 420" role="img" aria-labelledby="scene-t"><title id="scene-t" data-i18n="hero.alt">Vista desde la cabina real de SIMDRIVE: salpicadero y volante de verdad, y una ciudad virtual con tráfico y peatones al otro lado del parabrisas</title><use href="#art-mr"/></svg>
+            <span class="chip chip-city"><i></i><span data-i18n="hero.chip1">Ciudad virtual</span></span>
+            <span class="chip chip-ped"><i></i><span data-i18n="hero.chip2">Peatones y tráfico</span></span>
+            <span class="chip chip-real"><i></i><span data-i18n="hero.chip3">Cabina real</span></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ VALOR EN UNA LÍNEA ============ -->
+    <section class="strip" aria-label="Claves de SIMDRIVE">
+      <div class="container strip-grid">
+        <div class="strip-item"><svg class="ico"><use href="#i-car"/></svg><div><strong data-i18n="strip.1.t">Coche de verdad</strong><span data-i18n="strip.1.d">Asiento, volante, pedales y cambio reales</span></div></div>
+        <div class="strip-item"><svg class="ico"><use href="#i-headset"/></svg><div><strong data-i18n="strip.2.t">Realidad mixta</strong><span data-i18n="strip.2.d">Con gafas Meta Quest</span></div></div>
+        <div class="strip-item"><svg class="ico"><use href="#i-pin"/></svg><div><strong data-i18n="strip.3.t">Tu propia ciudad</strong><span data-i18n="strip.3.d">Calles reales, empezando por Alicante</span></div></div>
+        <div class="strip-item"><svg class="ico"><use href="#i-euro"/></svg><div><strong data-i18n="strip.4.t">Todo incluido</strong><span data-i18n="strip.4.d">Una cuota periódica y previsible</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="section light" id="como-funciona">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="how.kicker">Cómo funciona</p>
+          <h2 data-i18n="how.title">Lo mejor de lo real y de lo virtual</h2>
+          <p data-i18n="how.lead">Las gafas muestran el interior del coche tal y como es y cambian solo lo que se ve por las ventanillas. El cuerpo siente un coche; los ojos ven la calle.</p>
+        </header>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <div class="pillar-ico"><svg class="ico"><use href="#i-car"/></svg></div>
+            <h3 data-i18n="how.p1.t">Una cabina real</h3>
+            <p data-i18n="how.p1.d">El interior de un coche de verdad: asiento, volante, pedales, palanca, cinturón y espejos, cada uno en su sitio.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-ico"><svg class="ico"><use href="#i-headset"/></svg></div>
+            <h3 data-i18n="how.p2.t">Gafas de realidad mixta</h3>
+            <p data-i18n="how.p2.d">Con Meta Quest ves el habitáculo real y tus propias manos, y por el parabrisas aparece la ciudad.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-ico"><svg class="ico"><use href="#i-city"/></svg></div>
+            <h3 data-i18n="how.p3.t">Una ciudad viva</h3>
+            <p data-i18n="how.p3.d">Calles inspiradas en ciudades reales, con tráfico, peatones y semáforos que reaccionan a cada maniobra.</p>
+          </article>
+        </div>
+
+        <ol class="steps reveal">
+          <li><span class="step-n">1</span><h3 data-i18n="how.s1.t">Súbete al coche</h3><p data-i18n="how.s1.d">Asiento, cinturón y espejos, como en una clase práctica.</p></li>
+          <li><span class="step-n">2</span><h3 data-i18n="how.s2.t">Ponte las gafas</h3><p data-i18n="how.s2.d">La cabina y el coche virtual quedan alineados al momento.</p></li>
+          <li><span class="step-n">3</span><h3 data-i18n="how.s3.t">Conduce</h3><p data-i18n="how.s3.d">El instructor elige la ruta, el clima y las situaciones.</p></li>
+          <li><span class="step-n">4</span><h3 data-i18n="how.s4.t">Mide el progreso</h3><p data-i18n="how.s4.d">Cada sesión genera un informe claro de errores y evolución.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ LA DIFERENCIA ============ -->
+    <section class="section dark" id="diferencia">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="diff.kicker">La diferencia</p>
+          <h2 data-i18n="diff.title">Se siente como un coche porque es un coche</h2>
+          <p data-i18n="diff.lead">Un simulador de pantallas se queda en el monitor. SIMDRIVE te rodea.</p>
+        </header>
+
+        <div class="versus reveal">
+          <figure class="vs-card vs-old">
+            <svg class="vs-art" viewBox="0 0 400 240" aria-hidden="true"><rect x="0" y="0" width="400" height="240" fill="#0e0e14"/>
+              <g stroke="#2a2a36" stroke-width="1"><path d="M0 170h400M60 0v170M340 0v170"/></g>
+              <g fill="#151a2b" stroke="#4a4f66" stroke-width="3">
+                <polygon points="30,62 128,72 128,142 30,152"/>
+                <rect x="138" y="68" width="124" height="78" rx="3"/>
+                <polygon points="272,72 370,62 370,152 272,142"/>
+              </g>
+              <g fill="#23283d"><rect x="146" y="76" width="108" height="62"/><path d="M146 118 L200 96 L254 118 V138 H146Z" fill="#2c3350"/></g>
+              <path d="M200 146v24M170 170h60" stroke="#4a4f66" stroke-width="4"/>
+              <rect x="150" y="186" width="100" height="10" rx="4" fill="#2a2a36"/>
+              <circle cx="200" cy="200" r="28" fill="none" stroke="#6b6f85" stroke-width="7"/>
+              <circle cx="200" cy="200" r="7" fill="#6b6f85"/></svg>
+            <figcaption>
+              <span class="vs-tag" data-i18n="diff.old.tag">Simulador de pantallas</span>
+              <p data-i18n="diff.old.d">Monitores, asiento genérico y volante de videojuego. La habitación sigue a la vista.</p>
+            </figcaption>
+          </figure>
+          <figure class="vs-card vs-new">
+            <svg class="vs-art" viewBox="0 30 640 384" aria-hidden="true"><use href="#art-mr"/></svg>
+            <figcaption>
+              <span class="vs-tag" data-i18n="diff.new.tag">SIMDRIVE</span>
+              <p data-i18n="diff.new.d">Un coche real a tu alrededor y una ciudad viva al otro lado del cristal. Sin bordes ni pantallas.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="compare reveal" role="table" aria-label="Comparativa">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader" data-i18n="diff.th.old">Pantallas</span>
+            <span role="columnheader" class="us">SIMDRIVE</span>
+          </div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r1">Posición y mandos de un coche real</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r2">Visión 360° con profundidad real</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r3">Ver tus manos, el volante y el salpicadero</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r4">Mirar por las ventanillas y los espejos</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r5">Practicar en las calles de tu ciudad</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+          <div class="compare-row" role="row"><span role="rowheader" data-i18n="diff.r6">Sin compra de equipo: todo incluido</span><span role="cell" class="no" aria-label="No"><svg class="ico"><use href="#i-x"/></svg></span><span role="cell" class="yes" aria-label="Sí"><svg class="ico"><use href="#i-check"/></svg></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARA QUIÉN ============ -->
+    <section class="section light" id="para-quien">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="who.kicker">Para quién</p>
+          <h2 data-i18n="who.title">Una solución pensada para tu centro</h2>
+          <p data-i18n="who.lead">Elige tu caso y descubre qué puede hacer SIMDRIVE por ti.</p>
+        </header>
+
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Tipo de centro">
+            <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><svg class="ico"><use href="#i-school"/></svg><span data-i18n="who.t1">Autoescuelas</span></button>
+            <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-heart"/></svg><span data-i18n="who.t2">Rehabilitación</span></button>
+            <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-truck"/></svg><span data-i18n="who.t3">Empresas y flotas</span></button>
+            <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-people"/></svg><span data-i18n="who.t4">Educación y más</span></button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <div class="panel-copy">
+              <h3 data-i18n="who.p1.t">Más valor en cada clase</h3>
+              <p data-i18n="who.p1.d">Prepara a tus alumnos antes de salir a la calle y diferencia tu autoescuela con una experiencia que tus competidores no ofrecen.</p>
+              <a href="#contacto" class="link-arrow"><span data-i18n="who.cta">Quiero saber más</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="panel-list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p1.l1">Primeras horas al volante sin nervios ni riesgos</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p1.l2">Rotondas, incorporaciones y cruces del examen, tantas veces como haga falta</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p1.l3">Lluvia, noche o niebla cuando tú decidas</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p1.l4">Un reclamo diferencial para atraer nuevos alumnos</span></li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="who.p2.t">Volver a conducir, paso a paso</h3>
+              <p data-i18n="who.p2.d">Una herramienta de apoyo para los profesionales que acompañan la vuelta a la conducción, en un entorno seguro y controlado.</p>
+              <a href="#contacto" class="link-arrow"><span data-i18n="who.cta">Quiero saber más</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="panel-list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p2.l1">Reentrenamiento progresivo, sin salir del centro</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p2.l2">Situaciones ajustables a cada persona</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p2.l3">Registro objetivo de cada sesión para apoyar la valoración</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p2.l4">Posición y mandos de un coche de verdad</span></li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="who.p3.t">Conductores más seguros y eficientes</h3>
+              <p data-i18n="who.p3.d">Formación práctica para equipos que pasan el día al volante: comerciales, reparto y transporte.</p>
+              <a href="#contacto" class="link-arrow"><span data-i18n="who.cta">Quiero saber más</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="panel-list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p3.l1">Conducción preventiva ante situaciones de riesgo</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p3.l2">Hábitos de conducción eficiente</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p3.l3">Formación en tus propias instalaciones</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p3.l4">Informes por conductor</span></li>
+            </ul>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+            <div class="panel-copy">
+              <h3 data-i18n="who.p4.t">Seguridad vial que se recuerda</h3>
+              <p data-i18n="who.p4.d">Para colegios, institutos, administraciones, centros de reconocimiento, universidades y eventos.</p>
+              <a href="#contacto" class="link-arrow"><span data-i18n="who.cta">Quiero saber más</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="panel-list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p4.l1">Campañas de concienciación con impacto real</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p4.l2">Pruebas de atención y reacción en tráfico realista</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p4.l3">Estudios sobre el comportamiento del conductor</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="who.p4.l4">Ferias y experiencias de marca que no se olvidan</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNCIONALIDADES ============ -->
+    <section class="section light light-2" id="funcionalidades">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="feat.kicker">Funcionalidades</p>
+          <h2 data-i18n="feat.title">Todo lo necesario para enseñar y evaluar</h2>
+        </header>
+        <div class="features">
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-pin"/></svg></span><h3 data-i18n="feat.f1.t">Tu ciudad, digitalizada</h3><p data-i18n="feat.f1.d">Practica en entornos basados en calles reales: las mismas rotondas y cruces del día a día.</p></article>
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-people"/></svg></span><h3 data-i18n="feat.f2.t">Tráfico y peatones vivos</h3><p data-i18n="feat.f2.d">Coches, ciclistas y peatones que se comportan como en la calle y reaccionan a lo que haces.</p></article>
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-rain"/></svg></span><h3 data-i18n="feat.f3.t">Clima y hora a demanda</h3><p data-i18n="feat.f3.d">Lluvia, niebla, noche o deslumbramientos sin esperar a que ocurran.</p></article>
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-alert"/></svg></span><h3 data-i18n="feat.f4.t">Situaciones de riesgo</h3><p data-i18n="feat.f4.d">Un peatón que cruza sin mirar o una frenada brusca: se entrenan sin peligro y se repiten.</p></article>
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-panel"/></svg></span><h3 data-i18n="feat.f5.t">Panel del instructor</h3><p data-i18n="feat.f5.d">Elige escenarios, provoca eventos y sigue la sesión en directo desde una tablet o un ordenador.</p></article>
+          <article class="feature reveal"><span class="f-ico"><svg class="ico"><use href="#i-chart"/></svg></span><h3 data-i18n="feat.f6.t">Informes de progreso</h3><p data-i18n="feat.f6.d">Errores, atención, tiempos de reacción y evolución de cada alumno, en un informe fácil de leer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUSCRIPCIÓN ============ -->
+    <section class="section dark plan-section" id="suscripcion">
+      <div class="container plan">
+        <div class="plan-copy reveal">
+          <p class="kicker" data-i18n="plan.kicker">Suscripción</p>
+          <h2 data-i18n="plan.title">Todo incluido, sin inversión inicial</h2>
+          <p class="plan-lead" data-i18n="plan.lead">SIMDRIVE se contrata como un servicio: una cuota periódica y previsible, y nosotros nos ocupamos de todo lo demás.</p>
+          <ul class="plan-points">
+            <li><svg class="ico"><use href="#i-euro"/></svg><div><strong data-i18n="plan.b1.t">Sin comprar equipos</strong><span data-i18n="plan.b1.d">Empieza sin una gran inversión.</span></div></li>
+            <li><svg class="ico"><use href="#i-refresh"/></svg><div><strong data-i18n="plan.b2.t">Siempre actualizado</strong><span data-i18n="plan.b2.d">Nuevos escenarios y mejoras sin coste extra.</span></div></li>
+            <li><svg class="ico"><use href="#i-wrench"/></svg><div><strong data-i18n="plan.b3.t">Sin preocupaciones</strong><span data-i18n="plan.b3.d">Mantenimiento y soporte de nuestra parte.</span></div></li>
+          </ul>
+        </div>
+        <div class="plan-card reveal">
+          <p class="plan-name">SIMDRIVE</p>
+          <p class="plan-price" data-i18n="plan.price">Cuota a medida de tu centro</p>
+          <ul class="checklist">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.1">Cabina física instalada en tu centro</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.2">Gafas de realidad mixta Meta Quest</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.3">Software y biblioteca de escenarios</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.4">Panel del instructor e informes</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.5">Actualizaciones y nuevos entornos</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.inc.6">Mantenimiento, soporte y formación de tu equipo</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn-primary btn-lg btn-block" data-i18n="plan.cta">Pedir una propuesta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section class="section light" id="faq">
+      <div class="container faq-wrap">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="faq.kicker">Preguntas frecuentes</p>
+          <h2 data-i18n="faq.title">Resolvemos tus dudas</h2>
+        </header>
+        <div class="faq reveal">
+          <details open><summary><span data-i18n="faq.q1">¿Qué es la realidad mixta?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a1">Es la combinación de lo real y lo virtual. Con las gafas ves el interior del coche, el volante y tus propias manos tal y como son, y por las ventanillas aparece una ciudad simulada.</p></details>
+          <details><summary><span data-i18n="faq.q2">¿Qué incluye la suscripción?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a2">La cabina instalada en tu centro, las gafas, el software con su biblioteca de escenarios, el panel del instructor, las actualizaciones, el mantenimiento y la formación de tu equipo.</p></details>
+          <details><summary><span data-i18n="faq.q3">¿Hacen falta conocimientos técnicos?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a3">No. El instructor controla la sesión desde un panel sencillo y te enseñamos a sacarle partido desde el primer día.</p></details>
+          <details><summary><span data-i18n="faq.q4">¿Puedo practicar en las calles de mi ciudad?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a4">Sí. Los entornos se basan en calles reales, empezando por Alicante, para practicar en los mismos cruces y rotondas donde se conducirá después.</p></details>
+          <details><summary><span data-i18n="faq.q5">¿Para qué tipo de centros es?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a5">Autoescuelas, centros de rehabilitación y cualquier organización que forme o evalúe a conductores: empresas, flotas, centros de reconocimiento, colegios o administraciones.</p></details>
+          <details><summary><span data-i18n="faq.q6">¿Cuánto cuesta?</span><svg class="ico"><use href="#i-chevron"/></svg></summary><p data-i18n="faq.a6">Depende del tipo de centro y del uso que le vayas a dar. Escríbenos y te preparamos una propuesta a medida.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section dark contact-section" id="contacto">
+      <div class="container contact">
+        <div class="contact-copy reveal">
+          <button class="logo-stage" type="button" aria-label="Robix Technologies" data-i18n-attr="title:contact.replay" title="Pulsa para repetir">
             <span id="hero-logo" class="hero-logo"><!-- LOGO:START (generado por tools/build_logo.py, no editar) --><svg xmlns="http://www.w3.org/2000/svg" viewBox="221.5 150 812 712" aria-hidden="true" focusable="false">
   
   <style>
@@ -176,377 +1450,32 @@
   </g>
 </svg><!-- LOGO:END --></span>
           </button>
-          <p class="product-badge"><span>SIMDRIVE</span> <em data-i18n="hero.badge">by Robix Technologies</em></p>
-        </div>
-      </div>
-      <a href="#problema" class="scroll-cue" aria-label="Bajar"><span></span></a>
-    </section>
-
-    <!-- ============ PROBLEMA ============ -->
-    <section class="section" id="problema">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="problem.kicker">El reto</p>
-          <h2 data-i18n="problem.title">Los simuladores actuales se quedan en la pantalla</h2>
-          <p data-i18n="problem.lead">Los simuladores de conducción ya han demostrado su valor en la formación vial. Pero la mayoría siguen el mismo esquema: un asiento genérico frente a varios monitores. El cerebro no se lo termina de creer y lo aprendido no se transfiere igual de bien al coche real.</p>
-        </header>
-        <div class="cards-3">
-          <article class="card reveal">
-            <div class="card-ico"><svg class="ico"><use href="#i-screen"/></svg></div>
-            <h3 data-i18n="problem.c1.t">Inmersión limitada</h3>
-            <p data-i18n="problem.c1.d">Las pantallas planas no dan profundidad ni visión periférica real. Entre monitor y monitor se ve la habitación.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-ico"><svg class="ico"><use href="#i-seat"/></svg></div>
-            <h3 data-i18n="problem.c2.t">Desconexión física</h3>
-            <p data-i18n="problem.c2.d">Volantes y asientos de tipo videojuego que no se parecen a la posición, los mandos ni las dimensiones de un vehículo real.</p>
-          </article>
-          <article class="card reveal">
-            <div class="card-ico"><svg class="ico"><use href="#i-map"/></svg></div>
-            <h3 data-i18n="problem.c3.t">Escenarios genéricos</h3>
-            <p data-i18n="problem.c3.d">Ciudades ficticias que no tienen nada que ver con las calles, rotondas y cruces donde el alumno conducirá mañana.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SOLUCIÓN / CÓMO FUNCIONA ============ -->
-    <section class="section section-alt" id="solucion">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="solution.kicker">La solución · SIMDRIVE</p>
-          <h2 data-i18n="solution.title">Lo real y lo virtual, en el mismo coche</h2>
-          <p data-i18n="solution.lead">Gracias a la realidad mixta, las gafas muestran el interior físico del coche tal y como es (tus manos, el volante, el salpicadero) y sustituyen solo lo que se ve por las ventanillas por una ciudad simulada.</p>
-        </header>
-
-        <div class="equation reveal" aria-label="Cabina real + Meta Quest + Ciudad simulada = Inmersión total">
-          <div class="eq-item">
-            <div class="eq-ico"><svg class="ico"><use href="#i-car"/></svg></div>
-            <h3 data-i18n="solution.l1.t">Cabina física real</h3>
-            <p data-i18n="solution.l1.d">El interior de un coche real seccionado: asiento, volante, pedales, palanca, cinturón y espejos en su sitio.</p>
-          </div>
-          <span class="eq-op">+</span>
-          <div class="eq-item">
-            <div class="eq-ico"><svg class="ico"><use href="#i-headset"/></svg></div>
-            <h3 data-i18n="solution.l2.t">Gafas Meta Quest</h3>
-            <p data-i18n="solution.l2.d">Realidad mixta con passthrough a color: ves el habitáculo real y tus manos, sin mandos ni pantallas.</p>
-          </div>
-          <span class="eq-op">+</span>
-          <div class="eq-item">
-            <div class="eq-ico"><svg class="ico"><use href="#i-city"/></svg></div>
-            <h3 data-i18n="solution.l3.t">Ciudad simulada</h3>
-            <p data-i18n="solution.l3.d">Entornos inspirados en ciudades reales, empezando por Alicante, con tráfico, peatones y semáforos con comportamiento propio.</p>
-          </div>
-          <span class="eq-op">=</span>
-          <div class="eq-item eq-result">
-            <div class="eq-ico"><svg class="ico"><use href="#i-spark"/></svg></div>
-            <h3 data-i18n="solution.l4.t">Inmersión total</h3>
-            <p data-i18n="solution.l4.d">El cuerpo siente un coche. Los ojos ven una ciudad. El aprendizaje se transfiere a la carretera.</p>
-          </div>
-        </div>
-
-        <ol class="steps reveal">
-          <li><span class="step-n">01</span><div><h4 data-i18n="solution.s1.t">Sube al coche</h4><p data-i18n="solution.s1.d">El alumno se sienta en la cabina y se pone el cinturón, como en una clase práctica.</p></div></li>
-          <li><span class="step-n">02</span><div><h4 data-i18n="solution.s2.t">Ponte las gafas</h4><p data-i18n="solution.s2.d">El sistema alinea la cabina física con el vehículo virtual en segundos.</p></div></li>
-          <li><span class="step-n">03</span><div><h4 data-i18n="solution.s3.t">Conduce</h4><p data-i18n="solution.s3.d">El instructor elige ruta, clima y situaciones desde su panel y sigue la sesión en directo.</p></div></li>
-          <li><span class="step-n">04</span><div><h4 data-i18n="solution.s4.t">Analiza</h4><p data-i18n="solution.s4.d">Al terminar, informe de la sesión con errores, tiempos de reacción y evolución.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ COMPARATIVA ============ -->
-    <section class="section" id="comparativa">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="compare.kicker">La diferencia</p>
-          <h2 data-i18n="compare.title">Pantallas frente a realidad mixta</h2>
-          <p data-i18n="compare.lead">Así se compara la experiencia de un simulador tradicional con la de SIMDRIVE.</p>
-        </header>
-
-        <div class="versus reveal">
-          <figure class="vs-card vs-old">
-            <svg class="vs-art" viewBox="0 0 400 240" aria-hidden="true">
-              <rect x="0" y="0" width="400" height="240" fill="#0e0e14"/>
-              <!-- pared / habitación visible -->
-              <g stroke="#2a2a36" stroke-width="1"><path d="M0 170h400M60 0v170M340 0v170"/></g>
-              <!-- monitores -->
-              <g fill="#151a2b" stroke="#4a4f66" stroke-width="3">
-                <polygon points="30,62 128,72 128,142 30,152"/>
-                <rect x="138" y="68" width="124" height="78" rx="3"/>
-                <polygon points="272,72 370,62 370,152 272,142"/>
-              </g>
-              <g fill="#23283d"><rect x="146" y="76" width="108" height="62"/><path d="M146 118 L200 96 L254 118 V138 H146Z" fill="#2c3350"/></g>
-              <!-- huecos -->
-              <g fill="#e05d6f"><circle cx="133" cy="107" r="5"/><circle cx="267" cy="107" r="5"/></g>
-              <!-- soporte + volante de juego -->
-              <path d="M200 146v24M170 170h60" stroke="#4a4f66" stroke-width="4"/>
-              <rect x="150" y="186" width="100" height="10" rx="4" fill="#2a2a36"/>
-              <circle cx="200" cy="200" r="28" fill="none" stroke="#6b6f85" stroke-width="7"/>
-              <circle cx="200" cy="200" r="7" fill="#6b6f85"/>
-            </svg>
-            <figcaption>
-              <h3 data-i18n="compare.old.t">Simulador tradicional</h3>
-              <p data-i18n="compare.old.d">Monitores, asiento genérico y volante de videojuego. La habitación sigue a la vista.</p>
-            </figcaption>
-          </figure>
-
-          <div class="vs-badge">VS</div>
-
-          <figure class="vs-card vs-new">
-            <svg class="vs-art" viewBox="0 0 400 240" aria-hidden="true">
-              <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f8f"/><stop offset="1" stop-color="#b9a4e8"/></linearGradient>
-                <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b33"/><stop offset="1" stop-color="#121217"/></linearGradient>
-              </defs>
-              <!-- vista virtual a través del parabrisas -->
-              <rect x="0" y="0" width="400" height="240" fill="url(#sky)"/>
-              <g fill="#232650">
-                <rect x="20" y="70" width="40" height="80"/><rect x="62" y="50" width="34" height="100"/><rect x="98" y="84" width="40" height="66"/>
-                <rect x="262" y="60" width="36" height="90"/><rect x="300" y="40" width="44" height="110"/><rect x="346" y="78" width="40" height="72"/>
-              </g>
-              <g fill="#ffd98a" opacity=".85">
-                <rect x="70" y="60" width="5" height="6"/><rect x="82" y="74" width="5" height="6"/><rect x="310" y="54" width="5" height="6"/><rect x="326" y="70" width="5" height="6"/><rect x="272" y="80" width="5" height="6"/>
-              </g>
-              <path d="M0 150 H400 V240 H0Z" fill="#30324a"/>
-              <path d="M170 150 L230 150 L330 240 L70 240Z" fill="#3c3f5c"/>
-              <path d="M199 156v10M198 176v14M197 200v18" stroke="#e6e6f2" stroke-width="3"/>
-              <!-- peatón y coche virtuales -->
-              <g fill="#8186d1"><circle cx="150" cy="134" r="4"/><rect x="147" y="139" width="6" height="12" rx="2"/></g>
-              <rect x="236" y="138" width="30" height="16" rx="4" fill="#c56b7d"/>
-              <!-- marco real del coche -->
-              <path d="M0 0 H400 V40 Q300 26 200 26 Q100 26 0 40Z" fill="#111116"/>
-              <path d="M0 40 L40 40 L0 200Z M400 40 L360 40 L400 200Z" fill="#111116"/>
-              <path d="M0 176 Q200 150 400 176 V240 H0Z" fill="url(#dash)"/>
-              <rect x="186" y="6" width="28" height="12" rx="3" fill="#2a2a33"/>
-              <!-- volante real -->
-              <circle cx="120" cy="230" r="46" fill="none" stroke="#3a3a44" stroke-width="12"/>
-              <path d="M78 228 H162 M120 230 V276" stroke="#3a3a44" stroke-width="10"/>
-              <!-- etiquetas -->
-              <g font-family="Inter, sans-serif" font-size="11" font-weight="600">
-                <rect x="252" y="196" width="66" height="20" rx="10" fill="#8186d1"/>
-                <text x="285" y="210" text-anchor="middle" fill="#0b0b12" class="vs-label-real">REAL</text>
-                <rect x="160" y="96" width="80" height="20" rx="10" fill="#0b0b12" opacity=".75"/>
-                <text x="200" y="110" text-anchor="middle" fill="#e9e9ff" class="vs-label-virtual">VIRTUAL</text>
-              </g>
-            </svg>
-            <figcaption>
-              <h3 data-i18n="compare.new.t">SIMDRIVE · Realidad mixta</h3>
-              <p data-i18n="compare.new.d">Cabina real a tu alrededor y una ciudad viva al otro lado del cristal. Sin bordes ni pantallas.</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="compare.th.feature">Aspecto</th>
-                <th scope="col" data-i18n="compare.th.old">Simulador tradicional</th>
-                <th scope="col" class="col-us">SIMDRIVE</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" data-i18n="compare.r1">Sensación de estar en un coche</th>
-                <td><span class="meter" data-level="1"></span><span data-i18n="compare.low">Baja</span></td>
-                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.high">Alta</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r2">Campo de visión</th>
-                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r2.old">Limitado a monitores</span></td>
-                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r2.new">360°, mirar por la ventanilla y espejos</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r3">Mandos y posición de conducción</th>
-                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r3.old">Periféricos genéricos</span></td>
-                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r3.new">Los de un vehículo real</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r4">Percepción de profundidad y distancias</th>
-                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r4.old">Imagen plana</span></td>
-                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r4.new">Visión estereoscópica</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r5">Ver tus propias manos y el habitáculo</th>
-                <td><svg class="ico ico-no"><use href="#i-x"/></svg><span data-i18n="compare.no">No</span></td>
-                <td class="col-us"><svg class="ico ico-yes"><use href="#i-check"/></svg><span data-i18n="compare.yes">Sí</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r6">Calles de tu propia ciudad</th>
-                <td><svg class="ico ico-no"><use href="#i-x"/></svg><span data-i18n="compare.r6.old">Ciudades genéricas</span></td>
-                <td class="col-us"><svg class="ico ico-yes"><use href="#i-check"/></svg><span data-i18n="compare.r6.new">Entornos locales, empezando por Alicante</span></td>
-              </tr>
-              <tr>
-                <th scope="row" data-i18n="compare.r7">Modelo de adquisición</th>
-                <td><span data-i18n="compare.r7.old">Compra con inversión inicial elevada</span></td>
-                <td class="col-us"><span data-i18n="compare.r7.new">Suscripción todo incluido</span></td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="footnote" data-i18n="compare.note">Comparativa cualitativa frente a simuladores de conducción basados en monitores. SIMDRIVE se encuentra en fase de desarrollo.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FUNCIONALIDADES ============ -->
-    <section class="section section-alt" id="funcionalidades">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="features.kicker">Funcionalidades</p>
-          <h2 data-i18n="features.title">Diseñado para enseñar, evaluar y medir</h2>
-        </header>
-        <div class="features">
-          <article class="feature reveal"><svg class="ico"><use href="#i-pin"/></svg><h3 data-i18n="features.f1.t">Tu ciudad, digitalizada</h3><p data-i18n="features.f1.d">Practica en entornos basados en calles reales, empezando por Alicante: las mismas rotondas y cruces del examen.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-people"/></svg><h3 data-i18n="features.f2.t">Tráfico y peatones vivos</h3><p data-i18n="features.f2.d">Vehículos, ciclistas y peatones con comportamiento propio que reaccionan a lo que haces.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-rain"/></svg><h3 data-i18n="features.f3.t">Clima y hora del día</h3><p data-i18n="features.f3.d">Lluvia, niebla, noche o deslumbramientos, a demanda y sin esperar a que ocurran.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-alert"/></svg><h3 data-i18n="features.f4.t">Situaciones de riesgo</h3><p data-i18n="features.f4.d">Un peatón que cruza sin mirar o una frenada brusca delante: se entrenan sin peligro y se repiten las veces que haga falta.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-panel"/></svg><h3 data-i18n="features.f5.t">Panel del instructor</h3><p data-i18n="features.f5.d">Configura escenarios, provoca eventos y sigue la sesión en tiempo real desde una tablet o un PC.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-chart"/></svg><h3 data-i18n="features.f6.t">Informes de progreso</h3><p data-i18n="features.f6.d">Métricas objetivas por sesión y por alumno: errores, atención, tiempos de reacción y evolución.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-shield"/></svg><h3 data-i18n="features.f7.t">Riesgo cero</h3><p data-i18n="features.f7.d">Primeras horas al volante, conductores con miedo o personas en rehabilitación, en un entorno controlado.</p></article>
-          <article class="feature reveal"><svg class="ico"><use href="#i-refresh"/></svg><h3 data-i18n="features.f8.t">Siempre actualizado</h3><p data-i18n="features.f8.d">Nuevos escenarios, ciudades y mejoras de software incluidos en la suscripción.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ APLICACIONES ============ -->
-    <section class="section" id="aplicaciones">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="uses.kicker">Aplicaciones</p>
-          <h2 data-i18n="uses.title">Para quién es SIMDRIVE</h2>
-          <p data-i18n="uses.lead">Empezamos por la formación vial, pero la tecnología sirve para cualquier organización que necesite entrenar o evaluar a conductores.</p>
-        </header>
-        <div class="uses">
-          <article class="use use-main reveal">
-            <svg class="ico"><use href="#i-school"/></svg>
-            <h3 data-i18n="uses.u1.t">Autoescuelas</h3>
-            <p data-i18n="uses.u1.d">Clases previas al coche real, más alumnos atendidos por instructor, prácticas en condiciones difíciles y un factor diferencial para atraer alumnos.</p>
-          </article>
-          <article class="use use-main reveal">
-            <svg class="ico"><use href="#i-heart"/></svg>
-            <h3 data-i18n="uses.u2.t">Centros de rehabilitación</h3>
-            <p data-i18n="uses.u2.d">Reentrenamiento progresivo de la conducción y apoyo a la valoración de capacidades en un entorno seguro y medible, junto a los profesionales sanitarios.</p>
-          </article>
-          <article class="use reveal">
-            <svg class="ico"><use href="#i-truck"/></svg>
-            <h3 data-i18n="uses.u3.t">Empresas y flotas</h3>
-            <p data-i18n="uses.u3.d">Formación en conducción eficiente y segura para equipos comerciales, reparto y transporte.</p>
-          </article>
-          <article class="use reveal">
-            <svg class="ico"><use href="#i-clipboard"/></svg>
-            <h3 data-i18n="uses.u4.t">Centros de reconocimiento</h3>
-            <p data-i18n="uses.u4.d">Pruebas complementarias de atención y reacción en situaciones de tráfico realistas.</p>
-          </article>
-          <article class="use reveal">
-            <svg class="ico"><use href="#i-people"/></svg>
-            <h3 data-i18n="uses.u5.t">Educación y seguridad vial</h3>
-            <p data-i18n="uses.u5.d">Campañas, colegios, institutos y administraciones públicas que quieren concienciar con experiencias que se recuerdan.</p>
-          </article>
-          <article class="use reveal">
-            <svg class="ico"><use href="#i-flask"/></svg>
-            <h3 data-i18n="uses.u6.t">Investigación y eventos</h3>
-            <p data-i18n="uses.u6.d">Universidades, estudios de comportamiento del conductor, ferias y experiencias de marca.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MODELO DE NEGOCIO ============ -->
-    <section class="section section-alt" id="modelo">
-      <div class="container model">
-        <div class="model-copy reveal">
-          <p class="kicker" data-i18n="model.kicker">Modelo</p>
-          <h2 data-i18n="model.title">Simulación como servicio</h2>
-          <p data-i18n="model.lead">Sin grandes inversiones iniciales. SIMDRIVE se ofrece mediante una <strong>suscripción</strong> que convierte el simulador en un coste de servicio previsible, igual que cualquier otro servicio del centro.</p>
-          <div class="model-compare">
-            <div><span class="label" data-i18n="model.capex">Compra tradicional</span><strong data-i18n="model.capex.d">Inversión elevada, mantenimiento a tu cargo y equipo que se queda obsoleto</strong></div>
-            <svg class="ico"><use href="#i-arrow"/></svg>
-            <div class="hl"><span class="label" data-i18n="model.opex">SIMDRIVE</span><strong data-i18n="model.opex.d">Cuota periódica, todo incluido y siempre actualizado</strong></div>
-          </div>
-        </div>
-        <div class="model-card reveal">
-          <h3 data-i18n="model.inc.title">La suscripción incluye</h3>
-          <ul class="checklist">
-            <li><svg class="ico"><use href="#i-car"/></svg><span data-i18n="model.inc.1">Cabina física instalada en tu centro</span></li>
-            <li><svg class="ico"><use href="#i-headset"/></svg><span data-i18n="model.inc.2">Gafas de realidad mixta Meta Quest</span></li>
-            <li><svg class="ico"><use href="#i-city"/></svg><span data-i18n="model.inc.3">Software de simulación y biblioteca de escenarios</span></li>
-            <li><svg class="ico"><use href="#i-panel"/></svg><span data-i18n="model.inc.4">Panel del instructor e informes</span></li>
-            <li><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="model.inc.5">Actualizaciones y nuevos entornos</span></li>
-            <li><svg class="ico"><use href="#i-wrench"/></svg><span data-i18n="model.inc.6">Mantenimiento, soporte y formación del personal</span></li>
-          </ul>
-          <a href="#contacto" class="btn btn-primary btn-block" data-i18n="model.cta">Consultar condiciones</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HOJA DE RUTA ============ -->
-    <section class="section" id="hoja-de-ruta">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker" data-i18n="roadmap.kicker">Hoja de ruta</p>
-          <h2 data-i18n="roadmap.title">Un proyecto que acaba de arrancar</h2>
-          <p data-i18n="roadmap.lead">Robix Technologies es una startup alicantina en fase inicial. Buscamos autoescuelas, centros y partners que quieran construir SIMDRIVE con nosotros.</p>
-        </header>
-        <ol class="timeline">
-          <li class="tl-item is-current reveal">
-            <span class="tl-dot"></span>
-            <p class="tl-phase" data-i18n="roadmap.p1.phase">Fase 1 · Ahora</p>
-            <h3 data-i18n="roadmap.p1.t">Concepto y diseño</h3>
-            <p data-i18n="roadmap.p1.d">Definición del producto, arquitectura técnica y validación con autoescuelas y centros.</p>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <p class="tl-phase" data-i18n="roadmap.p2.phase">Fase 2</p>
-            <h3 data-i18n="roadmap.p2.t">Prototipo</h3>
-            <p data-i18n="roadmap.p2.d">Primera cabina física integrada con Meta Quest y un primer entorno urbano de Alicante.</p>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <p class="tl-phase" data-i18n="roadmap.p3.phase">Fase 3</p>
-            <h3 data-i18n="roadmap.p3.t">Programa piloto</h3>
-            <p data-i18n="roadmap.p3.d">Pruebas reales con centros piloto, medición de resultados y mejora continua.</p>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot"></span>
-            <p class="tl-phase" data-i18n="roadmap.p4.phase">Fase 4</p>
-            <h3 data-i18n="roadmap.p4.t">Lanzamiento</h3>
-            <p data-i18n="roadmap.p4.d">Despliegue comercial por suscripción y nuevas ciudades y aplicaciones.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ CONTACTO ============ -->
-    <section class="section section-contact" id="contacto">
-      <div class="container contact">
-        <div class="contact-copy reveal">
-          <p class="kicker" data-i18n="contact.kicker">Contacto</p>
-          <h2 data-i18n="contact.title">¿Quieres ser uno de los primeros centros SIMDRIVE?</h2>
-          <p data-i18n="contact.lead">Estamos buscando autoescuelas, centros de rehabilitación y empresas interesadas en el programa piloto. Cuéntanos qué necesitas.</p>
+          <h2 data-i18n="contact.title">Lleva SIMDRIVE a tu centro</h2>
+          <p class="contact-lead" data-i18n="contact.lead">Cuéntanos qué necesitas y te preparamos una propuesta a medida, sin compromiso.</p>
           <ul class="contact-info">
             <li><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="contact.place">Alicante, España</span></li>
-            <li><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="contact.soon">Datos de contacto disponibles próximamente</span></li>
           </ul>
         </div>
         <form class="contact-form reveal" id="contact-form" novalidate>
+          <h3 data-i18n="form.title">Solicita información</h3>
           <div class="form-row">
             <label><span data-i18n="form.name">Nombre</span><input type="text" name="name" autocomplete="name" required></label>
-            <label><span data-i18n="form.org">Centro / empresa</span><input type="text" name="org" autocomplete="organization"></label>
+            <label><span data-i18n="form.org">Centro o empresa</span><input type="text" name="org" autocomplete="organization"></label>
           </div>
           <div class="form-row">
             <label><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email" required></label>
-            <label><span data-i18n="form.type">Tipo de organización</span>
+            <label><span data-i18n="form.type">Tipo de centro</span>
               <select name="type">
                 <option data-i18n="form.type.1">Autoescuela</option>
                 <option data-i18n="form.type.2">Centro de rehabilitación</option>
-                <option data-i18n="form.type.3">Empresa / flota</option>
-                <option data-i18n="form.type.4">Institución / educación</option>
+                <option data-i18n="form.type.3">Empresa o flota</option>
+                <option data-i18n="form.type.4">Educación o institución</option>
                 <option data-i18n="form.type.5">Otro</option>
               </select>
             </label>
           </div>
           <label><span data-i18n="form.msg">Mensaje</span><textarea name="message" rows="4" data-i18n-attr="placeholder:form.msg.ph" placeholder="Cuéntanos tu caso"></textarea></label>
-          <button type="submit" class="btn btn-primary btn-block" data-i18n="form.send">Enviar</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="form.send">Enviar solicitud</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -556,15 +1485,22 @@
   <!-- ============ PIE ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="#top" class="footer-logo" aria-label="Robix Technologies"><img src="assets/logo/robix-logo.svg" alt="Robix Technologies" width="150" height="170"></a>
-      <p class="footer-tag" data-i18n="footer.tag">Tecnología de realidad mixta para una conducción más segura.</p>
+      <div class="footer-brand">
+        <img src="assets/logo/robix-logo.svg" alt="Robix Technologies" width="120" height="136">
+        <p data-i18n="footer.tag">Tecnología de realidad mixta para una conducción más segura.</p>
+      </div>
       <nav class="footer-nav" aria-label="Pie">
-        <a href="#solucion" data-i18n="nav.solution">Solución</a>
-        <a href="#comparativa" data-i18n="nav.compare">Comparativa</a>
-        <a href="#aplicaciones" data-i18n="nav.uses">Aplicaciones</a>
+        <a href="#como-funciona" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#diferencia" data-i18n="nav.diff">Ventajas</a>
+        <a href="#para-quien" data-i18n="nav.who">Para quién</a>
+        <a href="#suscripcion" data-i18n="nav.plan">Suscripción</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
       </nav>
-      <p class="copy">© <span id="year">2026</span> Robix Technologies · Alicante, <span data-i18n="footer.country">España</span>. <span data-i18n="footer.meta">Meta Quest es una marca de Meta Platforms, Inc.</span></p>
+    </div>
+    <div class="container copy">
+      <p>© <span id="year">2026</span> Robix Technologies · Alicante, <span data-i18n="footer.country">España</span></p>
+      <p data-i18n="footer.meta">Meta Quest es una marca de Meta Platforms, Inc.</p>
     </div>
   </footer>
 

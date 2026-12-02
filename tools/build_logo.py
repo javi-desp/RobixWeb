@@ -23,7 +23,7 @@ Salida (assets/logo/):
   robix-mark-animated.svg  Símbolo animado: se dibuja el triángulo, aparece el gato y parpadea
   robix-mark-roar.svg      Animación aparte: rugido majestuoso (alza la cabeza, abre la boca
                            enseñando los colmillos) y vuelta a la pose del logo, en bucle
-  index.html               Se incrusta el símbolo animado en el hero (marcadores LOGO:START/END)
+  index.html               Se incrusta el símbolo animado en el bloque de contacto (marcadores LOGO:START/END)
 """
 import re
 from pathlib import Path

@@ -3,7 +3,9 @@
 Web corporativa de **Robix Technologies** y su producto **SIMDRIVE**: un simulador de conducción en
 realidad mixta que combina una cabina física real (medio vehículo) con gafas Meta Quest.
 
-Sitio informativo de una sola página, bilingüe (ES / EN).
+Landing comercial de una sola página, bilingüe (ES / EN), pensada para vender la solución:
+hero con ilustración de la cabina, cómo funciona, la diferencia frente a simuladores de pantallas,
+beneficios por tipo de cliente (pestañas), funcionalidades, suscripción, preguntas frecuentes y contacto.
 
 ## Tecnología
 
@@ -15,9 +17,9 @@ Sitio informativo de una sola página, bilingüe (ES / EN).
 ```
 RobixWeb/
 ├── index.html              Página principal
-├── css/styles.css          Estilos (tema oscuro, acento lavanda del logo)
+├── css/styles.css          Estilos (secciones oscuras y claras, acento lavanda del logo)
 ├── js/i18n.js              Textos en español e inglés
-├── js/main.js              Navegación, idioma, animaciones, formulario
+├── js/main.js              Navegación, idioma, pestañas, preguntas, animaciones, formulario
 ├── assets/logo/            Logo vectorial (SVG) generado a partir del logo original
 ├── assets/img/             Imágenes (logo original de referencia)
 └── tools/build_logo.py     Script que genera los SVG del logo
@@ -63,7 +65,8 @@ Archivos:
 
 ## Siguientes pasos
 
-- [ ] Elementos visuales: renders o fotos de la cabina, vídeo de demostración, capturas de la simulación.
+- [ ] Elementos visuales: sustituir la ilustración del hero por renders o fotos de la cabina, vídeo de
+      demostración y capturas de la simulación.
 - [ ] Datos de contacto reales y conectar el formulario (Formspree, Netlify Forms o backend propio).
 - [ ] Páginas legales (aviso legal, privacidad, cookies) antes de publicar.
 - [ ] Dominio, hosting y analítica.

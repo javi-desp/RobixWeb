@@ -108,12 +108,53 @@
   var stage = document.querySelector(".logo-stage");
   var logo = document.getElementById("hero-logo");
   if (stage && logo) {
+    // La animación espera a que el logo entre en pantalla (está al final de la página).
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { logo.classList.add("play"); seen.disconnect(); }
+      }, { threshold: 0.5 });
+      seen.observe(logo);
+    } else {
+      logo.classList.add("play");
+    }
     stage.addEventListener("click", function () {
+      logo.classList.add("play");
       // Sustituir el SVG por un clon reinicia sus animaciones CSS.
       var svg = logo.querySelector("svg");
       if (svg) logo.replaceChild(svg.cloneNode(true), svg);
     });
   }
+
+  /* ---------------------------------------------------- Pestañas "Para quién" */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var k = e.key, n = tabs.length, j = null;
+      if (k === "ArrowRight") j = (i + 1) % n;
+      else if (k === "ArrowLeft") j = (i - 1 + n) % n;
+      else if (k === "Home") j = 0;
+      else if (k === "End") j = n - 1;
+      if (j !== null) { e.preventDefault(); selectTab(tabs[j], true); }
+    });
+  });
+
+  /* ---------------------------------------------------- Preguntas: solo una abierta a la vez */
+  var faqs = document.querySelectorAll(".faq details");
+  faqs.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) faqs.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
 
   /* ---------------------------------------------------- Formulario (aún sin envío real) */
   var form = document.getElementById("contact-form");
@@ -130,6 +171,7 @@
       });
       status.dataset.key = ok ? "form.ok" : "form.err";
       status.textContent = t(status.dataset.key);
+      status.classList.toggle("err", !ok);
       if (ok) form.reset();
     });
   }
