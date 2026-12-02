@@ -1,18 +1,21 @@
 """
-Genera los SVG del logo de Robix Technologies vectorizando el logo original
-(assets/img/logo-reference.jpg, 1254x1254), para que el SVG sea fiel a la imagen.
+Genera los SVG del logo de Robix Technologies a partir del logo original
+(assets/img/logo-reference.jpg, 1254x1254).
 
-Requisitos:  pip install -r tools/requirements.txt   (vtracer, Pillow, numpy, fonttools)
+Requisitos:  pip install -r tools/requirements.txt   (Pillow, numpy, fonttools)
 Uso:         python tools/build_logo.py
 
-Proceso
-  - Gato: se aísla su silueta, se limpia el ruido JPEG y se vectoriza por facetas de color
-    (vtracer, modo polígono sobre la imagen ampliada para que las aristas salgan rectas).
-  - Triángulo: se ajustan por mínimos cuadrados las tres rectas a los píxeles lavanda y se
-    dibuja como un trazo limpio, recortado alrededor del gato como en el original.
-  - ROBIX: se vectoriza la máscara del texto blanco y del acento lavanda.
-  - TECHNOLOGIES: es Roboto Regular (tools/fonts, licencia SIL OFL). Se mide en la imagen tamaño,
-    línea base y espaciado de "TECNOLOGIES" y se compone "TECHNOLOGIES" con los contornos reales.
+Cómo se construye cada parte
+  - Gato: geometría low-poly SIMÉTRICA definida aquí como datos (CAT_VERTICES, CAT_FACES).
+    Los vértices de la mitad izquierda se midieron sobre el original (eje de simetría x = 627.5);
+    la mitad derecha es su reflejo exacto. Las facetas comparten vértices, así que encajan sin
+    huecos. Los colores son los medidos en el original (promedio de cada faceta y su simétrica,
+    salvo la frente, cuyas dos mitades tienen distinta luz en el diseño original).
+  - Triángulo: se ajustan las tres rectas a los píxeles lavanda y se centra en el eje del gato.
+  - ROBIX: reconstruido geométricamente (trazo de grosor constante, esquinas de radio constante)
+    con las medidas del original; el acento lavanda de la X prolonga uno de sus trazos.
+  - TECHNOLOGIES: Roboto Regular (tools/fonts, licencia SIL OFL) con el tamaño y espaciado
+    medidos en el original ("TECNOLOGIES"), centrado en el eje.
 
 Salida (assets/logo/):
   robix-logo.svg           Logo completo (símbolo + ROBIX + TECHNOLOGIES)
@@ -24,21 +27,114 @@ import re
 from pathlib import Path
 
 import numpy as np
-import vtracer
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "img" / "logo-reference.jpg"
 OUT = ROOT / "assets" / "logo"
-UP = 3                      # ampliación para vectorizar la silueta
-TEXT_UP = 6                 # ampliación para vectorizar el texto (bordes más suaves)
+FONT = Path(__file__).resolve().parent / "fonts" / "Roboto-Regular-subset.ttf"   # SIL OFL 1.1
+AX = 627.5                  # eje de simetría del logo (px del original)
 
 
+# ================================================================== gato (geometría)
+# Vértices de la mitad izquierda, medidos en el original. Los del eje tienen x = AX.
+CAT_VERTICES = {
+    "ear_tip": (372, 347), "ear_out": (399, 489), "ear_in": (502, 486), "head_j": (544, 457),
+    "top": (AX, 443),
+    "eb1": (440, 549), "eb2": (424, 565), "temple": (414, 571), "cheek_w": (393, 636),
+    "eye_o": (485, 622), "eye_t": (542, 637), "eye_i": (568, 675), "eye_b": (512, 665),
+    "brow_i": (576, 636), "fh_b": (593, 618), "nose_s": (595, 630),
+    "bridge": (AX, 571), "bridge2": (AX, 578),
+    "jaw1": (419, 680), "jaw2": (496, 745), "jaw3": (557, 811),
+    "ck1": (484, 679), "ck2": (581, 681),
+    "nose_b": (597, 752), "nose_c": (AX, 707), "nose_bc": (AX, 752),
+    "mouth": (AX, 793), "chin_l": (586, 819), "chin_b": (AX, 840),
+}
 
-# ------------------------------------------------------------------ utilidades
+# Facetas de la mitad izquierda: (vértices, color izquierda, color derecha). Se reflejan solas.
+# Un nombre con sufijo _R se refiere al vértice simétrico (facetas que cruzan el eje).
+CAT_FACES = [
+    (['ear_tip', 'head_j', 'ear_in'], '#1c1c1c', '#1c1c1c'),
+    (['ear_tip', 'ear_in', 'ear_out'], '#404040', '#404040'),
+    (['ear_out', 'ear_in', 'eb1'], '#040406', '#040406'),
+    (['head_j', 'top', 'bridge', 'fh_b'], '#3d3d3d', '#313131'),      # frente: luz desde la izquierda
+    (['ear_out', 'eb1', 'eb2', 'temple'], '#222222', '#222222'),
+    (['ear_in', 'head_j', 'fh_b', 'nose_s'], '#121211', '#121211'),
+    (['ear_in', 'nose_s', 'brow_i', 'eb2', 'eb1'], '#2e2e2e', '#2e2e2e'),
+    (['fh_b', 'bridge', 'fh_b_R', 'bridge2'], '#080808', '#080808'),  # uve oscura del entrecejo
+    (['temple', 'eb2', 'brow_i', 'eye_t', 'eye_o'], '#060606', '#060606'),
+    (['fh_b', 'bridge2', 'nose_s'], '#060606', '#060606'),
+    (['temple', 'ck1', 'cheek_w'], '#262626', '#262626'),
+    (['temple', 'eye_o', 'eye_b', 'ck1'], '#4c4c4c', '#4c4c4c'),
+    (['nose_s', 'bridge2', 'nose_c'], '#1d1d1c', '#1d1d1c'),
+    (['eye_o', 'eye_t', 'eye_i', 'eye_b'], '#ffffff', '#ffffff'),      # ojo
+    (['eye_t', 'brow_i', 'ck2', 'eye_i'], '#050506', '#050506'),
+    (['brow_i', 'nose_s', 'nose_b', 'ck2'], '#0e0e0e', '#0e0e0e'),
+    (['eye_i', 'ck2', 'ck1', 'eye_b'], '#303030', '#303030'),
+    (['cheek_w', 'ck1', 'ck2', 'jaw2', 'jaw1'], '#1a1a1a', '#1a1a1a'),
+    (['nose_s', 'nose_c', 'nose_b'], '#3b3b3b', '#3b3b3b'),
+    (['jaw2', 'ck2', 'nose_b'], '#333333', '#333333'),
+    (['nose_b', 'nose_c', 'nose_bc'], '#4a4a4a', '#4a4a4a'),
+    (['nose_b', 'nose_bc', 'mouth'], '#040406', '#040406'),
+    (['jaw2', 'nose_b', 'jaw3'], '#3e3e3e', '#3e3e3e'),
+    (['jaw3', 'nose_b', 'mouth'], '#2a2a2a', '#2a2a2a'),
+    (['mouth', 'chin_b', 'chin_l'], '#161616', '#161616'),
+    (['jaw3', 'mouth', 'chin_l'], '#060608', '#060608'),          # sombra entre mandíbula y barbilla
+]
+EYE_COLOR = "#ffffff"
+
+
+def cat_point(name, side):
+    """Coordenadas de un vértice. side='L' para la faceta original, 'R' para su reflejo."""
+    if name.endswith("_R"):
+        name, side = name[:-2], ("R" if side == "L" else "L")
+    x, y = CAT_VERTICES[name]
+    return (2 * AX - x, y) if side == "R" else (x, y)
+
+
+def build_cat():
+    """Devuelve facetas [(puntos, color)], ojos [(puntos, color)] y la silueta (anillo de puntos)."""
+    faces, eyes = [], []
+    for names, col_l, col_r in CAT_FACES:
+        left = [cat_point(n, "L") for n in names]
+        right = [cat_point(n, "R") for n in names][::-1]
+        variants = [(left, col_l)]
+        if sorted(right) != sorted(left):            # las facetas centrales simétricas van una vez
+            variants.append((right, col_r))
+        for pts, col in variants:
+            (eyes if col == EYE_COLOR else faces).append((pts, col))
+
+    # silueta = aristas que pertenecen a una sola faceta, encadenadas
+    count = {}
+    for pts, _ in faces + eyes:
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            k = tuple(sorted((a, b)))
+            count[k] = count.get(k, 0) + 1
+    boundary = [k for k, c in count.items() if c == 1]
+    nxt = {}
+    for a, b in boundary:
+        nxt.setdefault(a, []).append(b)
+        nxt.setdefault(b, []).append(a)
+    start = min(nxt, key=lambda p: (p[1], p[0]))
+    ring, prev, cur = [start], None, start
+    while True:
+        cand = [p for p in nxt[cur] if p != prev]
+        prev, cur = cur, cand[0]
+        if cur == start:
+            break
+        ring.append(cur)
+    assert len(ring) == len(boundary), "la silueta del gato no es un único contorno cerrado"
+    return faces, eyes, ring
+
+
+def poly_d(pts):
+    return "M" + "L".join("{:g},{:g}".format(round(x, 2), round(y, 2)) for x, y in pts) + "Z"
+
+
+# ================================================================== utilidades raster
 def load():
     im = np.asarray(Image.open(SRC).convert("RGB")).astype(np.int16)
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
@@ -47,7 +143,7 @@ def load():
     return im, lum, blue
 
 
-def shift_or(m, r):
+def dilate(m, r):
     out = m.copy()
     for dy in range(-r, r + 1):
         for dx in range(-r, r + 1):
@@ -56,245 +152,8 @@ def shift_or(m, r):
     return out
 
 
-def dilate(m, r):
-    return shift_or(m, r) if r > 0 else m.copy()
-
-
-def erode(m, r):
-    return ~shift_or(~m, r) if r > 0 else m.copy()
-
-
-def flood(mask, seed):
-    """Píxeles conectados a seed dentro de mask (bool)."""
-    img = Image.fromarray(np.where(mask, 255, 0).astype(np.uint8)).copy()   # copia escribible
-    ImageDraw.floodfill(img, seed, 128)
-    return np.asarray(img) == 128
-
-
-def trace(img, **cfg):
-    """Vectoriza una imagen PIL y devuelve [(d, fill, (tx, ty))] de cada trazado."""
-    rgba = img.convert("RGBA")
-    svg = vtracer.Config(**cfg).convert_pixels(rgba.tobytes(), rgba.width, rgba.height)
-    paths = []
-    for m in re.finditer(r'<path d="([^"]+)" fill="([^"]+)"(?: transform="translate\(([-\d.]+),([-\d.]+)\)")?', svg):
-        d, fill, tx, ty = m.groups()
-        paths.append((d, fill, (float(tx or 0), float(ty or 0))))
-    return paths
-
-
-def scale_path(d, s, ox=0.0, oy=0.0, tx=0.0, ty=0.0):
-    """Lleva un trazado de vtracer (M/L/C/Z absolutos o relativos) a coordenadas finales:
-    absoluto -> (v + t) * s + o ; relativo -> v * s."""
-    tokens = re.findall(r"[MmLlCcZz]|-?(?:\d+\.?\d*|\.\d+)", d)   # vtracer escribe ".8" sin cero
-    out, cmd, nums = [], None, []
-
-    def flush():
-        if cmd is None:
-            return
-        if cmd in "MLC":
-            vals = [(float(v) + (tx if i % 2 == 0 else ty)) * s + (ox if i % 2 == 0 else oy) for i, v in enumerate(nums)]
-        else:
-            vals = [float(v) * s for v in nums]
-        out.append(cmd + " ".join("{:g}".format(round(v, 2)) for v in vals))
-
-    for t in tokens:
-        if t.isalpha():
-            flush()
-            cmd, nums = t, []
-            if t in "Zz":
-                out.append("Z")
-                cmd = None
-        else:
-            nums.append(t)
-    flush()
-    return "".join(out)
-
-
-def rings(d, tx=0.0, ty=0.0):
-    """Convierte un trazado poligonal de vtracer (M/m/L/l/Z) en anillos de puntos absolutos."""
-    out, ring = [], []
-    x = y = sx = sy = 0.0
-    first = True
-    for cmd, args in re.findall(r"([MmLlZz])([^MmLlZz]*)", d):
-        nums = [float(v) for v in re.findall(r"-?(?:\d+\.?\d*|\.\d+)", args)]
-        pairs = list(zip(nums[0::2], nums[1::2]))
-        if cmd in "Zz":
-            if ring:
-                out.append(ring)
-            ring = []
-            x, y = sx, sy                      # tras Z el punto actual vuelve al inicio del subtrazado
-            continue
-        if cmd in "Mm" and ring:
-            out.append(ring)
-            ring = []
-        for i, (a, b) in enumerate(pairs):
-            if cmd in "ML" or (cmd == "m" and first):
-                x, y = a + tx, b + ty
-            else:
-                x, y = x + a, y + b
-            first = False
-            if cmd in "Mm" and i == 0:
-                sx, sy = x, y
-            ring.append((x, y))
-    if ring:
-        out.append(ring)
-    return out
-
-
-def rdp(points, eps):
-    """Douglas-Peucker: elimina los escalones de píxel y deja aristas rectas."""
-    if len(points) < 3:
-        return points
-    a, b = np.array(points[0]), np.array(points[-1])
-    pts = np.array(points)
-    ab = b - a
-    n = np.hypot(*ab)
-    if n == 0:
-        dist = np.hypot(*(pts - a).T)
-    else:
-        dist = np.abs(ab[0] * (pts[:, 1] - a[1]) - ab[1] * (pts[:, 0] - a[0])) / n
-    i = int(dist.argmax())
-    if dist[i] > eps:
-        return rdp(points[:i + 1], eps)[:-1] + rdp(points[i:], eps)
-    return [points[0], points[-1]]
-
-
-def simplify_ring(ring, eps):
-    if len(ring) < 4:
-        return ring
-    pts = np.array(ring)
-    far = int(np.hypot(*(pts - pts[0]).T).argmax())       # parte el anillo por el punto más lejano
-    half1 = rdp(ring[:far + 1], eps)
-    half2 = rdp(ring[far:] + [ring[0]], eps)
-    return half1[:-1] + half2[:-1]
-
-
-def polygon_d(d, tx, ty, ox, oy, eps, s=1.0):
-    """Anillos simplificados (eps en px de la imagen vectorizada) -> d en coordenadas finales (p*s + o)."""
-    parts = []
-    for ring in rings(d, tx, ty):
-        r = simplify_ring(ring, eps)
-        if len(r) >= 3:
-            parts.append("M" + "L".join("{:g},{:g}".format(round(x * s + ox, 2), round(y * s + oy, 2)) for x, y in r) + "Z")
-    return "".join(parts)
-
-
-def ring_area(r):
-    x, y = np.array(r).T
-    return 0.5 * (np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
-
-
-def ring_perimeter(r):
-    pts = np.array(r)
-    return float(np.hypot(*(np.roll(pts, -1, 0) - pts).T).sum())
-
-
-# ------------------------------------------------------------------ gato
-def cat_mask(lum, blue):
-    lav = dilate(blue > 18, 2)
-    nonbg = (lum > 12) & ~lav
-    closed = erode(dilate(nonbg, 4), 4)
-    closed[860:] = False
-    cat = flood(closed, (627, 600))
-    outside = flood(~cat, (5, 5))
-    # cierre: rellena las muescas donde las líneas oscuras entre facetas tocan el contorno
-    return erode(dilate(~outside, 10), 10)
-
-
-def build_cat(im, lum, blue):
-    mask = cat_mask(lum, blue)
-    ys, xs = np.nonzero(mask)
-    x0, y0, x1, y1 = xs.min() - 8, ys.min() - 8, xs.max() + 9, ys.max() + 9
-
-    # Los píxeles del contorno están oscurecidos por el antialias del JPEG. Se descartan (máscara
-    # erosionada) y se prolonga hacia fuera el color de cada faceta; luego la silueta limpia recorta.
-    # Mediana para quitar el ruido JPEG. Junto al contorno, además, un cierre en escala de grises
-    # (máximo y luego mínimo, 7 px) borra las líneas oscuras finas que el original tiene en las
-    # uniones entre facetas y que, al llegar al borde, dejaban muescas.
-    src = Image.fromarray(im.astype(np.uint8))
-    rgb_full = np.asarray(src.filter(ImageFilter.MedianFilter(5))).copy()
-    closed = np.asarray(src.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MedianFilter(5)))
-    band = mask & ~erode(mask, 10)
-    rgb_full[band] = closed[band]
-    known = erode(mask, 4)
-    for _ in range(12):
-        # copia exacta del color de un vecino (sin promediar), para no crear tonos intermedios
-        # que vtracer convertiría en franjas sueltas
-        new = np.zeros_like(known)
-        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-            k = np.roll(np.roll(known, dy, 0), dx, 1) & ~known & ~new
-            rgb_full[k] = np.roll(np.roll(rgb_full, dy, 0), dx, 1)[k]
-            new |= k
-        known |= new
-    rgb = Image.fromarray(rgb_full).crop((x0, y0, x1, y1))
-    alpha = Image.fromarray(np.where(dilate(mask, 4) & known, 255, 0).astype(np.uint8)).crop((x0, y0, x1, y1))
-    paths = trace(Image.merge("RGBA", (*rgb.split(), alpha)), clustering="color-cluster", hierarchical="cutout",
-                  mode="polygon", filter_speckle=6, color_precision=8, layer_difference=3,
-                  corner_threshold=60, length_threshold=4.0, path_precision=1)
-    faces = []
-    for d, fill, (tx, ty) in paths:
-        if int(fill[1:3], 16) > 200:
-            continue                                   # los ojos se dibujan aparte, más limpios
-        rs = [r for r in (simplify_ring(r, 1.8) for r in rings(d, tx, ty)) if len(r) >= 3]
-        if not rs:
-            continue
-        area = abs(ring_area(rs[0])) - sum(abs(ring_area(r)) for r in rs[1:])
-        per = ring_perimeter(rs[0])
-        width = 2 * area / per if per else 0          # grosor medio de la región
-        # astillas: franjas finas y alargadas que salen del borde difuminado entre facetas;
-        # se eliminan y el hueco lo cubre el borde de las facetas vecinas
-        if area < 80 or (width < 3.2 and per * per / max(area, 1) > 40):
-            continue
-        dd = "".join("M" + "L".join("{:g},{:g}".format(round(x + x0, 2), round(y + y0, 2)) for x, y in r) + "Z" for r in rs)
-        faces.append((area, dd, fill))
-    faces.sort(key=lambda f: -f[0])                    # grandes primero, detalles encima
-    faces = [(dd, fill) for _, dd, fill in faces]
-    eyes = build_eyes(lum, mask)
-
-    # silueta (para recortar el triángulo alrededor del gato)
-    # máscara suavizada (desenfoque + umbral) -> contorno recto; simplificación fina para no recortar facetas
-    sil_img = Image.fromarray(np.where(mask, 0, 255).astype(np.uint8)).crop((x0, y0, x1, y1))
-    sil_img = sil_img.resize((sil_img.width * UP, sil_img.height * UP), Image.BICUBIC)
-    sil_img = sil_img.filter(ImageFilter.GaussianBlur(1.5 * UP)).point(lambda v: 0 if v < 128 else 255)
-    sil = trace(sil_img, clustering="bw", mode="polygon", filter_speckle=20 * UP, path_precision=1)
-    sil_d = "".join(polygon_d(d, tx, ty, x0, y0, eps=4.0 * UP, s=1.0 / UP) for d, _, (tx, ty) in sil)
-    return faces, eyes, sil_d, mask
-
-
-def convex_hull(points):
-    pts = sorted(set(map(tuple, points)))
-    if len(pts) < 3:
-        return pts
-
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lower, upper = [], []
-    for p in pts:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
-            lower.pop()
-        lower.append(p)
-    for p in reversed(pts):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
-            upper.pop()
-        upper.append(p)
-    return lower[:-1] + upper[:-1]
-
-
-def build_eyes(lum, mask):
-    """Cada ojo es un polígono blanco convexo: envolvente de sus píxeles (con media intensidad de borde)."""
-    eyes = []
-    bright = (lum > 140) & mask
-    for xa, xb in ((370, 627), (627, 886)):
-        ys, xs = np.nonzero(bright[:, xa:xb])
-        # esquinas de cada píxel para que la envolvente cubra el área completa
-        pts = np.concatenate([np.stack([xs + xa + dx, ys + dy], 1) for dx in (0, 1) for dy in (0, 1)])
-        hull = simplify_ring([tuple(map(float, p)) for p in convex_hull(pts)], 1.0)
-        eyes.append(("M" + "L".join("{:g},{:g}".format(x, y) for x, y in hull) + "Z", "#ffffff"))
-    return eyes
-
-
-# ------------------------------------------------------------------ triángulo
-def build_triangle(blue, cat):
+# ================================================================== triángulo
+def build_triangle(blue, cat_ring):
     core = blue > 40
     core[860:] = False
     ys, xs = np.nonzero(core)
@@ -303,81 +162,141 @@ def build_triangle(blue, cat):
     yb = np.average(ys[bottom], weights=w[bottom])
     top = (~bottom) & (ys < 200)
     apex_x = np.average(xs[top], weights=w[top])
-    left = (~bottom) & (xs < apex_x)
-    right = (~bottom) & (xs > apex_x)
-    # x = a*y + c para cada lado (ponderado por intensidad)
-    al, cl = np.polyfit(ys[left], xs[left], 1, w=w[left])
+    left, right = (~bottom) & (xs < apex_x), (~bottom) & (xs > apex_x)
+    al, cl = np.polyfit(ys[left], xs[left], 1, w=w[left])           # x = a*y + c
     ar, cr = np.polyfit(ys[right], xs[right], 1, w=w[right])
     ya = (cr - cl) / (al - ar)
-    apex = (al * ya + cl, ya)
-    bl = (al * yb + cl, yb)
-    br = (ar * yb + cr, yb)
-    # grosor medio de la base (píxeles con más de media intensidad)
+    half = ((ar * yb + cr) - (al * yb + cl)) / 2                     # semibase
+    tri = [(AX, ya), (AX - half, yb), (AX + half, yb)]               # centrado en el eje del gato
     band = blue[800:860, 300:560] > blue[800:860, 300:560].max() * 0.5
     width = float(band.sum(0).mean())
     rgb = np.asarray(Image.open(SRC).convert("RGB"))
     color = np.median(rgb[(blue > blue.max() * 0.6) & (np.arange(1254)[:, None] < 860)], axis=0).astype(int)
-    # separación entre el gato y el trazo (en el original las líneas se cortan antes de tocarlo)
-    gap = 1
-    for k in range(1, 30):
-        if (dilate(cat, k) & core).sum() > 15:
-            gap = k
-            break
-    return [apex, bl, br], width, "#{:02x}{:02x}{:02x}".format(*color), gap
+    # hueco entre el gato y el trazo, medido en el original
+    m = Image.new("L", (1254, 1254), 0)
+    ImageDraw.Draw(m).polygon(cat_ring, fill=1)
+    cat = np.asarray(m).astype(bool)
+    gap = next(k for k in range(1, 30) if (dilate(cat, k) & core).sum() > 15)
+    return tri, width, "#{:02x}{:02x}{:02x}".format(*color), gap
 
 
-# ------------------------------------------------------------------ texto
-def runs(cols):
-    out, start = [], None
-    for x, v in enumerate(list(cols) + [False]):
-        if v and start is None:
-            start = x
-        elif not v and start is not None:
-            out.append((start, x - 1))
-            start = None
-    return out
+# ================================================================== texto
+# Medidas de ROBIX tomadas del original (px). Todas las letras comparten trazo y radios.
+WM_TOP, WM_BASE = 898.0, 1001.3          # altura de mayúsculas
+WM_STROKE = 14.3                         # grosor del trazo
+WM_RO, WM_RI = 18.0, 7.0                 # radio exterior / interior de las esquinas
 
 
-def trace_gray(gray, x0, y0, simplify=0.35):
-    """gray: array 0..255 (255 = tinta). Devuelve el trazado d en coordenadas finales."""
-    img = Image.fromarray(np.clip(255 - gray, 0, 255).astype(np.uint8))
-    img = img.resize((img.width * TEXT_UP, img.height * TEXT_UP), Image.BICUBIC)
-    img = img.filter(ImageFilter.GaussianBlur(TEXT_UP * 0.45))     # suaviza el ruido JPEG del borde
-    paths = trace(img, clustering="bw", mode="polygon", filter_speckle=6 * TEXT_UP, path_precision=1)
-    return "".join(polygon_d(d, tx, ty, x0, y0, eps=simplify * TEXT_UP, s=1.0 / TEXT_UP) for d, _, (tx, ty) in paths)
+def _f(v):
+    return "{:g}".format(round(v, 2))
 
 
-def build_wordmark(lum, blue):
-    y0, y1, x0, x1 = 885, 1015, 245, 1010
-    acc = blue[y0:y1, x0:x1].astype(float)
-    accent_ink = np.clip((acc - 10) * 255.0 / 50, 0, 255)
-    white_ink = np.clip((lum[y0:y1, x0:x1] - 30) * 255.0 / 170, 0, 255)
-    white_ink[accent_ink > 60] = 0
-    return trace_gray(white_ink, x0, y0), build_accent(blue)
+def _arc(r, x, y):
+    return "A{0},{0} 0 0 1 {1},{2}".format(_f(r), _f(x), _f(y))
 
 
-def build_accent(blue):
-    """El trazo lavanda de la X es un rectángulo girado: se ajusta su eje (PCA), largo y ancho."""
-    y0, y1, x0, x1 = 885, 960, 925, 1010
-    w = np.clip((blue[y0:y1, x0:x1].astype(float) - 10) / 50.0, 0, 1)
-    ys, xs = np.nonzero(w > 0.05)
-    wt = w[ys, xs]
-    pts = np.stack([xs + x0 + 0.5, ys + y0 + 0.5], 1)
-    c = np.average(pts, 0, weights=wt)
-    cov = np.cov((pts - c).T, aweights=wt)
-    u = np.linalg.eigh(cov)[1][:, -1]                  # eje largo
-    v = np.array([-u[1], u[0]])
-    core = w[ys, xs] > 0.5
-    proj = (pts[core] - c) @ u
-    length = proj.max() - proj.min() + 1
-    mid = (proj.max() + proj.min()) / 2
-    width = wt.sum() / length                          # área / largo
-    c = c + u * mid
-    corners = [c + u * a * length / 2 + v * b * width / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    return "M" + "L".join("{:g},{:g}".format(round(x, 2), round(y, 2)) for x, y in corners) + "Z"
+def _rrect(x0, y0, x1, y1, r):
+    """Rectángulo con esquinas redondeadas (sentido horario)."""
+    return ("M{},{}".format(_f(x0 + r), _f(y0)) + "H" + _f(x1 - r) + _arc(r, x1, y0 + r) + "V" + _f(y1 - r)
+            + _arc(r, x1 - r, y1) + "H" + _f(x0 + r) + _arc(r, x0, y1 - r) + "V" + _f(y0 + r) + _arc(r, x0 + r, y0) + "Z")
 
 
-FONT = Path(__file__).resolve().parent / "fonts" / "Roboto-Regular-subset.ttf"   # SIL OFL 1.1
+def build_wordmark():
+    """ROBIX reconstruido geométricamente: trazos rectos de grosor constante y esquinas de radio
+    constante, con las medidas del original. Devuelve (trazado blanco, acento lavanda de la X)."""
+    T, Bl, s, Ro, ri = WM_TOP, WM_BASE, WM_STROKE, WM_RO, WM_RI
+    d = []
+
+    # R: barra superior con remate en diagonal, lóbulo, travesaño, asta inferior y pierna
+    x0, xr = 257.0, 372.0                       # remate izquierdo / borde exterior derecho
+    mt, mb = 948.7, 948.7 + s                   # travesaño
+    st0 = 263.3                                 # asta (solo bajo el travesaño)
+    leg_slope = 0.70                            # dx/dy de la pierna
+    leg_r_top = xr + 1.7 - leg_slope * (Bl - mb)    # borde derecho de la pierna a la altura de mb
+    d.append("M{},{}".format(_f(x0), _f(T)) + "H" + _f(xr - Ro) + _arc(Ro, xr, T + Ro)
+             + "V" + _f(mb - Ro) + _arc(Ro, xr - Ro, mb) + "H" + _f(leg_r_top)
+             + "L{},{}".format(_f(xr + 1.7), _f(Bl)) + "H" + _f(xr + 1.7 - 20.0)
+             + "L{},{}".format(_f(xr + 1.7 - 20.0 - leg_slope * (Bl - mb)), _f(mb))
+             + "H" + _f(st0 + s) + "V" + _f(Bl) + "H" + _f(st0) + "V" + _f(mt)
+             + "H" + _f(xr - s - ri) + "A{0},{0} 0 0 0 {1},{2}".format(_f(ri), _f(xr - s), _f(mt - ri))
+             + "V" + _f(T + s + ri) + "A{0},{0} 0 0 0 {1},{2}".format(_f(ri), _f(xr - s - ri), _f(T + s))
+             + "H" + _f(x0 + 10.8) + "Z")
+
+    # O
+    d.append(_rrect(437.0, T, 558.3, Bl, Ro) + _rrect(437.0 + s, T + s, 558.3 - s, Bl - s, ri))
+
+    # B: lóbulo superior abierto a la izquierda (como la R), muesca en la cintura y lóbulo inferior
+    bl, br = 623.7, 737.8
+    mt, mb = 942.2, 942.2 + s
+    rw = 12.0                                   # radio de los arcos que forman la muesca
+    wy = 949.0                                  # altura de la muesca
+    wx = br - rw + (rw ** 2 - (rw - 10.3) ** 2) ** 0.5     # x de la muesca
+    cy_up = wy - (rw ** 2 - (wx - (br - rw)) ** 2) ** 0.5
+    d.append("M{},{}".format(_f(bl), _f(T)) + "H" + _f(br - Ro) + _arc(Ro, br, T + Ro)
+             + "V" + _f(cy_up) + _arc(rw, wx, wy) + _arc(rw, br, 2 * wy - cy_up)
+             + "V" + _f(Bl - Ro) + _arc(Ro, br - Ro, Bl) + "H" + _f(bl) + "V" + _f(mt)
+             + "H" + _f(br - s - ri) + "A{0},{0} 0 0 0 {1},{2}".format(_f(ri), _f(br - s), _f(mt - ri))
+             + "V" + _f(T + s + ri) + "A{0},{0} 0 0 0 {1},{2}".format(_f(ri), _f(br - s - ri), _f(T + s))
+             + "H" + _f(bl) + "Z"
+             + _rrect(bl + s + 0.7, mb, br - s, Bl - s, ri))
+
+    # I
+    d.append("M{0},{1}H{2}V{3}H{0}Z".format(_f(811.5 - s / 2), _f(T), _f(811.5 + s / 2), _f(Bl)))
+
+    # X: dos trazos cruzados; la mitad izquierda forma "›", la pierna inferior derecha y el acento
+    # lavanda (superior derecho) se cortan en perpendicular a la misma distancia del centro
+    k = 101.3 / (Bl - T)                        # dx/dy de los trazos
+    xl, w = 875.0, 20.0                         # x izquierda del trazo arriba/abajo y ancho horizontal
+    ym = (T + Bl) / 2
+    cx = xl + w / 2 + k * (ym - T)              # centro del cruce
+    n = (1 + k * k) ** 0.5
+    hw = w / 2 / n                              # medio grosor perpendicular
+    cut = 20.6                                  # distancia del corte al centro (sobre el eje)
+    d.append("M{},{}".format(_f(xl), _f(T)) + "H" + _f(xl + w)
+             + "L{},{}".format(_f(xl + w + k * (ym - T)), _f(ym))
+             + "L{},{}".format(_f(xl + w), _f(Bl)) + "H" + _f(xl)
+             + "L{},{}".format(_f(xl + k * (ym - T)), _f(ym)) + "Z")
+
+    def arm(down):
+        """Medio trazo desde el corte (a 'cut' del centro) hasta la línea base (down) o la de mayúsculas."""
+        if down:                                 # pierna inferior derecha: eje (k, 1)
+            u, v, yend = (k / n, 1 / n), (1 / n, -k / n), Bl
+        else:                                    # acento superior derecho: eje (k, -1)
+            u, v, yend = (k / n, -1 / n), (1 / n, k / n), T
+        pc = (cx + u[0] * cut, ym + u[1] * cut)
+        xe = cx + k * abs(yend - ym)             # centro del trazo en la línea final
+        pts = [(pc[0] - v[0] * hw, pc[1] - v[1] * hw), (pc[0] + v[0] * hw, pc[1] + v[1] * hw),
+               (xe + w / 2, yend), (xe - w / 2, yend)]
+        return "M" + "L".join("{},{}".format(_f(x), _f(y)) for x, y in pts) + "Z"
+
+    d.append(arm(True))
+    accent = arm(False)
+
+    # centrar la palabra en el eje del logo
+    dx = AX - (x0 + 996.3) / 2
+    return "".join(_shift_path(p, dx) for p in d), _shift_path(accent, dx)
+
+
+def _shift_path(path, dx):
+    """Desplaza en x un trazado con comandos M, L, H, V, A, Z absolutos."""
+    out = []
+    for cmd, args in re.findall(r"([MLHVAZ])([^MLHVAZ]*)", path):
+        nums = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", args)]
+        if cmd in "ML":
+            nums = [v + dx if i % 2 == 0 else v for i, v in enumerate(nums)]
+        elif cmd == "H":
+            nums = [v + dx for v in nums]
+        elif cmd == "A":
+            nums[5] += dx
+        if cmd == "A":
+            out.append("A{},{} 0 {} {} {},{}".format(_f(nums[0]), _f(nums[1]), int(nums[3]), int(nums[4]), _f(nums[5]), _f(nums[6])))
+        elif cmd == "Z":
+            out.append("Z")
+        elif cmd in "ML":
+            out.append(cmd + "{},{}".format(_f(nums[0]), _f(nums[1])))
+        else:
+            out.append(cmd + _f(nums[0]))
+    return "".join(out)
 
 
 def _word(font, text, scale, track):
@@ -397,54 +316,48 @@ def _word(font, text, scale, track):
 
 
 def build_tagline(blue):
-    """'TECHNOLOGIES' con la tipografía real del logo (Roboto Regular) y las dos rayas.
-
-    El original pone 'TECNOLOGIES': se mide en la imagen la altura de mayúsculas, la línea base y el
-    ancho del texto, se calcula el espaciado entre letras que reproduce exactamente 'TECNOLOGIES'
-    y con ese mismo espaciado se compone 'TECHNOLOGIES', centrado en el mismo punto."""
+    """'TECHNOLOGIES' en Roboto Regular con el tamaño y espaciado medidos en el original
+    ('TECNOLOGIES'), centrado en el eje, y las dos rayas laterales simétricas."""
     from fontTools.ttLib import TTFont
     font = TTFont(str(FONT))
     gs = font.getGlyphSet()
 
-    band = blue[1035:1090].astype(float)
-    ink = band > 18
+    ink = blue[1035:1090] > 18
     rows = np.nonzero(ink[:, 350:905].any(1))[0]
-    cap_top, baseline = 1035 + rows.min(), 1035 + rows.max() + 1          # en px del original
+    cap_top, baseline = 1035 + rows.min(), 1035 + rows.max() + 1
     cols = np.nonzero(ink[:, 350:905].any(0))[0]
     text_l, text_r = 350 + cols.min(), 350 + cols.max() + 1
     scale = (baseline - cap_top) / font["OS/2"].sCapHeight
 
-    lo, hi = -20.0, 80.0                                                   # espaciado (px) por bisección
+    lo, hi = -20.0, 80.0                                               # espaciado por bisección
     for _ in range(50):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if _word(font, "TECNOLOGIES", scale, mid)[2] < text_r - text_l else (lo, mid)
     track = (lo + hi) / 2
 
     placed, ink_l, width = _word(font, "TECHNOLOGIES", scale, track)
-    left = (text_l + text_r) / 2 - width / 2
+    left = AX - width / 2
     d = ""
     for g, x in placed:
         pen = SVGPathPen(gs)
         gs[g].draw(TransformPen(pen, (scale, 0, 0, -scale, left + (x - ink_l) * scale, baseline)))
         d += pen.getCommands()
 
-    # rayas: mismo grosor, extremo exterior fijo y la misma separación con el texto
+    # rayas: mismo grosor y separación con el texto; extremos exteriores simétricos
     line_rows = np.nonzero((blue[1050:1070, 264:340] > 18).mean(1) > 0.9)[0]
     ly0, ly1 = 1050 + line_rows.min(), 1050 + line_rows.max() + 1
     lcols = np.nonzero((blue[ly0:ly1, :] > 18).all(0))[0]
-    outer_l, outer_r = lcols.min(), lcols.max() + 1
-    inner_l = lcols[lcols < text_l].max() + 1
-    inner_r = lcols[lcols > text_r].min()
-    sep_l, sep_r = text_l - inner_l, inner_r - text_r
-    for a, b in ((outer_l, left - sep_l), (left + width + sep_r, outer_r)):
+    outer = ((AX - lcols.min()) + (lcols.max() + 1 - AX)) / 2
+    sep = ((text_l - (lcols[lcols < text_l].max() + 1)) + (lcols[lcols > text_r].min() - text_r)) / 2
+    for a, b in ((AX - outer, left - sep), (left + width + sep, AX + outer)):
         d += "M{0:g},{2:g}H{1:g}V{3:g}H{0:g}Z".format(round(a, 2), round(b, 2), ly0 - 0.4, ly1 + 0.4)
     return d
 
 
-# ------------------------------------------------------------------ SVG
+# ================================================================== SVG
 ANIMATION_CSS = """<style>
     .rx-triangle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: rx-draw 1.2s .1s cubic-bezier(.65,0,.35,1) forwards; }
-    .rx-cat { transform-box: view-box; transform-origin: 627px 600px; opacity: 0; animation: rx-in .8s .35s ease-out forwards; }
+    .rx-cat { transform-box: view-box; transform-origin: 627.5px 600px; opacity: 0; animation: rx-in .8s .35s ease-out forwards; }
     .rx-eye { transform-box: fill-box; transform-origin: center; opacity: 0;
               animation: rx-on .5s 1s ease-out forwards, rx-intro .9s 1.8s ease-in-out, rx-blink 7s 4s ease-in-out infinite; }
     @keyframes rx-draw { to { stroke-dashoffset: 0; } }
@@ -460,14 +373,14 @@ ANIMATION_CSS = """<style>
 
 
 def fmt(p):
-    return "{:g},{:g}".format(round(p[0], 1), round(p[1], 1))
+    return "{:g},{:g}".format(round(p[0], 2), round(p[1], 2))
 
 
-def mark(uid, faces, eyes, sil_d, tri, tri_w, tri_color, gap):
-    # Dos pasadas del mismo arte: primero solo bordes gruesos (rellenan las juntas entre facetas)
-    # y encima solo rellenos. Así no hay líneas oscuras entre facetas ni se engordan las finas.
-    art = "\n      ".join('<path d="{0}" fill="{1}" stroke="{1}"/>'.format(d, f) for d, f in faces)
-    eye_paths = "".join('<path class="rx-eye" d="{}" fill="{}"/>'.format(d, f) for d, f in eyes)
+def mark(uid, faces, eyes, ring, tri, tri_w, tri_color, gap):
+    # Cada faceta lleva un trazo fino de su mismo color: tapa el antialias entre facetas vecinas
+    # (que comparten vértices exactos) y evita líneas de separación visibles.
+    art = "\n    ".join('<path d="{0}" fill="{1}" stroke="{1}"/>'.format(poly_d(p), c) for p, c in faces)
+    eye_paths = "".join('<path class="rx-eye" d="{}" fill="{}"/>'.format(poly_d(p), c) for p, c in eyes)
     triangle = ('<polygon class="rx-triangle" points="{}" fill="none" stroke="{}" stroke-width="{:g}" '
                 'stroke-linejoin="miter" mask="url(#{}-cut)" pathLength="100"/>').format(
         " ".join(fmt(p) for p in tri), tri_color, round(tri_w, 1), uid)
@@ -476,22 +389,16 @@ def mark(uid, faces, eyes, sil_d, tri, tri_w, tri_color, gap):
       <rect width="1254" height="1254" fill="#fff"/>
       <path d="{sil}" fill="#000" stroke="#000" stroke-width="{gw}" stroke-linejoin="round"/>
     </mask>
-    <clipPath id="{u}-sil"><path d="{sil}"/></clipPath>
-    <g id="{u}-art">
-      {art}
-    </g>
   </defs>
   {tri}
-  <g class="rx-cat" clip-path="url(#{u}-sil)">
-    <path d="{sil}" fill="#262626"/>
-    <use href="#{u}-art" xlink:href="#{u}-art" stroke-width="16" stroke-linejoin="round"/>
-    <use href="#{u}-art" xlink:href="#{u}-art" stroke-width="0"/>
+  <g class="rx-cat" stroke-width=".8" stroke-linejoin="round">
+    {art}
     <g class="rx-eyes">{eyes}</g>
-  </g>""".format(u=uid, sil=sil_d, gw=gap * 2, tri=triangle, art=art, eyes=eye_paths)
+  </g>""".format(u=uid, sil=poly_d(ring), gw=gap * 2, tri=triangle, art=art, eyes=eye_paths)
 
 
 def svg(viewbox, body, title, extra=""):
-    return """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="{vb}" role="img" aria-labelledby="t">
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-labelledby="t">
   <title id="t">{title}</title>
   {extra}{body}
 </svg>
@@ -514,29 +421,30 @@ def inject_into_index(svg_markup):
 
 def main():
     im, lum, blue = load()
-    faces, eyes, sil_d, cat = build_cat(im, lum, blue)
-    tri, tri_w, tri_color, gap = build_triangle(blue, cat)
-    white_d, accent_d = build_wordmark(lum, blue)
+    faces, eyes, ring = build_cat()
+    tri, tri_w, tri_color, gap = build_triangle(blue, ring)
+    white_d, accent_d = build_wordmark()
     tagline_d = build_tagline(blue)
-    print("gato: {} facetas, {} ojos | triángulo {} grosor {:.1f} color {} separación {}px".format(
-        len(faces), len(eyes), [fmt(p) for p in tri], tri_w, tri_color, gap))
+    print("gato: {} facetas + {} ojos, silueta de {} vértices | triángulo {} grosor {:.1f} color {} hueco {}px".format(
+        len(faces), len(eyes), len(ring), [fmt(p) for p in tri], tri_w, tri_color, gap))
 
     words = """<g class="rx-wordmark">
     <path d="{w}" fill="#ffffff" fill-rule="evenodd"/>
-    <path d="{a}" fill="{c}" fill-rule="evenodd"/>
+    <path d="{a}" fill="{c}"/>
     <path class="rx-tagline" d="{t}" fill="{c}"/>
   </g>""".format(w=white_d, a=accent_d, t=tagline_d, c=tri_color)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    mark_vb = "222 150 812 712"
+    mark_vb = "{:g} 150 812 712".format(AX - 406)
+    logo_vb = "{:g} 140 854 965".format(AX - 427)
     files = {
-        "robix-logo.svg": svg("200 140 854 965", mark("rl", faces, eyes, sil_d, tri, tri_w, tri_color, gap) + "\n  " + words, "Robix Technologies"),
-        "robix-mark.svg": svg(mark_vb, mark("rm", faces, eyes, sil_d, tri, tri_w, tri_color, gap), "Robix Technologies"),
-        "robix-mark-animated.svg": svg(mark_vb, mark("ra", faces, eyes, sil_d, tri, tri_w, tri_color, gap), "Robix Technologies", ANIMATION_CSS + "\n  "),
+        "robix-logo.svg": svg(logo_vb, mark("rl", faces, eyes, ring, tri, tri_w, tri_color, gap) + "\n  " + words, "Robix Technologies"),
+        "robix-mark.svg": svg(mark_vb, mark("rm", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies"),
+        "robix-mark-animated.svg": svg(mark_vb, mark("ra", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies", ANIMATION_CSS + "\n  "),
     }
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
-        print("ok", OUT / name, "{:.0f} KB".format(len(content) / 1024))
+        print("ok", OUT / name, "{:.1f} KB".format(len(content) / 1024))
     inject_into_index(files["robix-mark-animated.svg"])
 
 

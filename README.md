@@ -33,22 +33,29 @@ python -m http.server 8000
 
 ## Logo SVG
 
-Los SVG de `assets/logo/` se generan **vectorizando el logo original** (`assets/img/logo-reference.jpg`),
-para que sean fieles a la imagen:
+Los SVG de `assets/logo/` se generan a partir del logo original (`assets/img/logo-reference.jpg`):
 
 ```bash
-pip install -r tools/requirements.txt   # vtracer, Pillow, numpy, fonttools
-python tools/build_logo.py
+pip install -r tools/requirements.txt   # Pillow, numpy, fonttools
+python tools/build_logo.py              # genera los SVG e incrusta el símbolo animado en index.html
+python tools/check_logo.py              # comprueba simetría, cobertura y fidelidad
 ```
 
-- El gato se vectoriza faceta a faceta (vtracer) y se limpian las aristas; los ojos y el triángulo se reconstruyen geométricamente.
-- "ROBIX" se vectoriza del original. "TECHNOLOGIES" usa la tipografía del logo, Roboto Regular
-  (`tools/fonts/`, licencia SIL OFL), con el mismo tamaño y espaciado medidos en la imagen.
+- **Gato:** geometría low-poly simétrica definida como datos en `build_logo.py` (`CAT_VERTICES`, `CAT_FACES`).
+  Los vértices de la mitad izquierda se midieron sobre el original y la derecha es su reflejo exacto;
+  las facetas comparten vértices, así que no hay huecos ni solapes. Los colores son los del original.
+- **ROBIX:** reconstruido geométricamente con las medidas del original (trazo y radios constantes).
+- **TECHNOLOGIES:** tipografía Roboto Regular (`tools/fonts/`, licencia SIL OFL) con el tamaño y el
+  espaciado del original.
+- Todo el logo está centrado en el mismo eje vertical.
+
+Archivos:
 
 - `robix-logo.svg`: logo completo (gato, triángulo, ROBIX y TECHNOLOGIES).
 - `robix-mark.svg`: solo el símbolo (gato y triángulo), para el favicon y la cabecera.
-- `robix-mark-animated.svg`: símbolo animado (se dibuja el triángulo, aparece el gato y parpadea; después parpadea cada pocos segundos).
-  El script también lo incrusta en `index.html` (hero), entre los marcadores `LOGO:START` y `LOGO:END`.
+- `robix-mark-animated.svg`: símbolo animado (se dibuja el triángulo, aparece el gato y parpadea;
+  después parpadea cada pocos segundos). También se incrusta en `index.html` (hero), entre los
+  marcadores `LOGO:START` y `LOGO:END`.
 
 ## Siguientes pasos
 
