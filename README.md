@@ -56,6 +56,9 @@ Archivos:
 - `robix-mark-animated.svg`: símbolo animado (se dibuja el triángulo, aparece el gato y los ojos se
   encienden con un destello; después destellan cada pocos segundos, sin cerrarse). También se incrusta en `index.html` (hero), entre los
   marcadores `LOGO:START` y `LOGO:END`.
+- `robix-mark-bite.svg`: animación aparte (no se usa en la web): el gato abre la boca enseñando los
+  colmillos, como si fuera a morder, y vuelve a su pose normal; se repite cada 4 s. Funciona también
+  cargado como `<img>`.
 
 ## Siguientes pasos
 
