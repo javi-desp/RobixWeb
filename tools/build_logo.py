@@ -17,7 +17,7 @@ Proceso
 Salida (assets/logo/):
   robix-logo.svg           Logo completo (símbolo + ROBIX + TECHNOLOGIES)
   robix-mark.svg           Solo el símbolo (gato + triángulo)
-  robix-mark-animated.svg  Símbolo animado: el gato abre la boca y vuelve a la pose del logo
+  robix-mark-animated.svg  Símbolo animado: se dibuja el triángulo, aparece el gato y parpadea
   index.html               Se incrusta el símbolo animado en el hero (marcadores LOGO:START/END)
 """
 import re
@@ -36,9 +36,6 @@ OUT = ROOT / "assets" / "logo"
 UP = 3                      # ampliación para vectorizar la silueta
 TEXT_UP = 6                 # ampliación para vectorizar el texto (bordes más suaves)
 
-# Corte de la mandíbula (sigue las aristas de las facetas bajo la boca, en px del original)
-JAW_CUT = [(536, 813), (560, 810), (628, 793), (698, 810), (722, 813)]
-JAW_DROP = 34               # px que baja la mandíbula al rugir
 
 
 # ------------------------------------------------------------------ utilidades
@@ -182,6 +179,16 @@ def polygon_d(d, tx, ty, ox, oy, eps, s=1.0):
     return "".join(parts)
 
 
+def ring_area(r):
+    x, y = np.array(r).T
+    return 0.5 * (np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
+
+
+def ring_perimeter(r):
+    pts = np.array(r)
+    return float(np.hypot(*(np.roll(pts, -1, 0) - pts).T).sum())
+
+
 # ------------------------------------------------------------------ gato
 def cat_mask(lum, blue):
     lav = dilate(blue > 18, 2)
@@ -190,16 +197,37 @@ def cat_mask(lum, blue):
     closed[860:] = False
     cat = flood(closed, (627, 600))
     outside = flood(~cat, (5, 5))
-    return ~outside
+    # cierre: rellena las muescas donde las líneas oscuras entre facetas tocan el contorno
+    return erode(dilate(~outside, 10), 10)
 
 
 def build_cat(im, lum, blue):
     mask = cat_mask(lum, blue)
     ys, xs = np.nonzero(mask)
-    x0, y0, x1, y1 = xs.min() - 4, ys.min() - 4, xs.max() + 5, ys.max() + 5
+    x0, y0, x1, y1 = xs.min() - 8, ys.min() - 8, xs.max() + 9, ys.max() + 9
 
-    rgb = Image.fromarray(im.astype(np.uint8)).crop((x0, y0, x1, y1)).filter(ImageFilter.MedianFilter(5))
-    alpha = Image.fromarray(np.where(dilate(mask, 2), 255, 0).astype(np.uint8)).crop((x0, y0, x1, y1))
+    # Los píxeles del contorno están oscurecidos por el antialias del JPEG. Se descartan (máscara
+    # erosionada) y se prolonga hacia fuera el color de cada faceta; luego la silueta limpia recorta.
+    # Mediana para quitar el ruido JPEG. Junto al contorno, además, un cierre en escala de grises
+    # (máximo y luego mínimo, 7 px) borra las líneas oscuras finas que el original tiene en las
+    # uniones entre facetas y que, al llegar al borde, dejaban muescas.
+    src = Image.fromarray(im.astype(np.uint8))
+    rgb_full = np.asarray(src.filter(ImageFilter.MedianFilter(5))).copy()
+    closed = np.asarray(src.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MedianFilter(5)))
+    band = mask & ~erode(mask, 10)
+    rgb_full[band] = closed[band]
+    known = erode(mask, 4)
+    for _ in range(12):
+        # copia exacta del color de un vecino (sin promediar), para no crear tonos intermedios
+        # que vtracer convertiría en franjas sueltas
+        new = np.zeros_like(known)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            k = np.roll(np.roll(known, dy, 0), dx, 1) & ~known & ~new
+            rgb_full[k] = np.roll(np.roll(rgb_full, dy, 0), dx, 1)[k]
+            new |= k
+        known |= new
+    rgb = Image.fromarray(rgb_full).crop((x0, y0, x1, y1))
+    alpha = Image.fromarray(np.where(dilate(mask, 4) & known, 255, 0).astype(np.uint8)).crop((x0, y0, x1, y1))
     paths = trace(Image.merge("RGBA", (*rgb.split(), alpha)), clustering="color-cluster", hierarchical="cutout",
                   mode="polygon", filter_speckle=6, color_precision=8, layer_difference=3,
                   corner_threshold=60, length_threshold=4.0, path_precision=1)
@@ -207,16 +235,29 @@ def build_cat(im, lum, blue):
     for d, fill, (tx, ty) in paths:
         if int(fill[1:3], 16) > 200:
             continue                                   # los ojos se dibujan aparte, más limpios
-        dd = polygon_d(d, tx, ty, x0, y0, eps=1.8)
-        if dd:
-            faces.append((dd, fill))
+        rs = [r for r in (simplify_ring(r, 1.8) for r in rings(d, tx, ty)) if len(r) >= 3]
+        if not rs:
+            continue
+        area = abs(ring_area(rs[0])) - sum(abs(ring_area(r)) for r in rs[1:])
+        per = ring_perimeter(rs[0])
+        width = 2 * area / per if per else 0          # grosor medio de la región
+        # astillas: franjas finas y alargadas que salen del borde difuminado entre facetas;
+        # se eliminan y el hueco lo cubre el borde de las facetas vecinas
+        if area < 80 or (width < 3.2 and per * per / max(area, 1) > 40):
+            continue
+        dd = "".join("M" + "L".join("{:g},{:g}".format(round(x + x0, 2), round(y + y0, 2)) for x, y in r) + "Z" for r in rs)
+        faces.append((area, dd, fill))
+    faces.sort(key=lambda f: -f[0])                    # grandes primero, detalles encima
+    faces = [(dd, fill) for _, dd, fill in faces]
     eyes = build_eyes(lum, mask)
 
     # silueta (para recortar el triángulo alrededor del gato)
+    # máscara suavizada (desenfoque + umbral) -> contorno recto; simplificación fina para no recortar facetas
     sil_img = Image.fromarray(np.where(mask, 0, 255).astype(np.uint8)).crop((x0, y0, x1, y1))
     sil_img = sil_img.resize((sil_img.width * UP, sil_img.height * UP), Image.BICUBIC)
+    sil_img = sil_img.filter(ImageFilter.GaussianBlur(1.5 * UP)).point(lambda v: 0 if v < 128 else 255)
     sil = trace(sil_img, clustering="bw", mode="polygon", filter_speckle=20 * UP, path_precision=1)
-    sil_d = "".join(polygon_d(d, tx, ty, x0, y0, eps=1.6 * UP, s=1.0 / UP) for d, _, (tx, ty) in sil)
+    sil_d = "".join(polygon_d(d, tx, ty, x0, y0, eps=4.0 * UP, s=1.0 / UP) for d, _, (tx, ty) in sil)
     return faces, eyes, sil_d, mask
 
 
@@ -312,7 +353,28 @@ def build_wordmark(lum, blue):
     accent_ink = np.clip((acc - 10) * 255.0 / 50, 0, 255)
     white_ink = np.clip((lum[y0:y1, x0:x1] - 30) * 255.0 / 170, 0, 255)
     white_ink[accent_ink > 60] = 0
-    return trace_gray(white_ink, x0, y0), trace_gray(accent_ink, x0, y0)
+    return trace_gray(white_ink, x0, y0), build_accent(blue)
+
+
+def build_accent(blue):
+    """El trazo lavanda de la X es un rectángulo girado: se ajusta su eje (PCA), largo y ancho."""
+    y0, y1, x0, x1 = 885, 960, 925, 1010
+    w = np.clip((blue[y0:y1, x0:x1].astype(float) - 10) / 50.0, 0, 1)
+    ys, xs = np.nonzero(w > 0.05)
+    wt = w[ys, xs]
+    pts = np.stack([xs + x0 + 0.5, ys + y0 + 0.5], 1)
+    c = np.average(pts, 0, weights=wt)
+    cov = np.cov((pts - c).T, aweights=wt)
+    u = np.linalg.eigh(cov)[1][:, -1]                  # eje largo
+    v = np.array([-u[1], u[0]])
+    core = w[ys, xs] > 0.5
+    proj = (pts[core] - c) @ u
+    length = proj.max() - proj.min() + 1
+    mid = (proj.max() + proj.min()) / 2
+    width = wt.sum() / length                          # área / largo
+    c = c + u * mid
+    corners = [c + u * a * length / 2 + v * b * width / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    return "M" + "L".join("{:g},{:g}".format(round(x, 2), round(y, 2)) for x, y in corners) + "Z"
 
 
 FONT = Path(__file__).resolve().parent / "fonts" / "Roboto-Regular-subset.ttf"   # SIL OFL 1.1
@@ -381,88 +443,51 @@ def build_tagline(blue):
 
 # ------------------------------------------------------------------ SVG
 ANIMATION_CSS = """<style>
-    .rx-triangle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: rx-draw 1.1s .1s cubic-bezier(.65,0,.35,1) forwards; }
-    .rx-cat { transform-box: view-box; transform-origin: 627px 640px; opacity: 0; animation: rx-in .7s .35s ease-out forwards; }
-    .rx-eyes { opacity: 0; animation: rx-eyes 3.4s .35s forwards; }
-    .rx-jaw  { animation: rx-jaw 3.4s .35s ease-in-out forwards; }
-    .rx-mouth { transform-box: view-box; transform-origin: 628px 793px; transform: scaleY(0); animation: rx-mouth 3.4s .35s ease-in-out forwards; }
-    .rx-fangs { opacity: 0; animation: rx-fangs 3.4s .35s ease-in-out forwards; }
+    .rx-triangle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: rx-draw 1.2s .1s cubic-bezier(.65,0,.35,1) forwards; }
+    .rx-cat { transform-box: view-box; transform-origin: 627px 600px; opacity: 0; animation: rx-in .8s .35s ease-out forwards; }
+    .rx-eye { transform-box: fill-box; transform-origin: center; opacity: 0;
+              animation: rx-on .5s 1s ease-out forwards, rx-intro .9s 1.8s ease-in-out, rx-blink 7s 4s ease-in-out infinite; }
     @keyframes rx-draw { to { stroke-dashoffset: 0; } }
-    @keyframes rx-in { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
-    @keyframes rx-eyes { 0%,25% { opacity: 0; } 30% { opacity: 1; } 34% { opacity: .2; } 38%,100% { opacity: 1; } }
-    @keyframes rx-jaw {
-      0%,40% { transform: translateY(0); }
-      50%,58%,66% { transform: translateY(DROP1px); }
-      54% { transform: translateY(DROP2px); }
-      62% { transform: translateY(DROP3px); }
-      80%,100% { transform: translateY(0); }
-    }
-    @keyframes rx-mouth {
-      0%,40% { transform: scaleY(0); }
-      50%,58%,66% { transform: scaleY(1); }
-      54% { transform: scaleY(.83); }
-      62% { transform: scaleY(.88); }
-      80%,100% { transform: scaleY(0); }
-    }
-    @keyframes rx-fangs { 0%,43% { opacity: 0; } 48%,70% { opacity: 1; } 77%,100% { opacity: 0; } }
+    @keyframes rx-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    @keyframes rx-on { 0% { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .35; } 100% { opacity: 1; } }
+    @keyframes rx-intro { 0%, 100% { transform: scaleY(1); } 18% { transform: scaleY(.06); } 36% { transform: scaleY(1); }
+                          58% { transform: scaleY(.06); } 76% { transform: scaleY(1); } }
+    @keyframes rx-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.06); } }
     @media (prefers-reduced-motion: reduce) {
-      .rx-triangle, .rx-cat, .rx-eyes, .rx-jaw, .rx-mouth, .rx-fangs { animation: none; opacity: 1; stroke-dashoffset: 0; }
-      .rx-mouth { transform: scaleY(0); }
-      .rx-fangs { opacity: 0; }
+      .rx-triangle, .rx-cat, .rx-eye { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
-  </style>""".replace("DROP1", str(JAW_DROP)).replace("DROP2", str(round(JAW_DROP * .83))).replace("DROP3", str(round(JAW_DROP * .88)))
+  </style>"""
 
 
 def fmt(p):
     return "{:g},{:g}".format(round(p[0], 1), round(p[1], 1))
 
 
-def mark(uid, faces, eyes, sil_d, tri, tri_w, tri_color, gap, animated):
-    art = "\n      ".join('<path d="{}" fill="{}"/>'.format(d, f) for d, f in faces)
-    eye_paths = "".join('<path d="{}" fill="{}"/>'.format(d, f) for d, f in eyes)
-    first, last = JAW_CUT[0], JAW_CUT[-1]
-    jaw_poly = " ".join(fmt(p) for p in JAW_CUT) + " {:g},880 {:g},880".format(last[0], first[0])
-    head_clip = "M0,0H1254V1254H0Z M" + " L".join(fmt(p) for p in JAW_CUT) + " L{:g},880 L{:g},880Z".format(last[0], first[0])
-    (lx, ly), (cx, cy), (rx, ry) = JAW_CUT[1], JAW_CUT[2], JAW_CUT[3]
-    D = JAW_DROP
-    # la parte inferior de la boca sigue el borde superior de la barbilla (rombo bajo el hocico)
-    mouth = " ".join(fmt(p) for p in [(lx, ly), (cx, cy), (rx, ry), (cx + 44, cy + 28 + D), (cx, cy + 2 + D), (cx - 45, cy + 28 + D)])
-    fang_l = " ".join(fmt(p) for p in [(cx - 26, cy + 3.5), (cx - 12, cy + 0.5), (cx - 18, cy + 22)])
-    fang_r = " ".join(fmt(p) for p in [(cx + 26, cy + 3.5), (cx + 12, cy + 0.5), (cx + 18, cy + 22)])
-
-    defs = """<defs>
+def mark(uid, faces, eyes, sil_d, tri, tri_w, tri_color, gap):
+    # Dos pasadas del mismo arte: primero solo bordes gruesos (rellenan las juntas entre facetas)
+    # y encima solo rellenos. Así no hay líneas oscuras entre facetas ni se engordan las finas.
+    art = "\n      ".join('<path d="{0}" fill="{1}" stroke="{1}"/>'.format(d, f) for d, f in faces)
+    eye_paths = "".join('<path class="rx-eye" d="{}" fill="{}"/>'.format(d, f) for d, f in eyes)
+    triangle = ('<polygon class="rx-triangle" points="{}" fill="none" stroke="{}" stroke-width="{:g}" '
+                'stroke-linejoin="miter" mask="url(#{}-cut)" pathLength="100"/>').format(
+        " ".join(fmt(p) for p in tri), tri_color, round(tri_w, 1), uid)
+    return """<defs>
     <mask id="{u}-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
       <rect width="1254" height="1254" fill="#fff"/>
       <path d="{sil}" fill="#000" stroke="#000" stroke-width="{gw}" stroke-linejoin="round"/>
     </mask>
-    <clipPath id="{u}-sil"><path d="{sil}"/></clipPath>""".format(u=uid, sil=sil_d, gw=gap * 2)
-    if animated:
-        defs += """
-    <g id="{u}-art" clip-path="url(#{u}-sil)">
+    <clipPath id="{u}-sil"><path d="{sil}"/></clipPath>
+    <g id="{u}-art">
       {art}
     </g>
-    <clipPath id="{u}-head"><path clip-rule="evenodd" d="{hc}"/></clipPath>
-    <clipPath id="{u}-jaw"><polygon points="{jp}"/></clipPath>""".format(u=uid, art=art, hc=head_clip, jp=jaw_poly)
-    defs += "\n  </defs>"
-
-    triangle = ('<polygon class="rx-triangle" points="{}" fill="none" stroke="{}" stroke-width="{:g}" '
-                'stroke-linejoin="miter" mask="url(#{}-cut)" pathLength="100"/>').format(
-        " ".join(fmt(p) for p in tri), tri_color, round(tri_w, 1), uid)
-
-    if animated:
-        cat = """<g class="rx-cat">
-    <g class="rx-mouth"><polygon points="{m}" fill="#1b0f2b"/><polygon points="{m}" fill="{c}" opacity=".3"/></g>
-    <g class="rx-fangs"><polygon points="{fl}" fill="#f2f2ff"/><polygon points="{fr}" fill="#f2f2ff"/></g>
-    <g class="rx-jaw" clip-path="url(#{u}-jaw)"><use href="#{u}-art" xlink:href="#{u}-art"/></g>
-    <g class="rx-head" clip-path="url(#{u}-head)"><use href="#{u}-art" xlink:href="#{u}-art"/></g>
+  </defs>
+  {tri}
+  <g class="rx-cat" clip-path="url(#{u}-sil)">
+    <path d="{sil}" fill="#262626"/>
+    <use href="#{u}-art" xlink:href="#{u}-art" stroke-width="16" stroke-linejoin="round"/>
+    <use href="#{u}-art" xlink:href="#{u}-art" stroke-width="0"/>
     <g class="rx-eyes">{eyes}</g>
-  </g>""".format(m=mouth, c=tri_color, fl=fang_l, fr=fang_r, u=uid, eyes=eye_paths)
-    else:
-        cat = """<g class="rx-cat" clip-path="url(#{u}-sil)">
-      {art}
-      {eyes}
-  </g>""".format(u=uid, art=art, eyes=eye_paths)
-    return defs + "\n  " + triangle + "\n  " + cat
+  </g>""".format(u=uid, sil=sil_d, gw=gap * 2, tri=triangle, art=art, eyes=eye_paths)
 
 
 def svg(viewbox, body, title, extra=""):
@@ -505,9 +530,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     mark_vb = "222 150 812 712"
     files = {
-        "robix-logo.svg": svg("200 140 854 965", mark("rl", faces, eyes, sil_d, tri, tri_w, tri_color, gap, False) + "\n  " + words, "Robix Technologies"),
-        "robix-mark.svg": svg(mark_vb, mark("rm", faces, eyes, sil_d, tri, tri_w, tri_color, gap, False), "Robix Technologies"),
-        "robix-mark-animated.svg": svg(mark_vb, mark("ra", faces, eyes, sil_d, tri, tri_w, tri_color, gap, True), "Robix Technologies", ANIMATION_CSS + "\n  "),
+        "robix-logo.svg": svg("200 140 854 965", mark("rl", faces, eyes, sil_d, tri, tri_w, tri_color, gap) + "\n  " + words, "Robix Technologies"),
+        "robix-mark.svg": svg(mark_vb, mark("rm", faces, eyes, sil_d, tri, tri_w, tri_color, gap), "Robix Technologies"),
+        "robix-mark-animated.svg": svg(mark_vb, mark("ra", faces, eyes, sil_d, tri, tri_w, tri_color, gap), "Robix Technologies", ANIMATION_CSS + "\n  "),
     }
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")

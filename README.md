@@ -47,7 +47,7 @@ python tools/build_logo.py
 
 - `robix-logo.svg`: logo completo (gato, triángulo, ROBIX y TECHNOLOGIES).
 - `robix-mark.svg`: solo el símbolo (gato y triángulo), para el favicon y la cabecera.
-- `robix-mark-animated.svg`: símbolo animado (el gato abre la boca y vuelve a la pose del logo).
+- `robix-mark-animated.svg`: símbolo animado (se dibuja el triángulo, aparece el gato y parpadea; después parpadea cada pocos segundos).
   El script también lo incrusta en `index.html` (hero), entre los marcadores `LOGO:START` y `LOGO:END`.
 
 ## Siguientes pasos
