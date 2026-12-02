@@ -1,0 +1,52 @@
+# RobixWeb
+
+Web corporativa de **Robix Technologies** y su producto **SIMDRIVE**: un simulador de conducción en
+realidad mixta que combina una cabina física real (medio vehículo) con gafas Meta Quest.
+
+Sitio informativo de una sola página, bilingüe (ES / EN).
+
+## Tecnología
+
+- HTML5 + CSS3 + JavaScript sin frameworks ni dependencias ni paso de compilación.
+- Se puede alojar en cualquier hosting estático (GitHub Pages, Netlify, Vercel, Apache/Nginx…).
+
+## Estructura
+
+```
+RobixWeb/
+├── index.html              Página principal
+├── css/styles.css          Estilos (tema oscuro, acento lavanda del logo)
+├── js/i18n.js              Textos en español e inglés
+├── js/main.js              Navegación, idioma, animaciones, formulario
+├── assets/logo/            Logo vectorial (SVG) generado a partir del logo original
+├── assets/img/             Imágenes (logo original de referencia)
+└── tools/build_logo.py     Script que genera los SVG del logo
+```
+
+## Ver en local
+
+Abre `index.html` en el navegador, o lanza un servidor:
+
+```bash
+python -m http.server 8000
+```
+
+## Logo SVG
+
+Los SVG de `assets/logo/` se generan con:
+
+```bash
+python tools/build_logo.py
+```
+
+- `robix-logo.svg`: logo completo (gato, triángulo, ROBIX y TECHNOLOGIES).
+- `robix-mark.svg`: solo el símbolo (gato y triángulo), para el favicon y la cabecera.
+- `robix-mark-animated.svg`: símbolo animado (el gato abre la boca y vuelve a la pose del logo).
+
+## Siguientes pasos
+
+- [ ] Elementos visuales: renders o fotos de la cabina, vídeo de demostración, capturas de la simulación.
+- [ ] Datos de contacto reales y conectar el formulario (Formspree, Netlify Forms o backend propio).
+- [ ] Páginas legales (aviso legal, privacidad, cookies) antes de publicar.
+- [ ] Dominio, hosting y analítica.
+- [ ] Sección de equipo cuando proceda.
