@@ -8,6 +8,7 @@ Salida (assets/logo/):
   robix-logo.svg           Logo completo (simbolo + ROBIX + TECHNOLOGIES)
   robix-mark.svg           Solo el simbolo (gato + triangulo)
   robix-mark-animated.svg  Simbolo animado: el gato abre la boca y vuelve a la pose del logo
+  index.html               Se incrusta el simbolo animado en el hero (marcadores LOGO:START/END)
 
 El gato es simetrico: solo se definen los vertices de la mitad izquierda y se reflejan.
 """
@@ -242,6 +243,21 @@ def main():
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print("ok", OUT / name)
+    inject_into_index(files["robix-mark-animated.svg"])
+
+
+def inject_into_index(svg_markup):
+    """Incrusta el simbolo animado en index.html (entre los marcadores LOGO:START / LOGO:END).
+    Incrustado se puede reiniciar la animacion desde JS y no depende de como el navegador
+    anime los SVG cargados como <img>."""
+    index = OUT.parent.parent / "index.html"
+    html = index.read_text(encoding="utf-8")
+    start = html.index("-->", html.index("<!-- LOGO:START")) + 3
+    end = html.index("<!-- LOGO:END -->")
+    inline = svg_markup.strip().replace('role="img" aria-labelledby="t"', 'aria-hidden="true" focusable="false"', 1)
+    inline = inline.replace('<title id="t">Robix Technologies</title>', "", 1)
+    index.write_text(html[:start] + inline + html[end:], encoding="utf-8")
+    print("ok", index, "(logo incrustado)")
 
 
 if __name__ == "__main__":
