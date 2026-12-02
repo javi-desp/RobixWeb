@@ -33,11 +33,17 @@ python -m http.server 8000
 
 ## Logo SVG
 
-Los SVG de `assets/logo/` se generan con:
+Los SVG de `assets/logo/` se generan **vectorizando el logo original** (`assets/img/logo-reference.jpg`),
+para que sean fieles a la imagen:
 
 ```bash
+pip install -r tools/requirements.txt   # vtracer, Pillow, numpy, fonttools
 python tools/build_logo.py
 ```
+
+- El gato se vectoriza faceta a faceta (vtracer) y se limpian las aristas; los ojos y el triángulo se reconstruyen geométricamente.
+- "ROBIX" se vectoriza del original. "TECHNOLOGIES" usa la tipografía del logo, Roboto Regular
+  (`tools/fonts/`, licencia SIL OFL), con el mismo tamaño y espaciado medidos en la imagen.
 
 - `robix-logo.svg`: logo completo (gato, triángulo, ROBIX y TECHNOLOGIES).
 - `robix-mark.svg`: solo el símbolo (gato y triángulo), para el favicon y la cabecera.
