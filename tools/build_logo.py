@@ -358,14 +358,12 @@ def build_tagline(blue):
 ANIMATION_CSS = """<style>
     .rx-triangle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: rx-draw 1.2s .1s cubic-bezier(.65,0,.35,1) forwards; }
     .rx-cat { transform-box: view-box; transform-origin: 627.5px 600px; opacity: 0; animation: rx-in .8s .35s ease-out forwards; }
-    .rx-eye { transform-box: fill-box; transform-origin: center; opacity: 0;
-              animation: rx-on .5s 1s ease-out forwards, rx-intro .9s 1.8s ease-in-out, rx-blink 7s 4s ease-in-out infinite; }
+    .rx-eye { transform-box: fill-box; transform-origin: center;
+              animation: rx-blink 5s 1.4s linear infinite; }
     @keyframes rx-draw { to { stroke-dashoffset: 0; } }
     @keyframes rx-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-    @keyframes rx-on { 0% { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .35; } 100% { opacity: 1; } }
-    @keyframes rx-intro { 0%, 100% { transform: scaleY(1); } 18% { transform: scaleY(.06); } 36% { transform: scaleY(1); }
-                          58% { transform: scaleY(.06); } 76% { transform: scaleY(1); } }
-    @keyframes rx-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.06); } }
+    /* parpadeo rápido (~0,2 s) cada 5 s; el resto del tiempo los ojos están abiertos */
+    @keyframes rx-blink { 0%, 100% { transform: scaleY(1); } 2% { transform: scaleY(.1); } 4% { transform: scaleY(1); } }
     @media (prefers-reduced-motion: reduce) {
       .rx-triangle, .rx-cat, .rx-eye { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
