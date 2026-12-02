@@ -104,12 +104,13 @@
   <style>
     .rx-triangle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: rx-draw 1.2s .1s cubic-bezier(.65,0,.35,1) forwards; }
     .rx-cat { transform-box: view-box; transform-origin: 627.5px 600px; opacity: 0; animation: rx-in .8s .35s ease-out forwards; }
-    .rx-eye { transform-box: fill-box; transform-origin: center;
-              animation: rx-blink 5s 1.4s linear infinite; }
+    .rx-eye { opacity: 0;
+              animation: rx-on .5s 1s ease-out forwards, rx-flash 6s 3s ease-in-out infinite; }
     @keyframes rx-draw { to { stroke-dashoffset: 0; } }
     @keyframes rx-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
-    /* parpadeo rápido (~0,2 s) cada 5 s; el resto del tiempo los ojos están abiertos */
-    @keyframes rx-blink { 0%, 100% { transform: scaleY(1); } 2% { transform: scaleY(.1); } 4% { transform: scaleY(1); } }
+    /* los ojos se encienden con un destello y luego "blinkean" (destello de luz, sin cerrarse) */
+    @keyframes rx-on { 0% { opacity: 0; } 40% { opacity: 1; } 55% { opacity: .35; } 100% { opacity: 1; } }
+    @keyframes rx-flash { 0%, 90%, 100% { opacity: 1; } 93% { opacity: .35; } 96% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
       .rx-triangle, .rx-cat, .rx-eye { animation: none; opacity: 1; stroke-dashoffset: 0; }
     }
