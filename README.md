@@ -56,7 +56,7 @@ Archivos:
 - `robix-logo.svg`: logo completo (gato, triángulo, ROBIX y TECHNOLOGIES).
 - `robix-mark.svg`: solo el símbolo (gato y triángulo), para el favicon y la cabecera.
 - `robix-mark-animated.svg`: símbolo animado (se dibuja el triángulo, aparece el gato y los ojos se
-  encienden con un destello; después destellan cada pocos segundos, sin cerrarse). También se incrusta en `index.html` (hero), entre los
+  encienden con un destello; después destellan cada pocos segundos, sin cerrarse). También se incrusta en `index.html` (bloque de contacto), entre los
   marcadores `LOGO:START` y `LOGO:END`.
 - `robix-mark-roar.svg`: animación aparte (no se usa en la web): rugido majestuoso. El gato alza la
   cabeza, echa las orejas atrás y abre la boca despacio enseñando los colmillos; le brillan los ojos y el
