@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">SIMDRIVE · Simulador de conducción en realidad mixta | Robix Technologies</title>
+  <meta name="description" data-i18n-attr="content:meta.description"
+        content="SIMDRIVE, de Robix Technologies: simulador de conducción en realidad mixta que combina una cabina de vehículo real con gafas Meta Quest. Para autoescuelas, centros de rehabilitación y empresas. Alicante, España.">
+  <meta name="theme-color" content="#07070b">
+  <meta property="og:title" content="SIMDRIVE · Robix Technologies">
+  <meta property="og:description" content="Simulador de conducción en realidad mixta con cabina real. Alicante, España.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/robix-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Sprite de iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 3h5a2 2 0 0 1 2 2v8H9a2 2 0 0 1-2-2V3zM9 13l-1 7M14 13h4a2 2 0 0 1 2 2v1H9"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zM9 3v15M15 6v15"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 7l2 6v5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5zM3 13h18M7 15.5h.01M17 15.5h.01"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3.5l-2-2.5h-3L8.5 16H5a2 2 0 0 1-2-2V9z"/><circle cx="8" cy="11.5" r="1.5"/><circle cx="16" cy="11.5" r="1.5"/></symbol>
+      <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-2v13M9 21V4h6v17M15 21V9h4v12M11.5 7h1M11.5 10h1M11.5 13h1M11.5 16h1"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1M16 4a3 3 0 0 1 0 6M21 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.6-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1-.5 7H7zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 13h3M8 15.5h6M15 13h2"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4.3L3 9M3 4v5h5M4 13a8 8 0 0 0 14.7 4.3L21 15M21 20v-5h-5"/></symbol>
+      <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15.4 12 20 12 20z"/><path d="M7 12h3l1.5-2.5 2 5L15 12h2"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M8.5 13l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4.5 4.5 0 0 0 5.6 5.6L12 19.2a2 2 0 0 1-2.8 0l-.4-.4a2 2 0 0 1 0-2.8l8.1-8.1M14.5 5.5L17 3l1 3 3 1-2.5 2.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Robix Technologies">
+        <img src="assets/logo/robix-mark.svg" alt="" width="40" height="35">
+        <span class="brand-text"><strong>ROBIX</strong><small>TECHNOLOGIES</small></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Principal">
+        <a href="#solucion" data-i18n="nav.solution">Solución</a>
+        <a href="#comparativa" data-i18n="nav.compare">Comparativa</a>
+        <a href="#aplicaciones" data-i18n="nav.uses">Aplicaciones</a>
+        <a href="#modelo" data-i18n="nav.model">Modelo</a>
+        <a href="#hoja-de-ruta" data-i18n="nav.roadmap">Hoja de ruta</a>
+        <a href="#contacto" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.cta">Solicitar información</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"><div class="grid-floor"></div><div class="glow"></div></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Realidad mixta · Formación vial · Alicante</span></p>
+          <h1 data-i18n="hero.title">Conduce un coche real<br>en una ciudad <span class="grad">virtual</span>.</h1>
+          <p class="lead" data-i18n="hero.lead"><strong>SIMDRIVE</strong> combina una cabina física de vehículo real con gafas de realidad mixta Meta Quest. El alumno se sienta, toca y ve un coche de verdad mientras conduce por calles simuladas con tráfico y peatones.</p>
+          <div class="hero-ctas">
+            <a href="#contacto" class="btn btn-primary" data-i18n="hero.cta1">Quiero ser centro piloto</a>
+            <a href="#comparativa" class="btn btn-ghost" data-i18n="hero.cta2">Ver la diferencia</a>
+          </div>
+          <ul class="hero-tags">
+            <li><svg class="ico"><use href="#i-car"/></svg><span data-i18n="hero.tag1">Cabina real</span></li>
+            <li><svg class="ico"><use href="#i-headset"/></svg><span data-i18n="hero.tag2">Meta Quest · MR</span></li>
+            <li><svg class="ico"><use href="#i-city"/></svg><span data-i18n="hero.tag3">Tu ciudad, simulada</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <button class="logo-stage" type="button" aria-label="Robix Technologies" data-i18n-attr="title:hero.replay" title="Pulsa para repetir">
+            <span class="ring r1"></span><span class="ring r2"></span>
+            <img id="hero-logo" src="assets/logo/robix-mark-animated.svg" alt="Robix Technologies" width="560" height="490">
+          </button>
+          <p class="product-badge"><span>SIMDRIVE</span> <em data-i18n="hero.badge">by Robix Technologies</em></p>
+        </div>
+      </div>
+      <a href="#problema" class="scroll-cue" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="section" id="problema">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="problem.kicker">El reto</p>
+          <h2 data-i18n="problem.title">Los simuladores actuales se quedan en la pantalla</h2>
+          <p data-i18n="problem.lead">Los simuladores de conducción ya han demostrado su valor en la formación vial. Pero la mayoría siguen el mismo esquema: un asiento genérico frente a varios monitores. El cerebro no se lo termina de creer y lo aprendido no se transfiere igual de bien al coche real.</p>
+        </header>
+        <div class="cards-3">
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico"><use href="#i-screen"/></svg></div>
+            <h3 data-i18n="problem.c1.t">Inmersión limitada</h3>
+            <p data-i18n="problem.c1.d">Las pantallas planas no dan profundidad ni visión periférica real. Entre monitor y monitor se ve la habitación.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico"><use href="#i-seat"/></svg></div>
+            <h3 data-i18n="problem.c2.t">Desconexión física</h3>
+            <p data-i18n="problem.c2.d">Volantes y asientos de tipo videojuego que no se parecen a la posición, los mandos ni las dimensiones de un vehículo real.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-ico"><svg class="ico"><use href="#i-map"/></svg></div>
+            <h3 data-i18n="problem.c3.t">Escenarios genéricos</h3>
+            <p data-i18n="problem.c3.d">Ciudades ficticias que no tienen nada que ver con las calles, rotondas y cruces donde el alumno conducirá mañana.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOLUCIÓN / CÓMO FUNCIONA ============ -->
+    <section class="section section-alt" id="solucion">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="solution.kicker">La solución · SIMDRIVE</p>
+          <h2 data-i18n="solution.title">Lo real y lo virtual, en el mismo coche</h2>
+          <p data-i18n="solution.lead">Gracias a la realidad mixta, las gafas muestran el interior físico del coche tal y como es (tus manos, el volante, el salpicadero) y sustituyen solo lo que se ve por las ventanillas por una ciudad simulada.</p>
+        </header>
+
+        <div class="equation reveal" aria-label="Cabina real + Meta Quest + Ciudad simulada = Inmersión total">
+          <div class="eq-item">
+            <div class="eq-ico"><svg class="ico"><use href="#i-car"/></svg></div>
+            <h3 data-i18n="solution.l1.t">Cabina física real</h3>
+            <p data-i18n="solution.l1.d">El interior de un coche real seccionado: asiento, volante, pedales, palanca, cinturón y espejos en su sitio.</p>
+          </div>
+          <span class="eq-op">+</span>
+          <div class="eq-item">
+            <div class="eq-ico"><svg class="ico"><use href="#i-headset"/></svg></div>
+            <h3 data-i18n="solution.l2.t">Gafas Meta Quest</h3>
+            <p data-i18n="solution.l2.d">Realidad mixta con passthrough a color: ves el habitáculo real y tus manos, sin mandos ni pantallas.</p>
+          </div>
+          <span class="eq-op">+</span>
+          <div class="eq-item">
+            <div class="eq-ico"><svg class="ico"><use href="#i-city"/></svg></div>
+            <h3 data-i18n="solution.l3.t">Ciudad simulada</h3>
+            <p data-i18n="solution.l3.d">Entornos inspirados en ciudades reales, empezando por Alicante, con tráfico, peatones y semáforos con comportamiento propio.</p>
+          </div>
+          <span class="eq-op">=</span>
+          <div class="eq-item eq-result">
+            <div class="eq-ico"><svg class="ico"><use href="#i-spark"/></svg></div>
+            <h3 data-i18n="solution.l4.t">Inmersión total</h3>
+            <p data-i18n="solution.l4.d">El cuerpo siente un coche. Los ojos ven una ciudad. El aprendizaje se transfiere a la carretera.</p>
+          </div>
+        </div>
+
+        <ol class="steps reveal">
+          <li><span class="step-n">01</span><div><h4 data-i18n="solution.s1.t">Sube al coche</h4><p data-i18n="solution.s1.d">El alumno se sienta en la cabina y se pone el cinturón, como en una clase práctica.</p></div></li>
+          <li><span class="step-n">02</span><div><h4 data-i18n="solution.s2.t">Ponte las gafas</h4><p data-i18n="solution.s2.d">El sistema alinea la cabina física con el vehículo virtual en segundos.</p></div></li>
+          <li><span class="step-n">03</span><div><h4 data-i18n="solution.s3.t">Conduce</h4><p data-i18n="solution.s3.d">El instructor elige ruta, clima y situaciones desde su panel y sigue la sesión en directo.</p></div></li>
+          <li><span class="step-n">04</span><div><h4 data-i18n="solution.s4.t">Analiza</h4><p data-i18n="solution.s4.d">Al terminar, informe de la sesión con errores, tiempos de reacción y evolución.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMPARATIVA ============ -->
+    <section class="section" id="comparativa">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="compare.kicker">La diferencia</p>
+          <h2 data-i18n="compare.title">Pantallas frente a realidad mixta</h2>
+          <p data-i18n="compare.lead">Así se compara la experiencia de un simulador tradicional con la de SIMDRIVE.</p>
+        </header>
+
+        <div class="versus reveal">
+          <figure class="vs-card vs-old">
+            <svg class="vs-art" viewBox="0 0 400 240" aria-hidden="true">
+              <rect x="0" y="0" width="400" height="240" fill="#0e0e14"/>
+              <!-- pared / habitación visible -->
+              <g stroke="#2a2a36" stroke-width="1"><path d="M0 170h400M60 0v170M340 0v170"/></g>
+              <!-- monitores -->
+              <g fill="#151a2b" stroke="#4a4f66" stroke-width="3">
+                <polygon points="30,62 128,72 128,142 30,152"/>
+                <rect x="138" y="68" width="124" height="78" rx="3"/>
+                <polygon points="272,72 370,62 370,152 272,142"/>
+              </g>
+              <g fill="#23283d"><rect x="146" y="76" width="108" height="62"/><path d="M146 118 L200 96 L254 118 V138 H146Z" fill="#2c3350"/></g>
+              <!-- huecos -->
+              <g fill="#e05d6f"><circle cx="133" cy="107" r="5"/><circle cx="267" cy="107" r="5"/></g>
+              <!-- soporte + volante de juego -->
+              <path d="M200 146v24M170 170h60" stroke="#4a4f66" stroke-width="4"/>
+              <rect x="150" y="186" width="100" height="10" rx="4" fill="#2a2a36"/>
+              <circle cx="200" cy="200" r="28" fill="none" stroke="#6b6f85" stroke-width="7"/>
+              <circle cx="200" cy="200" r="7" fill="#6b6f85"/>
+            </svg>
+            <figcaption>
+              <h3 data-i18n="compare.old.t">Simulador tradicional</h3>
+              <p data-i18n="compare.old.d">Monitores, asiento genérico y volante de videojuego. La habitación sigue a la vista.</p>
+            </figcaption>
+          </figure>
+
+          <div class="vs-badge">VS</div>
+
+          <figure class="vs-card vs-new">
+            <svg class="vs-art" viewBox="0 0 400 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f8f"/><stop offset="1" stop-color="#b9a4e8"/></linearGradient>
+                <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b33"/><stop offset="1" stop-color="#121217"/></linearGradient>
+              </defs>
+              <!-- vista virtual a través del parabrisas -->
+              <rect x="0" y="0" width="400" height="240" fill="url(#sky)"/>
+              <g fill="#232650">
+                <rect x="20" y="70" width="40" height="80"/><rect x="62" y="50" width="34" height="100"/><rect x="98" y="84" width="40" height="66"/>
+                <rect x="262" y="60" width="36" height="90"/><rect x="300" y="40" width="44" height="110"/><rect x="346" y="78" width="40" height="72"/>
+              </g>
+              <g fill="#ffd98a" opacity=".85">
+                <rect x="70" y="60" width="5" height="6"/><rect x="82" y="74" width="5" height="6"/><rect x="310" y="54" width="5" height="6"/><rect x="326" y="70" width="5" height="6"/><rect x="272" y="80" width="5" height="6"/>
+              </g>
+              <path d="M0 150 H400 V240 H0Z" fill="#30324a"/>
+              <path d="M170 150 L230 150 L330 240 L70 240Z" fill="#3c3f5c"/>
+              <path d="M199 156v10M198 176v14M197 200v18" stroke="#e6e6f2" stroke-width="3"/>
+              <!-- peatón y coche virtuales -->
+              <g fill="#8186d1"><circle cx="150" cy="134" r="4"/><rect x="147" y="139" width="6" height="12" rx="2"/></g>
+              <rect x="236" y="138" width="30" height="16" rx="4" fill="#c56b7d"/>
+              <!-- marco real del coche -->
+              <path d="M0 0 H400 V40 Q300 26 200 26 Q100 26 0 40Z" fill="#111116"/>
+              <path d="M0 40 L40 40 L0 200Z M400 40 L360 40 L400 200Z" fill="#111116"/>
+              <path d="M0 176 Q200 150 400 176 V240 H0Z" fill="url(#dash)"/>
+              <rect x="186" y="6" width="28" height="12" rx="3" fill="#2a2a33"/>
+              <!-- volante real -->
+              <circle cx="120" cy="230" r="46" fill="none" stroke="#3a3a44" stroke-width="12"/>
+              <path d="M78 228 H162 M120 230 V276" stroke="#3a3a44" stroke-width="10"/>
+              <!-- etiquetas -->
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="600">
+                <rect x="252" y="196" width="66" height="20" rx="10" fill="#8186d1"/>
+                <text x="285" y="210" text-anchor="middle" fill="#0b0b12" class="vs-label-real">REAL</text>
+                <rect x="160" y="96" width="80" height="20" rx="10" fill="#0b0b12" opacity=".75"/>
+                <text x="200" y="110" text-anchor="middle" fill="#e9e9ff" class="vs-label-virtual">VIRTUAL</text>
+              </g>
+            </svg>
+            <figcaption>
+              <h3 data-i18n="compare.new.t">SIMDRIVE · Realidad mixta</h3>
+              <p data-i18n="compare.new.d">Cabina real a tu alrededor y una ciudad viva al otro lado del cristal. Sin bordes ni pantallas.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="compare.th.feature">Aspecto</th>
+                <th scope="col" data-i18n="compare.th.old">Simulador tradicional</th>
+                <th scope="col" class="col-us">SIMDRIVE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="compare.r1">Sensación de estar en un coche</th>
+                <td><span class="meter" data-level="1"></span><span data-i18n="compare.low">Baja</span></td>
+                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.high">Alta</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r2">Campo de visión</th>
+                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r2.old">Limitado a monitores</span></td>
+                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r2.new">360°, mirar por la ventanilla y espejos</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r3">Mandos y posición de conducción</th>
+                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r3.old">Periféricos genéricos</span></td>
+                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r3.new">Los de un vehículo real</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r4">Percepción de profundidad y distancias</th>
+                <td><span class="meter" data-level="1"></span><span data-i18n="compare.r4.old">Imagen plana</span></td>
+                <td class="col-us"><span class="meter" data-level="3"></span><span data-i18n="compare.r4.new">Visión estereoscópica</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r5">Ver tus propias manos y el habitáculo</th>
+                <td><svg class="ico ico-no"><use href="#i-x"/></svg><span data-i18n="compare.no">No</span></td>
+                <td class="col-us"><svg class="ico ico-yes"><use href="#i-check"/></svg><span data-i18n="compare.yes">Sí</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r6">Calles de tu propia ciudad</th>
+                <td><svg class="ico ico-no"><use href="#i-x"/></svg><span data-i18n="compare.r6.old">Ciudades genéricas</span></td>
+                <td class="col-us"><svg class="ico ico-yes"><use href="#i-check"/></svg><span data-i18n="compare.r6.new">Entornos locales, empezando por Alicante</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="compare.r7">Modelo de adquisición</th>
+                <td><span data-i18n="compare.r7.old">Compra con inversión inicial elevada</span></td>
+                <td class="col-us"><span data-i18n="compare.r7.new">Suscripción todo incluido</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="footnote" data-i18n="compare.note">Comparativa cualitativa frente a simuladores de conducción basados en monitores. SIMDRIVE se encuentra en fase de desarrollo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FUNCIONALIDADES ============ -->
+    <section class="section section-alt" id="funcionalidades">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="features.kicker">Funcionalidades</p>
+          <h2 data-i18n="features.title">Diseñado para enseñar, evaluar y medir</h2>
+        </header>
+        <div class="features">
+          <article class="feature reveal"><svg class="ico"><use href="#i-pin"/></svg><h3 data-i18n="features.f1.t">Tu ciudad, digitalizada</h3><p data-i18n="features.f1.d">Practica en entornos basados en calles reales, empezando por Alicante: las mismas rotondas y cruces del examen.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-people"/></svg><h3 data-i18n="features.f2.t">Tráfico y peatones vivos</h3><p data-i18n="features.f2.d">Vehículos, ciclistas y peatones con comportamiento propio que reaccionan a lo que haces.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-rain"/></svg><h3 data-i18n="features.f3.t">Clima y hora del día</h3><p data-i18n="features.f3.d">Lluvia, niebla, noche o deslumbramientos, a demanda y sin esperar a que ocurran.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-alert"/></svg><h3 data-i18n="features.f4.t">Situaciones de riesgo</h3><p data-i18n="features.f4.d">Un peatón que cruza sin mirar o una frenada brusca delante: se entrenan sin peligro y se repiten las veces que haga falta.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-panel"/></svg><h3 data-i18n="features.f5.t">Panel del instructor</h3><p data-i18n="features.f5.d">Configura escenarios, provoca eventos y sigue la sesión en tiempo real desde una tablet o un PC.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-chart"/></svg><h3 data-i18n="features.f6.t">Informes de progreso</h3><p data-i18n="features.f6.d">Métricas objetivas por sesión y por alumno: errores, atención, tiempos de reacción y evolución.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-shield"/></svg><h3 data-i18n="features.f7.t">Riesgo cero</h3><p data-i18n="features.f7.d">Primeras horas al volante, conductores con miedo o personas en rehabilitación, en un entorno controlado.</p></article>
+          <article class="feature reveal"><svg class="ico"><use href="#i-refresh"/></svg><h3 data-i18n="features.f8.t">Siempre actualizado</h3><p data-i18n="features.f8.d">Nuevos escenarios, ciudades y mejoras de software incluidos en la suscripción.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APLICACIONES ============ -->
+    <section class="section" id="aplicaciones">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="uses.kicker">Aplicaciones</p>
+          <h2 data-i18n="uses.title">Para quién es SIMDRIVE</h2>
+          <p data-i18n="uses.lead">Empezamos por la formación vial, pero la tecnología sirve para cualquier organización que necesite entrenar o evaluar a conductores.</p>
+        </header>
+        <div class="uses">
+          <article class="use use-main reveal">
+            <svg class="ico"><use href="#i-school"/></svg>
+            <h3 data-i18n="uses.u1.t">Autoescuelas</h3>
+            <p data-i18n="uses.u1.d">Clases previas al coche real, más alumnos atendidos por instructor, prácticas en condiciones difíciles y un factor diferencial para atraer alumnos.</p>
+          </article>
+          <article class="use use-main reveal">
+            <svg class="ico"><use href="#i-heart"/></svg>
+            <h3 data-i18n="uses.u2.t">Centros de rehabilitación</h3>
+            <p data-i18n="uses.u2.d">Reentrenamiento progresivo de la conducción y apoyo a la valoración de capacidades en un entorno seguro y medible, junto a los profesionales sanitarios.</p>
+          </article>
+          <article class="use reveal">
+            <svg class="ico"><use href="#i-truck"/></svg>
+            <h3 data-i18n="uses.u3.t">Empresas y flotas</h3>
+            <p data-i18n="uses.u3.d">Formación en conducción eficiente y segura para equipos comerciales, reparto y transporte.</p>
+          </article>
+          <article class="use reveal">
+            <svg class="ico"><use href="#i-clipboard"/></svg>
+            <h3 data-i18n="uses.u4.t">Centros de reconocimiento</h3>
+            <p data-i18n="uses.u4.d">Pruebas complementarias de atención y reacción en situaciones de tráfico realistas.</p>
+          </article>
+          <article class="use reveal">
+            <svg class="ico"><use href="#i-people"/></svg>
+            <h3 data-i18n="uses.u5.t">Educación y seguridad vial</h3>
+            <p data-i18n="uses.u5.d">Campañas, colegios, institutos y administraciones públicas que quieren concienciar con experiencias que se recuerdan.</p>
+          </article>
+          <article class="use reveal">
+            <svg class="ico"><use href="#i-flask"/></svg>
+            <h3 data-i18n="uses.u6.t">Investigación y eventos</h3>
+            <p data-i18n="uses.u6.d">Universidades, estudios de comportamiento del conductor, ferias y experiencias de marca.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODELO DE NEGOCIO ============ -->
+    <section class="section section-alt" id="modelo">
+      <div class="container model">
+        <div class="model-copy reveal">
+          <p class="kicker" data-i18n="model.kicker">Modelo</p>
+          <h2 data-i18n="model.title">Simulación como servicio</h2>
+          <p data-i18n="model.lead">Sin grandes inversiones iniciales. SIMDRIVE se ofrece mediante una <strong>suscripción</strong> que convierte el simulador en un coste de servicio previsible, igual que cualquier otro servicio del centro.</p>
+          <div class="model-compare">
+            <div><span class="label" data-i18n="model.capex">Compra tradicional</span><strong data-i18n="model.capex.d">Inversión elevada, mantenimiento a tu cargo y equipo que se queda obsoleto</strong></div>
+            <svg class="ico"><use href="#i-arrow"/></svg>
+            <div class="hl"><span class="label" data-i18n="model.opex">SIMDRIVE</span><strong data-i18n="model.opex.d">Cuota periódica, todo incluido y siempre actualizado</strong></div>
+          </div>
+        </div>
+        <div class="model-card reveal">
+          <h3 data-i18n="model.inc.title">La suscripción incluye</h3>
+          <ul class="checklist">
+            <li><svg class="ico"><use href="#i-car"/></svg><span data-i18n="model.inc.1">Cabina física instalada en tu centro</span></li>
+            <li><svg class="ico"><use href="#i-headset"/></svg><span data-i18n="model.inc.2">Gafas de realidad mixta Meta Quest</span></li>
+            <li><svg class="ico"><use href="#i-city"/></svg><span data-i18n="model.inc.3">Software de simulación y biblioteca de escenarios</span></li>
+            <li><svg class="ico"><use href="#i-panel"/></svg><span data-i18n="model.inc.4">Panel del instructor e informes</span></li>
+            <li><svg class="ico"><use href="#i-refresh"/></svg><span data-i18n="model.inc.5">Actualizaciones y nuevos entornos</span></li>
+            <li><svg class="ico"><use href="#i-wrench"/></svg><span data-i18n="model.inc.6">Mantenimiento, soporte y formación del personal</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn-primary btn-block" data-i18n="model.cta">Consultar condiciones</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOJA DE RUTA ============ -->
+    <section class="section" id="hoja-de-ruta">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker" data-i18n="roadmap.kicker">Hoja de ruta</p>
+          <h2 data-i18n="roadmap.title">Un proyecto que acaba de arrancar</h2>
+          <p data-i18n="roadmap.lead">Robix Technologies es una startup alicantina en fase inicial. Buscamos autoescuelas, centros y partners que quieran construir SIMDRIVE con nosotros.</p>
+        </header>
+        <ol class="timeline">
+          <li class="tl-item is-current reveal">
+            <span class="tl-dot"></span>
+            <p class="tl-phase" data-i18n="roadmap.p1.phase">Fase 1 · Ahora</p>
+            <h3 data-i18n="roadmap.p1.t">Concepto y diseño</h3>
+            <p data-i18n="roadmap.p1.d">Definición del producto, arquitectura técnica y validación con autoescuelas y centros.</p>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <p class="tl-phase" data-i18n="roadmap.p2.phase">Fase 2</p>
+            <h3 data-i18n="roadmap.p2.t">Prototipo</h3>
+            <p data-i18n="roadmap.p2.d">Primera cabina física integrada con Meta Quest y un primer entorno urbano de Alicante.</p>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <p class="tl-phase" data-i18n="roadmap.p3.phase">Fase 3</p>
+            <h3 data-i18n="roadmap.p3.t">Programa piloto</h3>
+            <p data-i18n="roadmap.p3.d">Pruebas reales con centros piloto, medición de resultados y mejora continua.</p>
+          </li>
+          <li class="tl-item reveal">
+            <span class="tl-dot"></span>
+            <p class="tl-phase" data-i18n="roadmap.p4.phase">Fase 4</p>
+            <h3 data-i18n="roadmap.p4.t">Lanzamiento</h3>
+            <p data-i18n="roadmap.p4.d">Despliegue comercial por suscripción y nuevas ciudades y aplicaciones.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section section-contact" id="contacto">
+      <div class="container contact">
+        <div class="contact-copy reveal">
+          <p class="kicker" data-i18n="contact.kicker">Contacto</p>
+          <h2 data-i18n="contact.title">¿Quieres ser uno de los primeros centros SIMDRIVE?</h2>
+          <p data-i18n="contact.lead">Estamos buscando autoescuelas, centros de rehabilitación y empresas interesadas en el programa piloto. Cuéntanos qué necesitas.</p>
+          <ul class="contact-info">
+            <li><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="contact.place">Alicante, España</span></li>
+            <li><svg class="ico"><use href="#i-mail"/></svg><span data-i18n="contact.soon">Datos de contacto disponibles próximamente</span></li>
+          </ul>
+        </div>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <label><span data-i18n="form.name">Nombre</span><input type="text" name="name" autocomplete="name" required></label>
+            <label><span data-i18n="form.org">Centro / empresa</span><input type="text" name="org" autocomplete="organization"></label>
+          </div>
+          <div class="form-row">
+            <label><span data-i18n="form.email">Email</span><input type="email" name="email" autocomplete="email" required></label>
+            <label><span data-i18n="form.type">Tipo de organización</span>
+              <select name="type">
+                <option data-i18n="form.type.1">Autoescuela</option>
+                <option data-i18n="form.type.2">Centro de rehabilitación</option>
+                <option data-i18n="form.type.3">Empresa / flota</option>
+                <option data-i18n="form.type.4">Institución / educación</option>
+                <option data-i18n="form.type.5">Otro</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i18n="form.msg">Mensaje</span><textarea name="message" rows="4" data-i18n-attr="placeholder:form.msg.ph" placeholder="Cuéntanos tu caso"></textarea></label>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="form.send">Enviar</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="footer-logo" aria-label="Robix Technologies"><img src="assets/logo/robix-logo.svg" alt="Robix Technologies" width="150" height="170"></a>
+      <p class="footer-tag" data-i18n="footer.tag">Tecnología de realidad mixta para una conducción más segura.</p>
+      <nav class="footer-nav" aria-label="Pie">
+        <a href="#solucion" data-i18n="nav.solution">Solución</a>
+        <a href="#comparativa" data-i18n="nav.compare">Comparativa</a>
+        <a href="#aplicaciones" data-i18n="nav.uses">Aplicaciones</a>
+        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <p class="copy">© <span id="year">2026</span> Robix Technologies · Alicante, <span data-i18n="footer.country">España</span>. <span data-i18n="footer.meta">Meta Quest es una marca de Meta Platforms, Inc.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
