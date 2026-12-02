@@ -21,8 +21,8 @@ Salida (assets/logo/):
   robix-logo.svg           Logo completo (símbolo + ROBIX + TECHNOLOGIES)
   robix-mark.svg           Solo el símbolo (gato + triángulo)
   robix-mark-animated.svg  Símbolo animado: se dibuja el triángulo, aparece el gato y parpadea
-  robix-mark-bite.svg      Animación aparte: el gato abre la boca enseñando los colmillos y
-                           vuelve a la pose del logo (en bucle, cada 4 s)
+  robix-mark-roar.svg      Animación aparte: rugido majestuoso (alza la cabeza, abre la boca
+                           enseñando los colmillos) y vuelta a la pose del logo, en bucle
   index.html               Se incrusta el símbolo animado en el hero (marcadores LOGO:START/END)
 """
 import re
@@ -398,94 +398,174 @@ def mark(uid, faces, eyes, ring, tri, tri_w, tri_color, gap):
   </g>""".format(u=uid, sil=poly_d(ring), gw=gap * 2, tri=triangle, art=art, eyes=eye_paths)
 
 
-# ================================================================== animación de mordisco
-# El gato abre la boca enseñando los colmillos, como si fuera a morder, y la cierra de golpe
-# volviendo a la pose del logo. Las comisuras (jaw3) hacen de bisagra: el centro de la mandíbula
-# es lo que más baja, así la boca se abre en "V" como la de un gato de frente.
+# ================================================================== animación de rugido
+# Gesto majestuoso, de bravura: el gato alza la cabeza, echa las orejas atrás y abre la boca
+# despacio y con fuerza enseñando los colmillos; en el punto álgido le brillan los ojos y el
+# triángulo emite una onda. Después cierra la boca con calma y vuelve exactamente a la pose
+# del logo. Las comisuras hacen de bisagra: la boca se abre en "V", como un felino de frente.
 # Todo con SMIL (animate / animateTransform): funciona igual incrustado o cargado como <img>, y
 # todas las piezas comparten la misma curva, así que encajan en cada fotograma.
-BITE_OPEN = 48                                    # apertura máxima en el centro de la boca (px)
-BITE_MOVE = {"mouth": 1.0, "chin_l": 0.8, "chin_b": 0.65}   # cuánto baja cada vértice (x apertura)
-BITE_CHIN = [['mouth', 'chin_b', 'chin_l'], ['jaw3', 'mouth', 'chin_l']]   # facetas de la mandíbula
-# colmillos de la mitad izquierda: base exterior, base media, base interior, punta
-BITE_UPPER_FANG = [(597, 797.8), (605, 795.75), (613, 793.7), (607, 826)]   # cuelgan del labio
-BITE_LOWER_FANG = [(577, 810.9), (583.5, 809.3), (590, 807.6), (584, 789)]  # suben con la mandíbula
-BITE_MOUTH = "#22090e"
-BITE_FANG = ("#ffffff", "#d6d6dc")               # dos caras por colmillo (luz / sombra)
-BITE_LUNGE = 1.02                                 # el gato "avanza" un poco al abrir
-BITE_TIMING = dict(dur="4s", begin="0.8s", repeatCount="indefinite", calcMode="spline",
-                   keyTimes="0;0.12;0.3;0.37;1",
-                   keySplines=".2 .8 .3 1;0 0 1 1;.6 0 1 1;0 0 1 1")
-BITE_STEPS = (0, 1, 1, 0, 0)                      # apertura relativa en cada keyTime
+ROAR_DUR = 6.0                                    # duración del ciclo (s); se repite en bucle
+ROAR_BEGIN = 0.6
+# keyTimes del gesto: reposo -> abre (lento, con fuerza) -> sostiene -> cierra (con calma) -> reposo
+ROAR_TIMES = "0;0.22;0.42;0.58;1"
+ROAR_SPLINES = ".45 0 .2 1;.4 0 .6 1;.4 0 .2 1;0 0 1 1"
+ROAR_STEPS = (0, 1, 1.03, 0, 0)                   # apertura relativa (al sostener, un leve "empuje")
+# Desplazamiento (dx, dy) de cada vértice de la mitad izquierda con la boca abierta del todo;
+# el lado derecho usa el reflejo (-dx, dy).
+ROAR_HEAD = {"ear_tip": (-16, 24), "jaw3": (-12, 10)}                       # orejas atrás, comisuras
+ROAR_JAW = {"mouth": (0, 66), "chin_l": (-6, 54), "chin_b": (0, 44)}      # solo la mandíbula
+ROAR_JAW_FACES = [['mouth', 'chin_b', 'chin_l'], ['jaw3', 'mouth', 'chin_l']]
+# colmillos de la mitad izquierda: base exterior, base media, base interior, punta;
+# 'tip' = cuánto crece la punta al abrir (los colmillos se "desenvainan")
+ROAR_UPPER_FANG = dict(pts=[(597, 797.8), (605, 795.75), (613, 793.7), (607, 826)], tip=(1, 18))
+ROAR_LOWER_FANG = dict(pts=[(577, 810.9), (583.5, 809.3), (590, 807.6), (584, 789)], tip=(1, -12))
+ROAR_MOUTH = "#22090e"
+ROAR_FANG = ("#ffffff", "#d6d6dc")               # dos caras por colmillo (luz / sombra)
+ROAR_RISE = (1.05, -12)
+# al abrirse, la mandíbula recibe luz (si no, sería casi negra y la boca parecería flotar)
+ROAR_JAW_LIT = {"#060608": "#202024", "#161616": "#2e2e2e"}                           # escala y subida de la cabeza en el punto álgido
 
 
-def _smil(tag, attr, values, extra=""):
-    t = " ".join('{}="{}"'.format(k, v) for k, v in BITE_TIMING.items())
-    return '<{} attributeName="{}" values="{}" {} {}/>'.format(tag, attr, ";".join(values), t, extra)
+def _timing(times=ROAR_TIMES, splines=ROAR_SPLINES):
+    return ('dur="{:g}s" begin="{:g}s" repeatCount="indefinite" calcMode="spline" keyTimes="{}" '
+            'keySplines="{}"').format(ROAR_DUR, ROAR_BEGIN, times, splines)
 
 
-def bite_mark(uid, faces, eyes, ring, tri, tri_w, tri_color, gap):
-    d = BITE_OPEN
-    jaw3, mouth, jaw3_r = cat_point("jaw3", "L"), cat_point("mouth", "L"), cat_point("jaw3", "R")
-    move = {cat_point(n, s): k for n, k in BITE_MOVE.items() for s in "LR"}
+def _smil(tag, attr, values, extra="", times=ROAR_TIMES, splines=ROAR_SPLINES):
+    return '<{} attributeName="{}" values="{}" {} {}/>'.format(tag, attr, ";".join(values), _timing(times, splines), extra)
 
-    def at(pts, a):
-        """Puntos con la mandíbula abierta una fracción a (0 = cerrada, 1 = abierta del todo)."""
-        return [(x, y + move.get((x, y), 0) * d * a) for x, y in pts]
 
-    def anim_path(pts, fill, attrs=""):
-        vals = [poly_d(at(pts, a)) for a in BITE_STEPS]
-        return '<path d="{}" fill="{f}" stroke="{f}"{}>{}</path>'.format(vals[0], attrs, _smil("animate", "d", vals), f=fill)
+def roar_mark(uid, faces, eyes, ring, tri, tri_w, tri_color, gap):
+    def table(moves):
+        t = {}
+        for n, (dx, dy) in moves.items():
+            t[cat_point(n, "L")] = (dx, dy)
+            t[cat_point(n, "R")] = (-dx, dy) if CAT_VERTICES[n][0] != AX else (0, dy)
+        return t
+    head, jaw = table(ROAR_HEAD), table(ROAR_JAW)
 
-    chin_faces = []
-    for names in BITE_CHIN:
+    def at(pts, a, with_jaw):
+        out = []
+        for p in pts:
+            dx, dy = head.get(p, (0, 0))
+            if with_jaw:
+                jx, jy = jaw.get(p, (0, 0))
+                dx, dy = dx + jx, dy + jy
+            out.append((p[0] + dx * a, p[1] + dy * a))
+        return out
+
+    def anim_poly(pts, fill, with_jaw):
+        vals = [poly_d(at(pts, a, with_jaw)) for a in ROAR_STEPS]
+        if len(set(vals)) == 1:
+            return '<path d="{0}" fill="{1}" stroke="{1}"/>'.format(vals[0], fill)
+        anim = _smil("animate", "d", vals)
+        if with_jaw and fill in ROAR_JAW_LIT:
+            cols = [fill, ROAR_JAW_LIT[fill], ROAR_JAW_LIT[fill], fill, fill]
+            anim += _smil("animate", "fill", cols) + _smil("animate", "stroke", cols)
+        return '<path d="{0}" fill="{1}" stroke="{1}">{2}</path>'.format(vals[0], fill, anim)
+
+    jaw_faces = []
+    for names in ROAR_JAW_FACES:
         for s in "LR":
             pts = [cat_point(n, s) for n in names]
-            chin_faces.append(next(f for f in faces if sorted(f[0]) == sorted(pts)))
-    static = [f for f in faces if f not in chin_faces]
+            jaw_faces.append(next(f for f in faces if sorted(f[0]) == sorted(pts)))
+    upper = [f for f in faces if f not in jaw_faces]
 
-    # interior de la boca: entre el labio superior (fijo) y el labio inferior (que baja)
-    top = [jaw3, (mouth[0], mouth[1] - 3), jaw3_r]
-    low = [jaw3_r, (mouth[0], mouth[1] + 4), jaw3]
-    band_vals = [poly_d(top + [(x, y + (d * a if x == AX else 0)) for x, y in low]) for a in BITE_STEPS]
-    band = '<path d="{}" fill="{}">{}</path>'.format(band_vals[0], BITE_MOUTH, _smil("animate", "d", band_vals))
+    jaw3, mouth, jaw3_r = cat_point("jaw3", "L"), cat_point("mouth", "L"), cat_point("jaw3", "R")
 
-    def fang(pts, side):
-        b0, bm, b1, tip = pts if side == "L" else [(2 * AX - x, y) for x, y in pts]
-        return ('<path d="{}" fill="{c0}" stroke="{c0}"/><path d="{}" fill="{c1}" stroke="{c1}"/>'
-                .format(poly_d([b0, bm, tip]), poly_d([bm, b1, tip]), c0=BITE_FANG[0], c1=BITE_FANG[1]))
+    # interior de la boca: entre el labio superior y el inferior (que baja con la mandíbula)
+    def band(a):
+        j, jr = at([jaw3], a, False)[0], at([jaw3_r], a, False)[0]
+        m_low = at([mouth], a, True)[0]
+        return poly_d([j, (mouth[0], mouth[1] - 3), jr, jr, (m_low[0], m_low[1] + 4), j])
+    band_vals = [band(a) for a in ROAR_STEPS]
 
-    # los colmillos inferiores siguen al labio inferior en su posición (bisagra en las comisuras)
-    k_low = (BITE_LOWER_FANG[1][0] - jaw3[0]) / (AX - jaw3[0])
-    low_move = _smil("animateTransform", "transform", ["0 {:g}".format(round(k_low * d * a, 2)) for a in BITE_STEPS],
-                     'type="translate"')
-    lunge = _smil("animateTransform", "transform", ["{:g}".format(1 + (BITE_LUNGE - 1) * a) for a in BITE_STEPS],
-                  'type="scale"')
-    paint = lambda fs: "\n    ".join('<path d="{0}" fill="{1}" stroke="{1}"/>'.format(poly_d(p), c) for p, c in fs)
+    def edge_offset(x, a, lower):
+        """Desplazamiento vertical del labio (superior o inferior) a la altura x."""
+        t = (x - jaw3[0]) / (AX - jaw3[0]) if x < AX else (2 * AX - x - jaw3[0]) / (AX - jaw3[0])
+        corner = ROAR_HEAD["jaw3"][1]
+        centre = ROAR_JAW["mouth"][1] if lower else 0
+        return a * (corner * (1 - t) + (corner + centre) * t if lower else corner * (1 - t))
+
+    def fang(spec, side, lower):
+        pts = spec["pts"] if side == "L" else [(2 * AX - x, y) for x, y in spec["pts"]]
+        vals = []
+        for a in ROAR_STEPS:
+            off = edge_offset(pts[1][0], a, lower)
+            b0, bm, b1, tip = [(x, y + off) for x, y in pts]
+            tip = (tip[0], tip[1] + spec["tip"][1] * a)
+            vals.append((poly_d([b0, bm, tip]), poly_d([bm, b1, tip])))
+        out = ""
+        for i, col in enumerate(ROAR_FANG):
+            v = [x[i] for x in vals]
+            out += '<path d="{}" fill="{c}" stroke="{c}">{}</path>'.format(v[0], _smil("animate", "d", v), c=col)
+        return out
+
+    sc, rise = ROAR_RISE
+    head_anim = (_smil("animateTransform", "transform", ["0 0", "0 {:g}".format(rise), "0 {:g}".format(rise), "0 0", "0 0"],
+                       'type="translate"') +
+                 _smil("animateTransform", "transform", ["1", "{:g}".format(sc), "{:g}".format(sc), "1", "1"],
+                       'type="scale" additive="sum"'))
+
+    # silueta para el hueco del triángulo: sigue a la cabeza (misma transformación) y a la mandíbula
+    sil_vals = [poly_d(at(ring, a, True)) for a in ROAR_STEPS]
+
+    # brillo de los ojos en el punto álgido
+    glow_times, glow_spl = "0;0.16;0.24;0.42;0.54;1", ".4 0 .6 1;.4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1"
+    glow = _smil("animate", "opacity", ["0", "0", "1", "1", "0", "0"], "", glow_times, glow_spl)
+
+    # onda que sale del triángulo (dos ecos)
+    cx, cy = AX, sum(p[1] for p in tri) / 3
+
+    def wave(t0):
+        t1, t2 = t0 + 0.005, t0 + 0.26
+        times = "0;{:g};{:g};{:g};1".format(t0, t1, t2)
+        spl = "0 0 1 1;0 0 1 1;.3 .3 .5 1;0 0 1 1"
+        return ('<g transform="translate({cx:g} {cy:g})"><g>{sc}<polygon points="{pts}" fill="none" stroke="{c}" '
+                'stroke-width="{w:g}" stroke-linejoin="miter" vector-effect="non-scaling-stroke" opacity="0">{op}</polygon>'
+                '</g></g>').format(
+            cx=cx, cy=round(cy, 2), c=tri_color, w=round(tri_w, 1),
+            pts=" ".join(fmt((x - cx, y - cy)) for x, y in tri),
+            sc=_smil("animateTransform", "transform", ["1", "1", "1", "1.14", "1.14"], 'type="scale"', times, spl),
+            op=_smil("animate", "opacity", ["0", "0", "1", "0", "0"], "", times, spl))
+
+    triangle = '<polygon points="{}" fill="none" stroke="{}" stroke-width="{:g}" stroke-linejoin="miter"/>'.format(
+        " ".join(fmt(p) for p in tri), tri_color, round(tri_w, 1))
+    pivot = (AX, 800)
+    head_open = '<g transform="translate({:g} {:g})"><g>{}<g transform="translate({:g} {:g})">'.format(
+        pivot[0], pivot[1], head_anim, -pivot[0], -pivot[1])
     eye_paths = "".join('<path d="{}" fill="{}"/>'.format(poly_d(p), c) for p, c in eyes)
-    triangle = ('<polygon points="{}" fill="none" stroke="{}" stroke-width="{:g}" stroke-linejoin="miter" '
-                'mask="url(#{}-cut)"/>').format(" ".join(fmt(p) for p in tri), tri_color, round(tri_w, 1), uid)
-    sil_vals = [poly_d(at(ring, a)) for a in BITE_STEPS]
     return """<defs>
     <mask id="{u}-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
       <rect width="1254" height="1254" fill="#fff"/>
-      <path d="{sil0}" fill="#000" stroke="#000" stroke-width="{gw}" stroke-linejoin="round">{sil_anim}</path>
+      {ho}<path d="{sil0}" fill="#000" stroke="#000" stroke-width="{gw}" stroke-linejoin="round">{sil_anim}</path></g></g></g>
     </mask>
+    <filter id="{u}-glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="11"/></filter>
   </defs>
-  {tri}
-  <g transform="translate({ax} 760)"><g>{lunge}<g transform="translate({nax} -760)" stroke-width=".8" stroke-linejoin="round">
-    {band}
+  <g mask="url(#{u}-cut)">
+    {tri}
+    {w1}
+    {w2}
+  </g>
+  {ho}<g stroke-width=".8" stroke-linejoin="round">
+    <path d="{band0}" fill="{mc}">{band_anim}</path>
     {uf}
-    <g>{low_move}{lf}</g>
-    {chin}
+    {lf}
+    {jaw}
     {art}
+    <g fill="{gc}" filter="url(#{u}-glow)" opacity="0">{glow}{eyes_glow}</g>
     {eyes}
-  </g></g></g>""".format(
-        u=uid, gw=gap * 2, tri=triangle, ax=AX, nax=-AX, lunge=lunge,
-        sil0=sil_vals[0], sil_anim=_smil("animate", "d", sil_vals), band=band,
-        uf=fang(BITE_UPPER_FANG, "L") + fang(BITE_UPPER_FANG, "R"),
-        low_move=low_move, lf=fang(BITE_LOWER_FANG, "L") + fang(BITE_LOWER_FANG, "R"),
-        chin="\n    ".join(anim_path(p, c) for p, c in chin_faces), art=paint(static), eyes=eye_paths)
+  </g></g></g></g>""".format(
+        u=uid, gw=gap * 2, ho=head_open, sil0=sil_vals[0], sil_anim=_smil("animate", "d", sil_vals),
+        tri=triangle, w1=wave(0.2), w2=wave(0.3),
+        band0=band_vals[0], band_anim=_smil("animate", "d", band_vals), mc=ROAR_MOUTH,
+        uf=fang(ROAR_UPPER_FANG, "L", False) + fang(ROAR_UPPER_FANG, "R", False),
+        lf=fang(ROAR_LOWER_FANG, "L", True) + fang(ROAR_LOWER_FANG, "R", True),
+        jaw="\n    ".join(anim_poly(p, c, True) for p, c in jaw_faces),
+        art="\n    ".join(anim_poly(p, c, False) for p, c in upper),
+        gc="#c9ccff", glow=glow, eyes_glow="".join('<path d="{}"/>'.format(poly_d(p)) for p, _ in eyes),
+        eyes=eye_paths)
 
 
 def svg(viewbox, body, title, extra=""):
@@ -532,7 +612,7 @@ def main():
         "robix-logo.svg": svg(logo_vb, mark("rl", faces, eyes, ring, tri, tri_w, tri_color, gap) + "\n  " + words, "Robix Technologies"),
         "robix-mark.svg": svg(mark_vb, mark("rm", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies"),
         "robix-mark-animated.svg": svg(mark_vb, mark("ra", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies", ANIMATION_CSS + "\n  "),
-        "robix-mark-bite.svg": svg("{:g} 150 812 740".format(AX - 406), bite_mark("rb", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies"),
+        "robix-mark-roar.svg": svg("{:g} 110 920 790".format(AX - 460), roar_mark("rr", faces, eyes, ring, tri, tri_w, tri_color, gap), "Robix Technologies"),
     }
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
